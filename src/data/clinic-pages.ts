@@ -1,0 +1,756 @@
+// 진료/시술 페이지 내용 — 문구·가격 수정은 이 파일에서 합니다.
+// 의료광고 원칙: 효과 보장·과장·비교 표현 금지, 부작용·주의사항은 반드시 함께 표시.
+
+import {
+  ACNE_DATA,
+  HAIR_REMOVAL_DATA,
+  LIFTING_DATA,
+  PIGMENT_DATA,
+  SKIN_CARE_DATA,
+  TATTOO_DATA,
+  type TreatmentCategory,
+} from "./treatment-data";
+
+export type Equipment = {
+  name: string;
+  engName?: string;
+  img?: string;
+  desc: string;
+};
+
+export type Block =
+  | { type: "text"; id?: string; title: string; body: string[] }
+  | {
+      type: "cards";
+      id?: string;
+      title: string;
+      lead?: string;
+      items: { title: string; desc: string }[];
+    }
+  | {
+      type: "steps";
+      id?: string;
+      title: string;
+      items: { title: string; desc: string }[];
+    }
+  | { type: "equipment"; id?: string; title?: string; items: Equipment[] }
+  | {
+      type: "feature";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      body: string[];
+      img?: string;
+      imgAlt?: string;
+      points?: string[];
+    }
+  | {
+      type: "gallery";
+      id?: string;
+      title: string;
+      images: { src: string; alt: string }[];
+    }
+  | {
+      type: "prices";
+      id?: string;
+      title?: string;
+      tables: TreatmentCategory[];
+      notice?: string[];
+    }
+  | {
+      type: "info";
+      id?: string;
+      title: string;
+      items: { label: string; value: string }[];
+    }
+  | { type: "list"; id?: string; title: string; items: string[] }
+  | { type: "faq"; id?: string; title?: string; items: { q: string; a: string }[] }
+  | {
+      type: "links";
+      id?: string;
+      title: string;
+      items: { label: string; desc: string; to: string }[];
+    };
+
+export type ClinicPage = {
+  path: string;
+  title: string;
+  eng: string;
+  lead: string;
+  mdNote?: string;
+  heroImage?: string;
+  blocks: Block[];
+};
+
+const MD_NOTE = "[MD 원장님 시술합니다]";
+
+/* ---------------- 공통 ---------------- */
+
+const SKIN_CAUTIONS_BASE = [
+  "시술 후 일시적인 붉어짐, 열감, 따가움, 부기가 생길 수 있으며 대부분 수 시간~수일 내 가라앉습니다.",
+  "드물게 색소침착, 물집, 딱지, 멍 등이 생길 수 있어 이상 증상이 있으면 바로 연락 주세요.",
+  "시술 후 1~2주는 자외선 차단제를 꼼꼼히 바르고, 사우나·찜질·음주는 피해 주세요.",
+  "임신·수유 중이거나 켈로이드 체질, 피부 질환, 복용 중인 약(특히 혈액응고 관련)이 있으면 상담 시 꼭 알려 주세요.",
+  "시술 효과와 유지 기간은 개인의 피부 상태에 따라 다를 수 있습니다.",
+];
+
+/* ---------------- 장비 ---------------- */
+
+const EQ = {
+  picoPlus: {
+    name: "피코플러스",
+    engName: "PicoPlus",
+    img: "/equipments/dermatology/picoPlus.webp",
+    desc: "피코초(1조분의 1초) 단위로 레이저를 조사하는 장비입니다. 색소 토닝, 문신 제거, 피코프락셀(MLA) 시술에 사용합니다.",
+  },
+  hollywood: {
+    name: "헐리우드 스펙트라",
+    engName: "Hollywood Spectra",
+    img: "/equipments/dermatology/hollywoodspectra.png",
+    desc: "Nd:YAG 레이저 장비로, 할리우드 토닝·제네시스 토닝 등 피부톤 관리에 사용합니다.",
+  },
+  clarity2: {
+    name: "클라리티 2",
+    engName: "Clarity II",
+    img: "/equipments/dermatology/clarity2.webp",
+    desc: "755nm·1064nm 두 가지 파장을 갖춘 레이저 장비로, 제모와 홍조·여드름 관리에 사용합니다. 냉각 기능이 함께 작동합니다.",
+  },
+  shurink: {
+    name: "슈링크 유니버스",
+    engName: "Shurink Universe",
+    img: "/equipments/dermatology/shrink_universe.webp",
+    desc: "집속 초음파(HIFU) 에너지를 피부 아래 층에 전달하는 리프팅 장비입니다.",
+  },
+  oligio: {
+    name: "올리지오",
+    engName: "Oligio",
+    img: "/equipments/dermatology/올리지오.webp",
+    desc: "고주파(RF) 에너지를 이용하는 리프팅 장비입니다.",
+  },
+  inmode: {
+    name: "인모드",
+    engName: "InMode",
+    desc: "포마(Forma, 고주파 열 에너지)와 FX(고주파 + 고전압 펄스) 두 가지 핸드피스로 구성된 장비입니다. 부위와 목적에 따라 단독 또는 함께 사용합니다.",
+  },
+  potenza: {
+    name: "포텐자",
+    engName: "Potenza",
+    desc: "미세한 바늘(마이크로니들)로 피부 속에 고주파 에너지를 전달하는 장비입니다. 모공·피부결·흉터 관리에 사용합니다.",
+  },
+  dermaShine: {
+    name: "더마샤인프로",
+    engName: "Derma Shine Pro",
+    img: "/equipments/dermatology/dermashinepro.png",
+    desc: "스킨부스터 약물을 정해진 양과 깊이로 일정하게 주입하는 자동 주입 장비입니다.",
+  },
+  ldm: {
+    name: "LDM",
+    engName: "LDM",
+    img: "/equipments/dermatology/LDM.webp",
+    desc: "고밀도 초음파를 이용한 피부 관리 장비로, 시술 후 진정·재생 관리에 함께 사용합니다.",
+  },
+  v7: {
+    name: "삼성 초음파 V7",
+    engName: "Samsung Medison V7",
+    img: "/equipments/western_medicine/021.png",
+    desc: "근골격 초음파 진단 장비입니다. 힘줄·인대·관절 주변을 영상으로 확인하며 진료합니다.",
+  },
+  carm: {
+    name: "C-arm",
+    engName: "C-arm Fluoroscopy",
+    img: "/equipments/western_medicine/c-arm.webp",
+    desc: "실시간 X-ray 투시 영상 장비입니다. 시술 중 바늘의 위치를 영상으로 확인합니다.",
+  },
+  kneeCpm: {
+    name: "무릎 CPM",
+    engName: "Knee CPM",
+    img: "/equipments/western_medicine/KneeCPM_1.webp",
+    desc: "무릎 관절을 정해진 각도와 속도로 천천히 움직여 주는 재활 장비입니다.",
+  },
+} satisfies Record<string, Equipment>;
+
+/* ---------------- 가격표 (신규) ---------------- */
+
+const INMODE_TABLE: TreatmentCategory = {
+  title: "인모드",
+  headers: ["첫만남 이벤트"],
+  items: [
+    { name: "FX 또는 포마 1부위", prices: ["9,000"] },
+    { name: "FX 또는 포마 얼굴 전체", prices: ["34,000"] },
+    { name: "FX + 포마 얼굴 전체", prices: ["59,000"] },
+  ],
+};
+
+// TODO(원장님 확인): 포텐자 가격
+const POTENZA_TABLE: TreatmentCategory = {
+  title: "포텐자",
+  headers: ["가격"],
+  items: [{ name: "포텐자 (팁 종류에 따라 상이)", prices: ["상담 시 안내"] }],
+};
+
+const [BOOSTER_TABLE, MEDICAL_CARE_TABLE, BOTOX_TABLE] = SKIN_CARE_DATA;
+const { note: _botoxNote, ...BOTOX_TABLE_NO_NOTE } = BOTOX_TABLE;
+void _botoxNote;
+
+/* ---------------- 피부·미용 ---------------- */
+
+const toning: ClinicPage = {
+  path: "/skin/toning",
+  title: "레이저토닝",
+  eng: "Laser Toning",
+  lead: "기미·잡티·칙칙한 톤이 고민일 때, 피부 상태를 보고 토닝 종류를 정합니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "이런 분께",
+      items: [
+        { title: "기미·잡티", desc: "얼굴 전체에 옅게 퍼진 색소가 신경 쓰이는 분" },
+        { title: "칙칙한 톤", desc: "피부톤이 고르지 않고 어두워 보이는 분" },
+        { title: "여드름 자국", desc: "붉거나 거뭇하게 남은 자국이 있는 분" },
+      ],
+    },
+    { type: "equipment", items: [EQ.picoPlus, EQ.hollywood] },
+    { type: "prices", tables: PIGMENT_DATA },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "10~20분 (진정관리 포함 30분 내외)" },
+        { label: "마취", value: "대부분 필요 없음" },
+        { label: "일상생활", value: "당일 세안·화장 가능" },
+        { label: "권장 간격", value: "1~2주 간격, 피부 상태에 따라 조정" },
+      ],
+    },
+    { type: "list", title: "주의사항 · 부작용", items: SKIN_CAUTIONS_BASE },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "토닝은 몇 번 받아야 하나요?",
+          a: "색소의 종류와 깊이에 따라 다릅니다. 진료 후 피부 상태에 맞춰 횟수와 간격을 안내해 드립니다.",
+        },
+        {
+          q: "피코토닝과 할리우드토닝은 뭐가 다른가요?",
+          a: "레이저를 조사하는 시간 단위(피코초 / 나노초)가 다른 장비입니다. 색소 상태와 피부 예민도를 보고 선택합니다.",
+        },
+      ],
+    },
+  ],
+};
+
+const lifting: ClinicPage = {
+  path: "/skin/lifting",
+  title: "리프팅",
+  eng: "Lifting",
+  lead: "슈링크 유니버스 · 올리지오 · 인모드. 처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "이런 분께",
+      items: [
+        { title: "턱선·이중턱", desc: "얼굴 윤곽이 흐려졌다고 느끼는 분" },
+        { title: "탄력 저하", desc: "피부가 얇아지고 탄력이 떨어진 분" },
+        { title: "볼살·심부볼", desc: "부분적으로 볼륨이 신경 쓰이는 분" },
+      ],
+    },
+    {
+      type: "equipment",
+      items: [EQ.shurink, EQ.oligio, EQ.inmode],
+    },
+    {
+      type: "prices",
+      tables: [INMODE_TABLE, ...LIFTING_DATA],
+      notice: ["인모드 첫만남 이벤트는 첫 방문 시 1회 적용됩니다."],
+    },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "부위·샷 수에 따라 20~40분" },
+        { label: "마취", value: "필요 시 마취 크림 도포" },
+        { label: "일상생활", value: "당일 세안·화장 가능" },
+        { label: "권장 간격", value: "장비·샷 수에 따라 상담 시 안내" },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "시술 중 뜨겁거나 찌릿한 느낌이 있을 수 있습니다.",
+        "시술 후 일시적인 붉어짐, 부기, 뻐근함, 저린 느낌이 생길 수 있으며 대부분 수일 내 가라앉습니다.",
+        "드물게 화상, 물집, 멍, 일시적 감각 저하가 생길 수 있어 이상 증상이 있으면 바로 연락 주세요.",
+        "얼굴에 보형물·금속 이식물, 필러 시술 이력이 있다면 상담 시 꼭 알려 주세요.",
+        "시술 효과와 유지 기간은 개인에 따라 다를 수 있습니다.",
+      ],
+    },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "슈링크, 올리지오, 인모드 중 뭘 받아야 하나요?",
+          a: "세 장비는 에너지 종류(초음파 / 고주파)와 작용하는 깊이가 다릅니다. 진료 후 피부 두께와 고민 부위에 맞춰 안내해 드립니다.",
+        },
+      ],
+    },
+  ],
+};
+
+const acne: ClinicPage = {
+  path: "/skin/acne",
+  title: "홍조·여드름·모공",
+  eng: "Redness · Acne · Pore",
+  lead: "붉은기, 반복되는 여드름, 넓어진 모공과 거친 피부결을 관리합니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "이런 분께",
+      items: [
+        { title: "홍조", desc: "얼굴이 쉽게 붉어지고 붉은기가 남는 분" },
+        { title: "여드름", desc: "같은 자리에 여드름이 반복되는 분" },
+        { title: "모공·피부결", desc: "모공이 넓어 보이고 피부결이 거친 분" },
+      ],
+    },
+    { type: "equipment", items: [EQ.clarity2, EQ.picoPlus, EQ.potenza] },
+    { type: "prices", tables: [...ACNE_DATA, POTENZA_TABLE] },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "시술 종류에 따라 20~60분" },
+        { label: "마취", value: "피코프락셀·포텐자는 마취 크림 도포" },
+        { label: "일상생활", value: "프락셀·포텐자 후 1~3일 붉어짐 가능" },
+        { label: "권장 간격", value: "2~4주 간격, 피부 상태에 따라 조정" },
+      ],
+    },
+    { type: "list", title: "주의사항 · 부작용", items: SKIN_CAUTIONS_BASE },
+  ],
+};
+
+const booster: ClinicPage = {
+  path: "/skin/booster",
+  title: "스킨부스터",
+  eng: "Skin Booster",
+  lead: "쥬베룩 · PN · PDRN. 피부 상태에 맞는 약물을 골라 자동 주입기로 고르게 주입합니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "이런 분께",
+      items: [
+        { title: "건조·속당김", desc: "보습제를 발라도 속건조가 있는 분" },
+        { title: "얇아진 피부", desc: "피부가 얇고 예민해진 분" },
+        { title: "피부결", desc: "잔주름·거친 결이 신경 쓰이는 분" },
+      ],
+    },
+    { type: "equipment", items: [EQ.dermaShine, EQ.ldm] },
+    { type: "prices", tables: [BOOSTER_TABLE, MEDICAL_CARE_TABLE] },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "마취 포함 40분~1시간" },
+        { label: "마취", value: "마취 크림 도포" },
+        { label: "일상생활", value: "주입 자국이 1~3일 남을 수 있음" },
+        { label: "권장 간격", value: "2~4주 간격 3회 권장, 상담 시 조정" },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "주입 부위에 작은 엠보싱, 붉은 자국, 멍이 생길 수 있으며 대부분 수일 내 가라앉습니다.",
+        "드물게 염증, 결절, 알레르기 반응이 생길 수 있어 이상 증상이 있으면 바로 연락 주세요.",
+        "시술 당일은 음주·사우나·격한 운동을 피해 주세요.",
+        "임신·수유 중이거나 약물 알레르기가 있으면 상담 시 꼭 알려 주세요.",
+      ],
+    },
+  ],
+};
+
+const botox: ClinicPage = {
+  path: "/skin/botox",
+  title: "보톡스",
+  eng: "Botulinum Toxin",
+  lead: "이마·미간·눈가 주름, 사각턱, 침샘, 측두근. MD 원장님이 직접 진료하고 시술합니다.",
+  mdNote: MD_NOTE,
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    { type: "prices", tables: [BOTOX_TABLE_NO_NOTE] },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "10~15분" },
+        { label: "마취", value: "필요 시 마취 크림 또는 냉각" },
+        { label: "일상생활", value: "당일 세안·화장 가능" },
+        { label: "효과 시작", value: "보통 3~7일 후부터, 개인차 있음" },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "주사 부위에 일시적인 붉어짐, 부기, 멍이 생길 수 있습니다.",
+        "드물게 두통, 표정 비대칭, 눈꺼풀 처짐, 씹을 때 힘 빠짐 등이 생길 수 있으며 대부분 시간이 지나며 회복됩니다.",
+        "시술 후 4~6시간은 눕지 말고, 당일은 시술 부위를 문지르거나 마사지하지 마세요.",
+        "임신·수유 중이거나 신경근육 질환, 복용 중인 약이 있으면 상담 시 꼭 알려 주세요.",
+      ],
+    },
+  ],
+};
+
+const hairRemoval: ClinicPage = {
+  path: "/skin/hair-removal",
+  title: "제모",
+  eng: "Laser Hair Removal",
+  lead: "여성·남성 부위별 레이저 제모. 클라리티2 냉각 기능과 함께 진행합니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    { type: "equipment", items: [EQ.clarity2] },
+    { type: "prices", tables: HAIR_REMOVAL_DATA },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "부위에 따라 5~40분" },
+        { label: "준비", value: "시술 전날 면도 (뽑거나 왁싱은 피해 주세요)" },
+        { label: "일상생활", value: "당일 샤워 가능, 사우나·때밀이는 피하기" },
+        { label: "권장 간격", value: "4~8주 간격, 부위에 따라 조정" },
+      ],
+    },
+    { type: "list", title: "주의사항 · 부작용", items: SKIN_CAUTIONS_BASE },
+  ],
+};
+
+const tattoo: ClinicPage = {
+  path: "/skin/tattoo",
+  title: "문신제거",
+  eng: "Tattoo Removal",
+  lead: "피코 레이저로 문신 색소를 나눠서 제거합니다. 크기별 가격을 공개합니다.",
+  heroImage: "/clinic/skin-center.webp",
+  blocks: [
+    { type: "equipment", items: [EQ.picoPlus] },
+    {
+      type: "prices",
+      tables: TATTOO_DATA,
+      notice: ["문신의 색·깊이에 따라 필요한 횟수가 다릅니다."],
+    },
+    {
+      type: "info",
+      title: "시술 정보",
+      items: [
+        { label: "소요 시간", value: "크기에 따라 10~30분" },
+        { label: "마취", value: "마취 크림 도포" },
+        { label: "일상생활", value: "딱지·물집이 생길 수 있어 재생 관리 필요" },
+        { label: "권장 간격", value: "6~8주 간격" },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "시술 직후 하얗게 부풀어 오르거나 붉어지고, 이후 딱지·물집이 생길 수 있습니다.",
+        "드물게 색소침착, 색소 탈실, 흉터가 생길 수 있습니다.",
+        "색상(특히 초록·파랑·노랑 계열)과 깊이에 따라 완전히 지워지지 않을 수 있습니다.",
+        "딱지는 억지로 떼지 말고, 시술 부위는 자외선을 피해 주세요.",
+      ],
+    },
+  ],
+};
+
+/* ---------------- 통증 ---------------- */
+
+const pain: ClinicPage = {
+  path: "/pain",
+  title: "초음파 통증 진료",
+  eng: "Ultrasound Pain Clinic",
+  lead: "아픈 곳을 초음파로 직접 보면서 진료합니다. 어디가, 어떻게 문제인지 화면으로 함께 확인합니다.",
+  heroImage: "/clinic/lobby.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "부위별 진료",
+      items: [
+        { title: "목 · 어깨", desc: "목 디스크, 어깨 통증, 오십견, 회전근개 손상" },
+        { title: "허리", desc: "허리 디스크, 척추관 협착, 급성 요통·염좌" },
+        { title: "무릎", desc: "퇴행성 무릎 통증, 인대·연골 주변 통증" },
+        { title: "손목 · 팔꿈치 · 발목", desc: "손목터널, 테니스·골프 엘보, 발목 염좌" },
+      ],
+    },
+    {
+      type: "steps",
+      title: "진료는 이렇게 진행됩니다",
+      items: [
+        {
+          title: "문진 · 초음파 확인",
+          desc: "언제부터, 어떤 동작에서 아픈지 듣고 통증 부위를 초음파로 확인합니다.",
+        },
+        {
+          title: "부위에 맞춘 치료",
+          desc: "확인한 위치와 상태에 맞춰 치료 방법을 정합니다.",
+        },
+        {
+          title: "경과 확인",
+          desc: "재방문 때 증상 변화를 듣고, 필요하면 다시 초음파로 확인합니다.",
+        },
+      ],
+    },
+    {
+      type: "equipment",
+      title: "장비",
+      items: [EQ.v7, EQ.carm],
+    },
+    {
+      type: "links",
+      title: "함께 보면 좋은 진료",
+      items: [
+        {
+          label: "C-arm 신경차단술",
+          desc: "디스크·협착으로 팔다리가 저리고 당길 때",
+          to: "/pain/c-arm",
+        },
+        {
+          label: "입원재활",
+          desc: "교통사고·수술 후 집중 치료가 필요할 때",
+          to: "/rehab",
+        },
+      ],
+    },
+  ],
+};
+
+const carm: ClinicPage = {
+  path: "/pain/c-arm",
+  title: "C-arm 신경차단술",
+  eng: "C-arm Guided Nerve Block",
+  lead: "C-arm 투시 영상으로 바늘 위치를 실시간 확인하며, 통증과 관련된 신경 주변에 약물을 주입하는 시술입니다.",
+  mdNote: MD_NOTE,
+  heroImage: "/clinic/lobby.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "이런 분께",
+      items: [
+        { title: "디스크", desc: "목·허리 디스크로 팔이나 다리가 저리고 당기는 분" },
+        { title: "척추관 협착", desc: "걸으면 다리가 저려 자주 쉬어야 하는 분" },
+        { title: "만성 통증", desc: "약·물리치료를 해도 통증이 계속되는 분" },
+      ],
+    },
+    { type: "equipment", items: [EQ.carm] },
+    {
+      type: "steps",
+      title: "시술 과정",
+      items: [
+        { title: "진찰 · 영상 확인", desc: "증상과 기존 검사 결과를 확인하고 시술 여부를 정합니다." },
+        { title: "시술", desc: "C-arm 영상으로 위치를 확인하며 약물을 주입합니다. 보통 10~20분 걸립니다." },
+        { title: "안정 후 귀가", desc: "시술 후 30분 내외 안정을 취한 뒤 귀가합니다." },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "시술 부위의 일시적인 통증, 멍, 뻐근함이 있을 수 있습니다.",
+        "일시적으로 다리·팔에 힘이 빠지거나 감각이 둔해질 수 있어 당일 운전은 피해 주세요.",
+        "드물게 감염, 출혈, 두통, 약물 반응(혈당 상승, 얼굴 붉어짐 등)이 생길 수 있습니다.",
+        "당뇨, 혈액을 묽게 하는 약 복용, 임신 가능성, 약물 알레르기가 있으면 반드시 미리 알려 주세요.",
+        "효과와 유지 기간은 개인에 따라 다를 수 있습니다.",
+      ],
+    },
+  ],
+};
+
+/* ---------------- 입원재활 ---------------- */
+
+const rehab: ClinicPage = {
+  path: "/rehab",
+  title: "입원재활",
+  eng: "Inpatient Rehabilitation",
+  lead: "교통사고, 수술 후, 골절 후. 회복에만 집중할 수 있도록 식사와 재활 환경을 갖췄습니다.",
+  heroImage: "/clinic/rehab-7f.webp",
+  blocks: [
+    {
+      type: "feature",
+      id: "meal",
+      eyebrow: "MEAL",
+      title: "입원 생활의 절반은 식사입니다",
+      body: [
+        // TODO(원장님 확인): 식사 관련 사실 정보로 교체
+        "회복기에는 잘 먹는 것이 치료의 일부입니다.",
+        "이현한방병원은 입원 환자 식사를 가장 신경 쓰는 부분으로 생각합니다.",
+      ],
+      points: ["[확인 필요] 조리 방식", "[확인 필요] 식단 구성", "[확인 필요] 특별식·간식"],
+    },
+    {
+      type: "feature",
+      id: "cpm",
+      eyebrow: "CPM",
+      title: "무릎 CPM · 어깨 CPM 모두 보유",
+      body: [
+        "CPM은 수술 후 굳기 쉬운 관절을 기계가 정해진 각도와 속도로 천천히 움직여 주는 재활 장비입니다.",
+        "무릎용과 어깨용을 모두 갖추고 있어 인공관절·회전근개 수술 후 재활에 사용합니다.",
+      ],
+      img: "/equipments/western_medicine/KneeCPM_1.webp",
+      imgAlt: "무릎 CPM 장비",
+    },
+    {
+      type: "gallery",
+      id: "facility",
+      title: "병실 · 재활 공간",
+      images: [
+        { src: "/hospital-interior/Two-Person-Room-2-3-2.webp", alt: "병실" },
+        { src: "/hospital-interior/Physical-Therapy-Room.webp", alt: "물리치료실" },
+        { src: "/hospital-interior/Exercise-Therapy-Room.webp", alt: "운동치료실" },
+        { src: "/clinic/rehab-7f.webp", alt: "입원 병동" },
+      ],
+    },
+    {
+      type: "cards",
+      title: "입원 대상",
+      items: [
+        { title: "교통사고", desc: "사고 후 목·허리 통증, 두통, 어지럼 등 후유증" },
+        { title: "수술 후 재활", desc: "인공관절, 척추 유합술, 회전근개 봉합술 후" },
+        { title: "골절 후", desc: "깁스·고정 후 관절이 굳고 근력이 떨어진 경우" },
+        { title: "비수술 척추질환", desc: "목·허리 디스크, 척추관 협착 집중 치료" },
+      ],
+    },
+    {
+      type: "text",
+      id: "insurance",
+      title: "교통사고 자동차보험",
+      body: [
+        "교통사고 환자는 자동차보험으로 진료와 입원이 가능합니다.",
+        "보험사 접수번호를 알려 주시면 원무과에서 접수를 도와드립니다.",
+      ],
+    },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "입원 상담은 어떻게 하나요?",
+          a: "전화(054-471-2000)나 카카오톡으로 문의해 주세요. 현재 상태와 수술·사고 일자를 알려 주시면 입원 가능 여부를 안내해 드립니다.",
+        },
+        {
+          q: "주말에도 입원·진료가 되나요?",
+          a: "주말·공휴일에도 오전 9시~오후 3시 진료합니다. 입원 병동은 365일 운영합니다.",
+        },
+      ],
+    },
+    {
+      type: "links",
+      title: "함께 보면 좋은 진료",
+      items: [
+        { label: "암 면역 클리닉", desc: "암 치료 중·후 입원 관리", to: "/cancer" },
+        { label: "초음파 통증 진료", desc: "외래로 통증 부위 확인", to: "/pain" },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 암 면역 ---------------- */
+
+const cancer: ClinicPage = {
+  path: "/cancer",
+  title: "암 면역 클리닉",
+  eng: "Cancer Immune Care",
+  lead: "암 치료 중이거나 치료를 마친 분께, 현재 치료 일정을 확인한 뒤 면역 관련 주사 요법과 입원 관리를 안내합니다.",
+  heroImage: "/clinic/rehab-7f.webp",
+  blocks: [
+    {
+      type: "cards",
+      title: "주사 요법",
+      lead: "모든 요법은 담당 의사가 현재 상태와 치료 일정을 확인한 뒤 적용 여부를 결정합니다.",
+      items: [
+        {
+          title: "싸이모신 알파1",
+          desc: "면역 조절 작용이 알려진 펩타이드 성분의 주사제입니다.",
+        },
+        {
+          title: "미슬토 (압노바)",
+          desc: "유럽에서 암 환자 보조 요법으로 사용되어 온 겨우살이 추출 주사제입니다.",
+        },
+        {
+          title: "고용량 비타민C",
+          desc: "정맥 주사로 고용량의 비타민C를 투여하는 요법입니다.",
+        },
+      ],
+    },
+    {
+      type: "steps",
+      title: "진행 과정",
+      items: [
+        {
+          title: "상담 · 자료 확인",
+          desc: "진단명, 수술·항암·방사선 치료 일정과 최근 검사 결과를 확인합니다.",
+        },
+        {
+          title: "요법 계획",
+          desc: "현재 치료와 겹치지 않도록 요법과 일정을 정합니다.",
+        },
+        {
+          title: "외래 또는 입원",
+          desc: "통원 치료가 어렵거나 관리가 필요한 경우 입원하여 진행할 수 있습니다.",
+        },
+      ],
+    },
+    {
+      type: "list",
+      title: "꼭 알아 두세요",
+      items: [
+        "면역 관련 주사 요법은 수술·항암·방사선 등 기존 암 치료를 대신하지 않습니다.",
+        "주사 부위 통증·붉어짐, 발열, 피로감 등이 생길 수 있으며, 드물게 알레르기 반응이 있을 수 있습니다.",
+        "반응과 경과는 개인에 따라 다를 수 있습니다.",
+        "처음 방문하실 때 진단서·최근 검사 결과지, 복용 중인 약 목록을 가져와 주세요.",
+      ],
+    },
+    {
+      type: "links",
+      title: "함께 보면 좋은 진료",
+      items: [{ label: "입원재활", desc: "식사 · 병실 · 재활 환경", to: "/rehab" }],
+    },
+  ],
+};
+
+export const CLINIC_PAGES: ClinicPage[] = [
+  pain,
+  carm,
+  rehab,
+  cancer,
+  toning,
+  lifting,
+  acne,
+  booster,
+  botox,
+  hairRemoval,
+  tattoo,
+];
+
+// 예전 주소 → 새 주소 (네이버 광고·블로그 링크 유지용)
+export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
+  { from: "/care/botox", to: "/skin/botox" },
+  { from: "/care/skinbooster", to: "/skin/booster" },
+  { from: "/care/scaling", to: "/skin/booster" },
+  { from: "/care", to: "/skin/booster" },
+  { from: "/acne/pico", to: "/skin/toning" },
+  { from: "/acne/hollywood", to: "/skin/toning" },
+  { from: "/acne/genesis", to: "/skin/toning" },
+  { from: "/acne/clarity2", to: "/skin/acne" },
+  { from: "/acne/goldPTT", to: "/skin/acne" },
+  { from: "/acne", to: "/skin/acne" },
+  { from: "/pigment", to: "/skin/toning" },
+  { from: "/hair-removal/women", to: "/skin/hair-removal" },
+  { from: "/hair-removal/men", to: "/skin/hair-removal" },
+  { from: "/hair-removal", to: "/skin/hair-removal" },
+  { from: "/lifting/shurink", to: "/skin/lifting" },
+  { from: "/lifting/oligio", to: "/skin/lifting" },
+  { from: "/lifting", to: "/skin/lifting" },
+  { from: "/tattoo/500coin", to: "/skin/tattoo" },
+  { from: "/tattoo/1x5", to: "/skin/tattoo" },
+  { from: "/tattoo/1x10", to: "/skin/tattoo" },
+  { from: "/tattoo/9x5", to: "/skin/tattoo" },
+  { from: "/tattoo", to: "/skin/tattoo" },
+  { from: "/aftereffects", to: "/rehab" },
+];

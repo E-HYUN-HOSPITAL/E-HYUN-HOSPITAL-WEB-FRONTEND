@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./header.module.scss";
-import { HEADER_MENU, type SubMenuItem } from "../../../data/menu";
+import { HEADER_MENU, MOBILE_MENU, type SubMenuItem } from "../../../data/menu";
 
 type Props = {
   sectionRefs: {
@@ -47,7 +47,13 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
           console.warn(`Ref not found for key: ${item.key}`);
         }
       } else {
-        window.location.href = "/";
+        // 다른 페이지에서 병원안내 항목을 누르면 메인으로 이동 후 해당 섹션으로 스크롤
+        try {
+          sessionStorage.setItem("scrollTo", item.key);
+        } catch {
+          /* ignore */
+        }
+        navigate("/");
       }
 
       setIsHovered(false);
@@ -78,14 +84,45 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
           {HEADER_MENU.map((mainItem) => (
             <li
               key={mainItem.key}
-              className={styles.navItem}
+              className={`${styles.navItem} ${
+                mainItem.href && location.pathname.startsWith(mainItem.href)
+                  ? styles.navItemActive
+                  : ""
+              }`}
               onClick={() => {
-                if (mainItem.key === "intro_main") {
+                if (mainItem.href) {
+                  navigate(mainItem.href);
+                  setIsHovered(false);
+                } else if (mainItem.key === "intro_main") {
                   goHome();
                 }
               }}
             >
               <span>{mainItem.label}</span>
+              {mainItem.children.length > 1 && (
+                <ul className={styles.navSub}>
+                  {mainItem.children.map((subItem) => (
+                    <li key={subItem.label}>
+                      <a
+                        href={subItem.type === "link" ? subItem.key : "#"}
+                        className={`${styles.subLink} ${
+                          location.pathname === "/" &&
+                          subItem.type === "scroll" &&
+                          activeSection === subItem.key
+                            ? styles.active
+                            : ""
+                        }`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleMenuClick(e, subItem);
+                        }}
+                      >
+                        {subItem.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
@@ -108,11 +145,11 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
         className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ""}`}
         aria-hidden={!mobileOpen}
       >
-        {HEADER_MENU.map((mainItem) => (
-          <section key={mainItem.key} className={styles.mobileSection}>
-            <h3 className={styles.mobileSectionTitle}>{mainItem.label}</h3>
+        {MOBILE_MENU.map((section) => (
+          <section key={section.title} className={styles.mobileSection}>
+            <h3 className={styles.mobileSectionTitle}>{section.title}</h3>
             <ul className={styles.mobileList}>
-              {mainItem.children.map((subItem) => (
+              {section.items.map((subItem) => (
                 <li key={subItem.label}>
                   <a
                     href={subItem.type === "link" ? subItem.key : "/"}
@@ -135,31 +172,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
         ))}
       </nav>
 
-      <div className={styles.dropdownContainer}>
-        <div className={styles.dropdownContent}>
-          {HEADER_MENU.map((mainItem) => (
-            <ul key={mainItem.key} className={styles.subList}>
-              {mainItem.children.map((subItem) => (
-                <li key={subItem.label}>
-                  <a
-                    href={subItem.type === "link" ? subItem.key : "#"}
-                    className={`${styles.subLink} ${
-                      location.pathname === "/" &&
-                      subItem.type === "scroll" &&
-                      activeSection === subItem.key
-                        ? styles.active
-                        : ""
-                    }`}
-                    onClick={(e) => handleMenuClick(e, subItem)}
-                  >
-                    {subItem.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <div className={styles.dropdownContainer} />
     </div>
   );
 };

@@ -7,9 +7,12 @@ import { join } from "node:path";
 const dist = "dist";
 const indexHtml = join(dist, "index.html");
 
-const menuSrc = readFileSync("src/data/menu.ts", "utf8");
+const src =
+  readFileSync("src/data/menu.ts", "utf8") +
+  readFileSync("src/data/clinic-pages.ts", "utf8");
+// 메뉴 key, 페이지 path, 예전 주소(from) 모두 포함
 const routes = new Set(
-  [...menuSrc.matchAll(/key:\s*"(\/[^"]*)"/g)].map((m) => m[1]),
+  [...src.matchAll(/(?:key|path|from):\s*"(\/[^"#]*)/g)].map((m) => m[1]),
 );
 // 각 메뉴의 상위 경로도 포함 (/care, /acne ...)
 for (const r of [...routes]) {

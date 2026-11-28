@@ -48,19 +48,51 @@
   padding-right: 3rem;
 
   .navItem {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 600;
     color: #333;
+    white-space: nowrap;
+    padding: 0 0.4rem;
     cursor: pointer;
     height: 100%;
     display: flex;
     align-items: center;
 
     &:hover {
-      color: #70605a;
+      color: #000;
+      text-decoration: underline;
+      text-underline-offset: 6px;
     }
+  }
+
+  .navItemActive {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+/* 넓지 않은 PC 화면에서 메뉴 11개가 한 줄에 들어가도록 */
+@media (max-width: 1400px) and (min-width: 769px) {
+  .logo {
+    margin: 0 1.5rem;
+    height: 2rem;
+  }
+  .mainNav {
+    padding-right: 1rem;
+    .navItem {
+      font-size: 0.9rem;
+      padding: 0 0.25rem;
+    }
+  }
+  .dropdownContent {
+    padding-left: 190px;
+    padding-right: 1rem;
+  }
+  .subList .subLink {
+    font-size: 0.85rem;
   }
 }
 
@@ -84,11 +116,59 @@
   z-index: 1001;
 }
 
-.container:hover .dropdownContainer,
-.container.open .dropdownContainer {
-  max-height: 30rem;
-  opacity: 1;
-  padding: 2rem 0;
+/* 전체 펼침 패널은 사용하지 않음 (메뉴별 드롭다운으로 대체) */
+.dropdownContainer {
+  display: none;
+}
+
+/* 각 상단 메뉴 바로 아래에 하위 메뉴 표시 */
+.mainNav .navItem {
+  position: relative;
+}
+
+.navSub {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  list-style: none;
+  margin: 0;
+  min-width: 170px;
+  padding: 1rem 1.25rem;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  z-index: 1003;
+  cursor: default;
+  background: #fff;
+  border: 1px solid #eee;
+  border-top: 2px solid #111;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+  .subLink {
+    display: block;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: #777;
+    white-space: nowrap;
+
+    &:hover {
+      color: #000;
+      font-weight: 600;
+    }
+
+    &.active {
+      color: #000;
+      font-weight: 700;
+    }
+  }
+}
+
+.mainNav .navItem:hover .navSub {
+  display: flex;
 }
 
 .dropdownContent {
@@ -123,12 +203,12 @@
     white-space: nowrap;
 
     &:hover {
-      color: #70605a;
+      color: #000;
       font-weight: 600;
     }
 
     &.active {
-      color: #70605a;
+      color: #000;
       font-weight: 700;
     }
   }
