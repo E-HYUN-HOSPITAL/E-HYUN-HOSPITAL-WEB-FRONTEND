@@ -346,6 +346,15 @@ $max: 1080px;
   }
 }
 
+.infographic {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
 /* 원장 소개 (통증) */
 .profile {
   background: $ink;

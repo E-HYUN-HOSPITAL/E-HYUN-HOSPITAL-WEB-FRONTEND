@@ -191,6 +191,18 @@ const BlockView = ({ block }: { block: Block }) => {
           </div>
         </section>
       );
+    case "image":
+      return (
+        <section id={block.id} className={styles.section}>
+          {block.title && <h2 className={styles.h2}>{block.title}</h2>}
+          <img
+            className={styles.infographic}
+            src={block.src}
+            alt={block.alt}
+            loading="lazy"
+          />
+        </section>
+      );
     case "procedures":
       return (
         <section id={block.id} className={styles.section}>

@@ -46,6 +46,7 @@ export type Block =
       images: { src: string; alt: string }[];
     }
   | { type: "procedures"; id?: string; title?: string; category: string }
+  | { type: "image"; id?: string; title?: string; src: string; alt: string }
   | { type: "priceList"; id?: string; title?: string; procedure: SkinProcedure }
   | {
       type: "profile";
@@ -842,6 +843,12 @@ const cancer: ClinicPage = {
           desc: "진단명과 치료 단계, 컨디션에 따라 구성을 달리합니다.",
         },
       ],
+    },
+    {
+      type: "image",
+      title: "암 수술 후 면역치료",
+      src: "/clinic/cancer-immune-infographic.webp",
+      alt: "암 수술 후 면역치료 인포그래픽 — 싸이모신알파1, 상황균사체, 미슬토요법, 고용량 비타민C 주사와 면역세포의 관계",
     },
     {
       type: "cards",
