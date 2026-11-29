@@ -575,7 +575,10 @@ const booster: SkinCategory = {
       eng: "Medical Skincare",
       summary: "스케일링 · 아쿠아필 · 인소닉 · 필링",
       desc: ["시술 전후 또는 단독으로 받을 수 있는 피부 관리 프로그램입니다."],
-      equipment: { name: "인소닉 물방울리프팅" },
+      equipment: {
+        name: "인소닉 물방울리프팅",
+        img: "/equipments/clean/insonic.webp",
+      },
       eventHeaders: ["1회", "3회", "5회", "10회"],
       events: [
         { name: "스케일링 관리", prices: ["33,000", "-", "-", "-"] },

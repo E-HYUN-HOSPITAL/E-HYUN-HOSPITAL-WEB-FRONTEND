@@ -158,6 +158,7 @@ const EQ = {
   ldm: {
     name: "인소닉 물방울리프팅",
     engName: "Insonic",
+    img: "/equipments/clean/insonic.webp",
     desc: "고밀도 초음파를 이용한 피부 관리 장비로, 시술 후 진정·재생 관리에 함께 사용합니다.",
   },
   v7: {
@@ -513,12 +514,12 @@ const pain: ClinicPage = {
     {
       type: "profile",
       eyebrow: "ULTRASOUND",
-      title: "삼성메디슨 Key Doctor가 직접 봅니다",
+      title: "삼성메디슨 키닥터가 직접 봅니다",
       body: [
-        "삼성메디슨 초음파 Key Doctor가 통증 부위를 초음파로 직접 보며 진료합니다.",
+        "삼성메디슨 초음파 키닥터가 통증 부위를 초음파로 직접 보며 진료합니다.",
         "어디가, 어떻게 문제인지 화면으로 함께 확인하고, 확인한 위치에 맞춰 치료합니다.",
       ],
-      badges: ["삼성메디슨 Key Doctor", "초음파 · X-ray 확인 진료"],
+      badges: ["삼성메디슨 키닥터", "초음파 · X-ray 확인 진료"],
     },
     {
       type: "cards",

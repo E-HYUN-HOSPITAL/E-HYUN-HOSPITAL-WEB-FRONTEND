@@ -41,7 +41,11 @@ const DATA: Record<"skin" | "pain", Eq[]> = {
       eng: "Derma Shine Pro",
       img: "/equipments/dermatology/dermashinepro.png",
     },
-    { name: "인소닉 물방울리프팅", eng: "Insonic" },
+    {
+      name: "인소닉 물방울리프팅",
+      eng: "Insonic",
+      img: "/equipments/clean/insonic.webp",
+    },
     {
       name: "아쿠아필",
       eng: "AquaPeel",
