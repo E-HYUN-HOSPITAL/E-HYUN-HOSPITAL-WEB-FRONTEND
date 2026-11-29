@@ -1,132 +1,116 @@
 .container {
   width: 100%;
-  min-height: 50rem;
+  background: #f6f6f6;
+  color: #111;
+  padding: 5rem 0 4rem;
+}
+
+.head {
+  max-width: 1080px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: #fff5f0;
-  padding: 2rem 0;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
 
-  .content {
-    width: 80%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    gap: 3rem;
-    max-width: 1400px;
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #b8435a;
+}
 
-    .textArea {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 1rem;
-      flex: 1.2;
+.title {
+  margin: 0.6rem 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
 
-      .titleBox {
-        font-size: 3em;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        color: #70605a;
-        font-family: "Cormorant Garamond", serif;
-        font-weight: 800;
-      }
+.desc {
+  margin: 0;
+  color: #666;
+}
 
-      .subTitle {
-        font-size: 2em;
-        font-weight: 600;
-      }
+.nav {
+  display: flex;
+  gap: 0.5rem;
 
-      .descBox {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        color: #787878;
-        font-size: 1em;
-        font-weight: 400;
-      }
-    }
-
-    .slider {
-      width: 45%;
-      object-fit: cover;
-      flex: 1;
-
-      img {
-        width: 100%;
-        height: 23rem;
-        object-fit: cover;
-      }
-    }
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
   }
 }
 
-@media (max-width: 1024px) {
-  .container {
-    min-height: 40rem;
+.track {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem));
+  padding: 0 max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem)) 0.5rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 
-  .content {
-    width: 90%;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-
-    .textArea {
-      width: 100%;
-      align-items: center;
-      text-align: center;
-
-      .titleBox {
-        font-size: 2.5em;
-        align-items: center;
-      }
-      .subTitle {
-        font-size: 1.5em;
-      }
-      .descBox {
-        align-items: center;
-      }
-    }
-
-    .slider {
-      width: 100%;
-      max-width: 500px;
-    }
+  li {
+    position: relative;
+    flex: 0 0 min(520px, 82vw);
+    scroll-snap-align: start;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #ddd;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  span {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
   }
 }
 
 @media (max-width: 768px) {
   .container {
-    min-height: auto;
-    padding: 3rem 0;
+    padding: 3.5rem 0 3rem;
   }
+  .head {
+    padding: 0 1.25rem;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
+  .nav {
+    display: none;
+  }
+  .track {
+    padding: 0 1.25rem 0.5rem;
+    scroll-padding: 0 1.25rem;
 
-  .content {
-    width: 90%;
-
-    .textArea {
-      .titleBox {
-        font-size: 2em;
-      }
-      .subTitle {
-        font-size: 1.2em;
-      }
-      .descBox {
-        font-size: 0.9em;
-      }
-    }
-
-    .slider {
-      img {
-        height: auto;
-        max-height: 20rem;
-      }
+    li {
+      flex-basis: 86vw;
     }
   }
 }

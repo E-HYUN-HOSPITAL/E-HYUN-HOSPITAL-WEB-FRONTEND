@@ -93,5 +93,4 @@ export const DOCTOR_DATA: { [key: string]: DoctorType } = {
       "Recent Domestic and International Trends in Clinical Research of Herbal Medicine Treatment for Crohn’s disease",
     ],
   },
-
 };

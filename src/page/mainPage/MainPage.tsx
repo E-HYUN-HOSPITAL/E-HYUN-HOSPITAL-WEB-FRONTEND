@@ -10,6 +10,7 @@ import { MainPageComponent } from "../../components/main/page";
 import { PromisePage } from "../../components/promise/page";
 import { NonCoveredPage } from "../../components/non-covered/page";
 import { RouteToComePage } from "../../components/route-to-come/page";
+import { PartsSection } from "../../components/parts/PartsSection";
 import styles from "./mainpage.module.scss";
 
 function MainPage() {
@@ -54,6 +55,24 @@ function MainPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // 다른 페이지에서 '병원안내' 하위 메뉴를 눌러 들어온 경우 해당 섹션으로 이동
+  useEffect(() => {
+    let key: string | null = null;
+    try {
+      key = sessionStorage.getItem("scrollTo");
+      sessionStorage.removeItem("scrollTo");
+    } catch {
+      /* ignore */
+    }
+    if (!key) return;
+    const t = window.setTimeout(() => {
+      const ref = sectionRefs[key as keyof typeof sectionRefs];
+      if (ref) handleScroll(ref);
+    }, 400);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
     if (ref.current) {
       const HEADER_HEIGHT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) * 16 || 72;
@@ -73,6 +92,7 @@ function MainPage() {
         handleScroll={handleScroll}
       />
       <MainPageComponent />
+      <PartsSection />
       <IntroducePage ref={introduceRef} />
       <PromisePage />
       {/*<DoctorInfoPage ref={doctorRef} />*/}

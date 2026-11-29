@@ -1,0 +1,702 @@
+// 피부·미용 시술 가격 — 이 파일만 고치면 카테고리/시술 페이지 가격이 모두 바뀝니다.
+// 가격 표시 원칙
+//  - [첫시술 EVENT] : 첫 방문 1회 한정 가격. regular(정가)를 함께 적으면 취소선으로 표시
+//  - [EVENT]        : 상시 이벤트 가격(회차별). 정가가 있으면 취소선으로 함께 표시
+//  - 모든 가격 VAT 별도
+
+export type FirstEvent = {
+  name: string;
+  sub?: string;
+  regular?: string;
+  price: string;
+};
+
+export type EventRow = {
+  name: string;
+  sub?: string;
+  best?: boolean;
+  regular?: string;
+  prices: string[]; // eventHeaders 순서, 없는 칸은 "-"
+};
+
+export type SkinProcedure = {
+  slug: string;
+  name: string;
+  eng: string;
+  summary: string; // 카드에 보이는 한 줄
+  desc: string[]; // 시술 페이지 본문
+  equipment?: { name: string; img?: string };
+  first?: FirstEvent[];
+  eventHeaders?: string[];
+  events?: EventRow[];
+  notices?: string[];
+  md?: boolean;
+};
+
+export type SkinCategory = {
+  slug: string;
+  title: string;
+  eng: string;
+  lead: string;
+  procedures: SkinProcedure[];
+};
+
+const won = (v: string) => v;
+
+/* ---------------- 제모 ---------------- */
+const hair: SkinCategory = {
+  slug: "hair-removal",
+  title: "제모",
+  eng: "Laser Hair Removal",
+  lead: "클라리티2 레이저로 부위별 제모. 첫 방문은 체험가로 시작할 수 있습니다.",
+  procedures: [
+    {
+      slug: "women",
+      name: "여성 제모",
+      eng: "Women",
+      summary: "인중 · 얼굴 · 겨드랑이 · 팔 · 다리",
+      desc: [
+        "클라리티2의 755nm 알렉산드라이트 파장으로 진행하며, 냉각 기능이 함께 작동합니다.",
+        "털의 성장 주기에 맞춰 4~8주 간격으로 여러 회 진행합니다.",
+      ],
+      equipment: {
+        name: "클라리티2",
+        img: "/equipments/clean/clarity2.webp",
+      },
+      first: [
+        { name: "인중", regular: won("15,000"), price: won("4,900") },
+        {
+          name: "얼굴 전체",
+          sub: "미간+인중+볼",
+          regular: "42,000",
+          price: "19,000",
+        },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        { name: "인중", prices: ["15,000", "59,900", "109,000"] },
+        {
+          name: "얼굴 전체",
+          sub: "미간+인중+볼",
+          prices: ["42,000", "169,000", "319,000"],
+        },
+        { name: "겨드랑이", prices: ["15,000", "59,900", "109,000"] },
+        { name: "팔 상완", prices: ["59,000", "189,000", "359,000"] },
+        { name: "팔 하완", prices: ["59,000", "189,000", "359,000"] },
+        { name: "팔 전체", prices: ["149,000", "539,000", "1,040,000"] },
+        { name: "손가락·손등", prices: ["18,000", "73,000", "-"] },
+        { name: "종아리·무릎 전면", prices: ["79,000", "319,000", "599,000"] },
+        { name: "허벅지", prices: ["89,000", "359,000", "679,000"] },
+        { name: "다리 전체", prices: ["199,000", "799,000", "1,499,000"] },
+        { name: "발가락·발등", prices: ["18,000", "73,000", "-"] },
+      ],
+    },
+    {
+      slug: "men",
+      name: "남성 제모",
+      eng: "Men",
+      summary: "풀페이스(쿨맨) · 겨드랑이 · 팔 · 다리 · 가슴",
+      desc: [
+        "굵고 진한 남성 수염·체모에 맞춰 출력과 횟수를 정합니다.",
+        "털의 성장 주기에 맞춰 4~8주 간격으로 여러 회 진행합니다.",
+      ],
+      equipment: {
+        name: "클라리티2",
+        img: "/equipments/clean/clarity2.webp",
+      },
+      first: [
+        { name: "풀페이스 (쿨맨)", regular: "79,000", price: "35,000" },
+        { name: "겨드랑이 양쪽", regular: "18,000", price: "9,900" },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        { name: "풀페이스", prices: ["79,000", "329,000", "589,000"] },
+        {
+          name: "인중+턱끝",
+          sub: "하순 아래쪽 제외",
+          prices: ["55,000", "229,000", "410,000"],
+        },
+        { name: "겨드랑이", prices: ["18,000", "78,000", "139,000"] },
+        { name: "팔 상완 / 하완", prices: ["89,000", "389,000", "689,000"] },
+        { name: "손가락·손등", prices: ["24,000", "97,000", "-"] },
+        { name: "종아리·무릎 전면", prices: ["96,000", "419,000", "739,000"] },
+        { name: "허벅지", prices: ["120,000", "540,000", "930,000"] },
+        { name: "다리 전체", prices: ["239,000", "959,000", "1,799,000"] },
+        { name: "발가락·발등", prices: ["24,000", "97,000", "-"] },
+        { name: "가슴 전면", prices: ["72,000", "299,000", "559,000"] },
+        { name: "배렛나루", prices: ["24,000", "97,000", "179,000"] },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 리프팅 ---------------- */
+const lifting: SkinCategory = {
+  slug: "lifting",
+  title: "리프팅",
+  eng: "Lifting",
+  lead: "인모드 · 슈링크 유니버스 · 올리지오. 처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
+  procedures: [
+    {
+      slug: "inmode",
+      name: "인모드",
+      eng: "InMode FX · Forma",
+      summary: "FX · 포마 두 가지 핸드피스",
+      desc: [
+        "포마(Forma)는 고주파 열 에너지를, FX는 고주파와 고전압 펄스를 이용하는 핸드피스입니다.",
+        "부위와 목적에 따라 FX 또는 포마를 단독으로, 또는 함께 사용합니다.",
+      ],
+      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      first: [
+        { name: "FX 또는 포마 1부위", regular: "28,000", price: "9,000" },
+        { name: "FX 또는 포마 얼굴 전체", regular: "68,000", price: "34,000" },
+        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { name: "FX 1부위", prices: ["28,000", "-"] },
+        { name: "포마 1부위", sub: "2K", prices: ["28,000", "-"] },
+        {
+          name: "FX 얼굴 전체",
+          sub: "고주파 주입 6분 · 실제 시술시간 10분 이상",
+          prices: ["68,000", "179,000"],
+        },
+        { name: "포마 얼굴 전체", sub: "4~6K", prices: ["68,000", "179,000"] },
+        { name: "FX + 포마 얼굴 전체", prices: ["99,000", "259,000"] },
+        {
+          name: "[파워] FX 얼굴 전체",
+          sub: "고주파 주입 8분 · 실제 시술시간 15분 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          name: "[파워] 포마 얼굴 전체",
+          sub: "8K 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          name: "[파워] FX + 포마 얼굴 전체",
+          sub: "고주파 주입 8분 + 포마 8K",
+          prices: ["170,000", "469,000"],
+        },
+        {
+          name: "FX 또는 포마 1년권",
+          sub: "월 1회 · 총 12회",
+          prices: ["599,000", "-"],
+        },
+      ],
+    },
+    {
+      slug: "shurink",
+      name: "슈링크 유니버스",
+      eng: "Shurink Universe",
+      summary: "집속 초음파(HIFU) 리프팅",
+      desc: [
+        "집속 초음파 에너지를 피부 아래 층에 점 형태로 전달하는 리프팅 장비입니다.",
+        "부위와 피부 두께에 따라 샷 수를 정합니다.",
+      ],
+      equipment: {
+        name: "슈링크 유니버스",
+        img: "/equipments/dermatology/shrink_universe.webp",
+      },
+      first: [
+        { name: "슈링크 유니버스 100샷", price: "19,000" },
+        { name: "슈링크 유니버스 300샷", regular: "99,000", price: "57,000" },
+      ],
+      eventHeaders: ["1회", "3회 PKG"],
+      events: [
+        { name: "300샷", prices: ["99,000", "239,000"] },
+        { name: "600샷", prices: ["179,000", "439,000"] },
+        { name: "900샷", prices: ["268,000", "679,000"] },
+      ],
+    },
+    {
+      slug: "oligio",
+      name: "올리지오",
+      eng: "Oligio",
+      summary: "고주파(RF) 리프팅",
+      desc: [
+        "고주파(RF) 에너지를 피부 진피층에 전달하는 리프팅 장비입니다.",
+        "시술 중 냉각이 함께 작동합니다.",
+      ],
+      equipment: {
+        name: "올리지오",
+        img: "/equipments/dermatology/올리지오.webp",
+      },
+      eventHeaders: ["1회"],
+      events: [
+        { name: "300샷", prices: ["440,000"] },
+        { name: "600샷", prices: ["810,000"] },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 레이저토닝 ---------------- */
+const toningDesc = (d: string): string[] => [
+  d,
+  "시술 후 진정관리까지 포함된 가격입니다.",
+];
+const toning: SkinCategory = {
+  slug: "toning",
+  title: "레이저토닝",
+  eng: "Laser Toning",
+  lead: "기미·잡티·칙칙한 톤. 피부 상태를 보고 토닝 종류를 정합니다.",
+  procedures: [
+    {
+      slug: "hollywood",
+      name: "할리우드토닝",
+      eng: "Hollywood Toning",
+      summary: "Nd:YAG 레이저 토닝",
+      desc: toningDesc(
+        "나노초 Nd:YAG 레이저로 피부톤 관리에 사용하는 토닝입니다.",
+      ),
+      equipment: {
+        name: "헐리우드 스펙트라",
+        img: "/equipments/clean/hollywood.webp",
+      },
+      first: [
+        { name: "할리우드토닝 + 진정관리", regular: "70,000", price: "25,000" },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "할리우드토닝 + 진정관리",
+          regular: "70,000",
+          prices: ["54,000", "240,000", "432,000"],
+        },
+      ],
+    },
+    {
+      slug: "genesis",
+      name: "제네시스토닝",
+      eng: "Genesis Toning",
+      summary: "진피층 열 전달 토닝",
+      desc: toningDesc(
+        "진피층에 미세한 열을 전달하는 방식의 레이저 토닝입니다.",
+      ),
+      equipment: {
+        name: "헐리우드 스펙트라",
+        img: "/equipments/clean/hollywood.webp",
+      },
+      first: [
+        { name: "제네시스토닝 + 진정관리", regular: "70,000", price: "25,000" },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "제네시스토닝 + 진정관리",
+          regular: "70,000",
+          prices: ["54,000", "240,000", "432,000"],
+        },
+      ],
+    },
+    {
+      slug: "pico",
+      name: "피코토닝",
+      eng: "Pico Toning",
+      summary: "피코초 레이저 토닝",
+      desc: toningDesc(
+        "피코초(1조분의 1초) 단위로 레이저를 조사하는 토닝입니다.",
+      ),
+      equipment: {
+        name: "피코플러스",
+        img: "/equipments/clean/picoplus.webp",
+      },
+      first: [
+        { name: "피코토닝 + 진정관리", regular: "110,000", price: "40,000" },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "피코토닝 + 진정관리",
+          regular: "110,000",
+          prices: ["78,000", "360,000", "660,000"],
+        },
+      ],
+    },
+    {
+      slug: "dual",
+      name: "듀얼토닝",
+      eng: "Dual Toning",
+      summary: "나노 + 제네시스 복합 토닝",
+      desc: toningDesc(
+        "나노초 레이저와 제네시스 레이저를 함께 사용하는 복합 토닝입니다.",
+      ),
+      equipment: {
+        name: "헐리우드 스펙트라",
+        img: "/equipments/clean/hollywood.webp",
+      },
+      first: [
+        { name: "듀얼토닝 + 진정관리", regular: "95,000", price: "33,000" },
+      ],
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "듀얼토닝 + 진정관리",
+          regular: "95,000",
+          prices: ["78,000", "360,000", "660,000"],
+        },
+      ],
+    },
+    {
+      slug: "whitening",
+      name: "화이트닝 패키지",
+      eng: "Whitening Package",
+      summary: "피코토닝 + 맞춤 관리 5회 · 10회",
+      desc: [
+        "듀얼 화이트닝 5회: 피코토닝을 중심으로 MLA토닝·클라리티2 제네시스·크라이오 미백관리·인소닉 등을 회차별로 구성합니다.",
+        "프리미엄 색소 10회: 피코토닝·할리우드 듀얼토닝·클라리티 제네시스와 이온토·모델링팩 관리를 회차별로 구성합니다.",
+        "회차별 구성은 피부 상태에 따라 조정될 수 있습니다.",
+      ],
+      equipment: {
+        name: "피코플러스",
+        img: "/equipments/clean/picoplus.webp",
+      },
+      eventHeaders: ["패키지가"],
+      events: [
+        { name: "듀얼 화이트닝 5회 패키지", prices: ["900,000"] },
+        { name: "프리미엄 색소 10회 패키지", prices: ["1,500,000"] },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 홍조·여드름·모공·흉터 ---------------- */
+const acne: SkinCategory = {
+  slug: "acne",
+  title: "홍조·여드름·모공·흉터",
+  eng: "Redness · Acne · Pore · Scar",
+  lead: "붉은기, 반복되는 여드름, 넓어진 모공과 흉터를 관리합니다.",
+  procedures: [
+    {
+      slug: "potenza",
+      name: "포텐자",
+      eng: "Potenza",
+      summary: "고주파 마이크로니들 · 스킨부스터 함께",
+      desc: [
+        "미세한 바늘(마이크로니들)로 피부 속에 고주파 에너지를 전달하는 장비입니다.",
+        "펌핑팁을 사용하면 쥬베룩·엑소좀·리쥬필업·PDRN·PN 등 스킨부스터를 함께 주입할 수 있습니다.",
+        "모든 구성에 크라이오 + LED + 시트팩 관리가 포함됩니다.",
+      ],
+      equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
+      first: [
+        {
+          name: "포텐자 350샷",
+          sub: "+ 크라이오 · LED · 시트팩",
+          regular: "120,000",
+          price: "89,000",
+        },
+        {
+          name: "포텐자 350샷 + 쥬베룩 3cc",
+          sub: "펌핑팁",
+          regular: "229,000",
+          price: "199,000",
+        },
+        {
+          name: "포텐자 350샷 + 엑소좀 2.5cc",
+          sub: "펌핑팁",
+          regular: "219,000",
+          price: "179,000",
+        },
+        {
+          name: "포텐자 350샷 + 리쥬필업 4cc",
+          sub: "펌핑팁",
+          regular: "239,000",
+          price: "199,000",
+        },
+        {
+          name: "포텐자 350샷 + PDRN 2cc",
+          sub: "펌핑팁",
+          regular: "209,000",
+          price: "169,000",
+        },
+        {
+          name: "포텐자 350샷 + PN 2cc",
+          sub: "펌핑팁",
+          regular: "219,000",
+          price: "179,000",
+        },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        {
+          name: "포텐자 350샷 이상",
+          sub: "기본팁 + 크라이오 · LED · 시트팩",
+          prices: ["120,000", "330,000"],
+        },
+        {
+          name: "포텐자 350샷 이상 + 쥬베룩 3cc",
+          sub: "펌핑팁 + 크라이오 · LED · 시트팩",
+          best: true,
+          prices: ["229,000", "619,000"],
+        },
+        {
+          name: "포텐자 350샷 이상 + 엑소좀 2.5cc",
+          sub: "펌핑팁 + 크라이오 · LED · 시트팩",
+          best: true,
+          prices: ["219,000", "589,000"],
+        },
+        {
+          name: "포텐자 350샷 이상 + 리쥬필업 4cc",
+          sub: "펌핑팁 + 크라이오 · LED · 시트팩",
+          best: true,
+          prices: ["239,000", "619,000"],
+        },
+        {
+          name: "포텐자 350샷 이상 + PDRN 2cc",
+          sub: "펌핑팁 + 크라이오 · LED · 시트팩",
+          prices: ["209,000", "559,000"],
+        },
+        {
+          name: "포텐자 350샷 이상 + PN 2cc",
+          sub: "펌핑팁 + 크라이오 · LED · 시트팩",
+          prices: ["219,000", "589,000"],
+        },
+      ],
+      notices: [
+        "전용 팁 비용 별도: 기본 N-25 44,000원 · 부스터 CP-25 66,000원",
+      ],
+    },
+    {
+      slug: "clarity2",
+      name: "클라리티2",
+      eng: "Clarity II",
+      summary: "홍조 · 여드름 레이저",
+      desc: [
+        "1064nm 파장으로 붉은기와 염증성 여드름 관리에 사용하는 레이저입니다.",
+      ],
+      equipment: {
+        name: "클라리티2",
+        img: "/equipments/clean/clarity2.webp",
+      },
+      eventHeaders: ["1회", "3회", "5회"],
+      events: [
+        {
+          name: "클라리티2 레이저",
+          regular: "100,000",
+          prices: ["60,000", "150,000", "230,000"],
+        },
+      ],
+    },
+    {
+      slug: "gold-ptt",
+      name: "골드PTT",
+      eng: "Gold PTT",
+      summary: "여드름 피지샘 관리 (압출·스케일링 포함)",
+      desc: [
+        "금 나노입자 앰플과 레이저를 이용하는 여드름 관리입니다.",
+        "압출관리 + 금나노 앰플 + 레이저 + 진정관리로 구성됩니다.",
+      ],
+      equipment: {
+        name: "클라리티2",
+        img: "/equipments/clean/clarity2.webp",
+      },
+      eventHeaders: ["1회", "3회", "5회"],
+      events: [
+        {
+          name: "골드PTT (압출+스케일링 포함)",
+          regular: "250,000",
+          prices: ["170,000", "430,000", "710,000"],
+        },
+      ],
+    },
+    {
+      slug: "pico-fraxel",
+      name: "피코프락셀",
+      eng: "Pico Fraxel (MLA)",
+      summary: "모공 · 흉터 · 피부결",
+      desc: [
+        "피코초 레이저를 프락셔널 렌즈(MLA)로 조사하는 시술입니다.",
+        "모공·흉터·피부결 관리에 사용합니다.",
+      ],
+      equipment: {
+        name: "피코플러스",
+        img: "/equipments/clean/picoplus.webp",
+      },
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "피코프락셀(MLA)",
+          regular: "220,000",
+          prices: ["129,000", "529,000", "999,000"],
+        },
+        {
+          name: "피코프락셀(MLA) + 재생스케일링",
+          prices: ["199,000", "799,000", "1,499,000"],
+        },
+        {
+          name: "재생스케일링 (제스너필링 + 인소닉 12분)",
+          prices: ["70,000", "-", "-"],
+        },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 스킨부스터 ---------------- */
+const booster: SkinCategory = {
+  slug: "booster",
+  title: "스킨부스터",
+  eng: "Skin Booster",
+  lead: "쥬베룩 · PN · PDRN과 메디컬 스킨케어. 자동 주입기로 고르게 주입합니다.",
+  procedures: [
+    {
+      slug: "booster",
+      name: "스킨부스터",
+      eng: "Juvelook · PN · PDRN",
+      summary: "쥬베룩 · PN · PDRN",
+      desc: [
+        "피부 상태에 맞는 약물을 골라 자동 주입기(더마샤인프로)로 정해진 양과 깊이로 주입합니다.",
+      ],
+      equipment: {
+        name: "더마샤인프로",
+        img: "/equipments/dermatology/dermashinepro.png",
+      },
+      eventHeaders: ["1회", "3회"],
+      events: [
+        {
+          name: "쥬베룩스킨 4cc",
+          sub: "0.5앰플",
+          prices: ["120,000", "329,000"],
+        },
+        {
+          name: "쥬베룩스킨 4cc + 인소닉 재생관리",
+          prices: ["179,000", "499,000"],
+        },
+        { name: "PDRN 2cc", sub: "1앰플", prices: ["90,000", "239,000"] },
+        { name: "PDRN 2cc + 인소닉 재생관리", prices: ["149,000", "409,000"] },
+        { name: "PN 2cc", sub: "1앰플", prices: ["120,000", "329,000"] },
+        { name: "PN 2cc + 인소닉 재생관리", prices: ["179,000", "499,000"] },
+      ],
+    },
+    {
+      slug: "skincare",
+      name: "메디컬 스킨케어",
+      eng: "Medical Skincare",
+      summary: "스케일링 · 아쿠아필 · 인소닉 · 필링",
+      desc: ["시술 전후 또는 단독으로 받을 수 있는 피부 관리 프로그램입니다."],
+      equipment: {
+        name: "인소닉 물방울리프팅",
+        img: "/equipments/clean/insonic.webp",
+      },
+      eventHeaders: ["1회", "3회", "5회", "10회"],
+      events: [
+        { name: "스케일링 관리", prices: ["33,000", "-", "-", "-"] },
+        { name: "아쿠아필 관리", prices: ["30,000", "-", "-", "-"] },
+        { name: "인소닉 재생관리 12분", prices: ["70,000", "-", "-", "-"] },
+        {
+          name: "인소닉 물방울리프팅 24분",
+          prices: ["100,000", "-", "-", "-"],
+        },
+        {
+          name: "비타민 / 미백이온자임 / 크라이오 관리",
+          prices: ["35,000", "-", "150,000", "280,000"],
+        },
+        { name: "라라필 관리", prices: ["80,000", "150,000", "280,000", "-"] },
+        { name: "제스너필", prices: ["60,000", "-", "-", "-"] },
+        { name: "트라바필", prices: ["120,000", "-", "-", "-"] },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 보톡스 ---------------- */
+const botox: SkinCategory = {
+  slug: "botox",
+  title: "보톡스",
+  eng: "Botulinum Toxin",
+  lead: "이마·미간·눈가 주름, 사각턱, 침샘, 측두근. MD 원장님이 직접 진료하고 시술합니다.",
+  procedures: [
+    {
+      slug: "coretox",
+      name: "코어톡스",
+      eng: "Coretox",
+      summary: "주름 · 사각턱 · 침샘 · 측두근",
+      md: true,
+      desc: ["MD 원장님이 직접 진료하고 시술합니다."],
+      eventHeaders: ["코어톡스"],
+      events: [
+        { name: "이마 / 미간 / 눈가 / 콧잔등 / 자갈턱", prices: ["35,000"] },
+        { name: "사각턱", prices: ["59,000"] },
+        { name: "침샘 (귀밑 / 턱라인)", prices: ["69,000"] },
+        { name: "측두근", prices: ["79,000"] },
+      ],
+    },
+  ],
+};
+
+/* ---------------- 문신제거 ---------------- */
+const tattoo: SkinCategory = {
+  slug: "tattoo",
+  title: "문신제거",
+  eng: "Tattoo Removal",
+  lead: "피코 레이저로 문신 색소를 나눠서 제거합니다. 크기별 가격을 공개합니다.",
+  procedures: [
+    {
+      slug: "pico",
+      name: "피코 문신제거",
+      eng: "Pico Tattoo Removal",
+      summary: "크기별 가격",
+      desc: [
+        "피코플러스 레이저로 진행합니다.",
+        "문신의 색·깊이에 따라 필요한 횟수가 다릅니다.",
+      ],
+      equipment: {
+        name: "피코플러스",
+        img: "/equipments/clean/picoplus.webp",
+      },
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "500원 동전 사이즈",
+          regular: "60,000",
+          prices: ["50,000", "199,000", "379,000"],
+        },
+        {
+          name: "1 x 5 cm",
+          regular: "90,000",
+          prices: ["69,000", "289,000", "529,000"],
+        },
+        {
+          name: "1 x 10 cm",
+          regular: "150,000",
+          prices: ["89,000", "369,000", "679,000"],
+        },
+        {
+          name: "명함 사이즈 (9 x 5 cm)",
+          regular: "190,000",
+          prices: ["119,000", "499,000", "919,000"],
+        },
+      ],
+    },
+  ],
+};
+
+// 메뉴 순서: 제모 → 리프팅 → 레이저토닝 → 홍조·여드름·모공·흉터 → 스킨부스터 → 보톡스 → 문신제거
+export const SKIN_CATEGORIES: SkinCategory[] = [
+  hair,
+  lifting,
+  toning,
+  acne,
+  booster,
+  botox,
+  tattoo,
+];
+
+const num = (s: string) => Number(s.replace(/[^\d]/g, "")) || Infinity;
+
+/** 카드에 보일 대표 가격: 첫시술 EVENT 최저가, 없으면 EVENT 1회 최저가 */
+export const startPrice = (
+  p: SkinProcedure,
+): { label: string; price: string } | null => {
+  if (p.first?.length) {
+    const min = [...p.first].sort((a, b) => num(a.price) - num(b.price))[0];
+    return { label: "첫시술 EVENT", price: min.price };
+  }
+  const firstCol = (p.events ?? [])
+    .map((e) => e.prices[0])
+    .filter((v) => v && v !== "-");
+  if (!firstCol.length) return null;
+  const min = [...firstCol].sort((a, b) => num(a) - num(b))[0];
+  return { label: "EVENT", price: min };
+};
