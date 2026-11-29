@@ -97,7 +97,11 @@ export const HEADER_MENU: MainMenuItem[] = [
     group: "beauty",
     children: [
       { label: "포텐자", key: "/skin/acne/potenza", type: "link" },
-      { label: "클라리티2 (홍조·여드름)", key: "/skin/acne/clarity2", type: "link" },
+      {
+        label: "클라리티2 (홍조·여드름)",
+        key: "/skin/acne/clarity2",
+        type: "link",
+      },
       { label: "골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
       { label: "피코프락셀", key: "/skin/acne/pico-fraxel", type: "link" },
     ],
@@ -108,7 +112,11 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/booster",
     group: "beauty",
     children: [
-      { label: "쥬베룩 · PN · PDRN", key: "/skin/booster/booster", type: "link" },
+      {
+        label: "쥬베룩 · PN · PDRN",
+        key: "/skin/booster/booster",
+        type: "link",
+      },
       { label: "메디컬 스킨케어", key: "/skin/booster/skincare", type: "link" },
     ],
   },

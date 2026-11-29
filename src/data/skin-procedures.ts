@@ -61,7 +61,7 @@ const hair: SkinCategory = {
       ],
       equipment: {
         name: "클라리티2",
-        img: "/equipments/dermatology/clarity2.webp",
+        img: "/equipments/clean/clarity2.webp",
       },
       first: [
         { name: "인중", regular: won("15,000"), price: won("4,900") },
@@ -102,7 +102,7 @@ const hair: SkinCategory = {
       ],
       equipment: {
         name: "클라리티2",
-        img: "/equipments/dermatology/clarity2.webp",
+        img: "/equipments/clean/clarity2.webp",
       },
       first: [
         { name: "풀페이스 (쿨맨)", regular: "79,000", price: "35,000" },
@@ -252,7 +252,7 @@ const toning: SkinCategory = {
       ),
       equipment: {
         name: "헐리우드 스펙트라",
-        img: "/equipments/dermatology/hollywoodspectra.png",
+        img: "/equipments/clean/hollywood.webp",
       },
       first: [
         { name: "할리우드토닝 + 진정관리", regular: "70,000", price: "25,000" },
@@ -276,7 +276,7 @@ const toning: SkinCategory = {
       ),
       equipment: {
         name: "헐리우드 스펙트라",
-        img: "/equipments/dermatology/hollywoodspectra.png",
+        img: "/equipments/clean/hollywood.webp",
       },
       first: [
         { name: "제네시스토닝 + 진정관리", regular: "70,000", price: "25,000" },
@@ -300,7 +300,7 @@ const toning: SkinCategory = {
       ),
       equipment: {
         name: "피코플러스",
-        img: "/equipments/dermatology/picoPlus.webp",
+        img: "/equipments/clean/picoplus.webp",
       },
       first: [
         { name: "피코토닝 + 진정관리", regular: "110,000", price: "40,000" },
@@ -324,7 +324,7 @@ const toning: SkinCategory = {
       ),
       equipment: {
         name: "헐리우드 스펙트라",
-        img: "/equipments/dermatology/hollywoodspectra.png",
+        img: "/equipments/clean/hollywood.webp",
       },
       first: [
         { name: "듀얼토닝 + 진정관리", regular: "95,000", price: "33,000" },
@@ -344,13 +344,13 @@ const toning: SkinCategory = {
       eng: "Whitening Package",
       summary: "피코토닝 + 맞춤 관리 5회 · 10회",
       desc: [
-        "듀얼 화이트닝 5회: 피코토닝을 중심으로 MLA토닝·클라리티2 제네시스·크라이오 미백관리·LDM 등을 회차별로 구성합니다.",
+        "듀얼 화이트닝 5회: 피코토닝을 중심으로 MLA토닝·클라리티2 제네시스·크라이오 미백관리·인소닉 등을 회차별로 구성합니다.",
         "프리미엄 색소 10회: 피코토닝·할리우드 듀얼토닝·클라리티 제네시스와 이온토·모델링팩 관리를 회차별로 구성합니다.",
         "회차별 구성은 피부 상태에 따라 조정될 수 있습니다.",
       ],
       equipment: {
         name: "피코플러스",
-        img: "/equipments/dermatology/picoPlus.webp",
+        img: "/equipments/clean/picoplus.webp",
       },
       eventHeaders: ["패키지가"],
       events: [
@@ -378,7 +378,7 @@ const acne: SkinCategory = {
         "펌핑팁을 사용하면 쥬베룩·엑소좀·리쥬필업·PDRN·PN 등 스킨부스터를 함께 주입할 수 있습니다.",
         "모든 구성에 크라이오 + LED + 시트팩 관리가 포함됩니다.",
       ],
-      equipment: { name: "포텐자" },
+      equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
       first: [
         {
           name: "포텐자 350샷",
@@ -467,7 +467,7 @@ const acne: SkinCategory = {
       ],
       equipment: {
         name: "클라리티2",
-        img: "/equipments/dermatology/clarity2.webp",
+        img: "/equipments/clean/clarity2.webp",
       },
       eventHeaders: ["1회", "3회", "5회"],
       events: [
@@ -489,7 +489,7 @@ const acne: SkinCategory = {
       ],
       equipment: {
         name: "클라리티2",
-        img: "/equipments/dermatology/clarity2.webp",
+        img: "/equipments/clean/clarity2.webp",
       },
       eventHeaders: ["1회", "3회", "5회"],
       events: [
@@ -511,7 +511,7 @@ const acne: SkinCategory = {
       ],
       equipment: {
         name: "피코플러스",
-        img: "/equipments/dermatology/picoPlus.webp",
+        img: "/equipments/clean/picoplus.webp",
       },
       eventHeaders: ["1회", "5회", "10회"],
       events: [
@@ -525,7 +525,7 @@ const acne: SkinCategory = {
           prices: ["199,000", "799,000", "1,499,000"],
         },
         {
-          name: "재생스케일링 (제스너필링 + LDM 12분)",
+          name: "재생스케일링 (제스너필링 + 인소닉 12분)",
           prices: ["70,000", "-", "-"],
         },
       ],
@@ -560,28 +560,31 @@ const booster: SkinCategory = {
           prices: ["120,000", "329,000"],
         },
         {
-          name: "쥬베룩스킨 4cc + LDM 재생관리",
+          name: "쥬베룩스킨 4cc + 인소닉 재생관리",
           prices: ["179,000", "499,000"],
         },
         { name: "PDRN 2cc", sub: "1앰플", prices: ["90,000", "239,000"] },
-        { name: "PDRN 2cc + LDM 재생관리", prices: ["149,000", "409,000"] },
+        { name: "PDRN 2cc + 인소닉 재생관리", prices: ["149,000", "409,000"] },
         { name: "PN 2cc", sub: "1앰플", prices: ["120,000", "329,000"] },
-        { name: "PN 2cc + LDM 재생관리", prices: ["179,000", "499,000"] },
+        { name: "PN 2cc + 인소닉 재생관리", prices: ["179,000", "499,000"] },
       ],
     },
     {
       slug: "skincare",
       name: "메디컬 스킨케어",
       eng: "Medical Skincare",
-      summary: "스케일링 · 아쿠아필 · LDM · 필링",
+      summary: "스케일링 · 아쿠아필 · 인소닉 · 필링",
       desc: ["시술 전후 또는 단독으로 받을 수 있는 피부 관리 프로그램입니다."],
-      equipment: { name: "LDM", img: "/equipments/dermatology/LDM.webp" },
+      equipment: { name: "인소닉 물방울리프팅" },
       eventHeaders: ["1회", "3회", "5회", "10회"],
       events: [
         { name: "스케일링 관리", prices: ["33,000", "-", "-", "-"] },
         { name: "아쿠아필 관리", prices: ["30,000", "-", "-", "-"] },
-        { name: "LDM 재생관리 12분", prices: ["70,000", "-", "-", "-"] },
-        { name: "LDM 물방울리프팅 24분", prices: ["100,000", "-", "-", "-"] },
+        { name: "인소닉 재생관리 12분", prices: ["70,000", "-", "-", "-"] },
+        {
+          name: "인소닉 물방울리프팅 24분",
+          prices: ["100,000", "-", "-", "-"],
+        },
         {
           name: "비타민 / 미백이온자임 / 크라이오 관리",
           prices: ["35,000", "-", "150,000", "280,000"],
@@ -637,7 +640,7 @@ const tattoo: SkinCategory = {
       ],
       equipment: {
         name: "피코플러스",
-        img: "/equipments/dermatology/picoPlus.webp",
+        img: "/equipments/clean/picoplus.webp",
       },
       eventHeaders: ["1회", "5회", "10회"],
       events: [

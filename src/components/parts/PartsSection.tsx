@@ -20,7 +20,9 @@ const PARTS = [
     img: "/hospital-interior/Two-Person-Room-2-3-2.webp",
     to: "/rehab",
     links: [
-      { label: "입원재활", to: "/rehab" },
+      { label: "교통사고 입원", to: "/rehab" },
+      { label: "수술 후 재활 입원", to: "/rehab" },
+      { label: "산재 입원", to: "/rehab" },
       { label: "암 면역 클리닉", to: "/cancer" },
     ],
   },

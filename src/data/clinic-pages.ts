@@ -110,19 +110,19 @@ const EQ = {
   picoPlus: {
     name: "피코플러스",
     engName: "PicoPlus",
-    img: "/equipments/dermatology/picoPlus.webp",
+    img: "/equipments/clean/picoplus.webp",
     desc: "피코초(1조분의 1초) 단위로 레이저를 조사하는 장비입니다. 색소 토닝, 문신 제거, 피코프락셀(MLA) 시술에 사용합니다.",
   },
   hollywood: {
     name: "헐리우드 스펙트라",
     engName: "Hollywood Spectra",
-    img: "/equipments/dermatology/hollywoodspectra.png",
+    img: "/equipments/clean/hollywood.webp",
     desc: "Nd:YAG 레이저 장비로, 할리우드 토닝·제네시스 토닝 등 피부톤 관리에 사용합니다.",
   },
   clarity2: {
     name: "클라리티 2",
     engName: "Clarity II",
-    img: "/equipments/dermatology/clarity2.webp",
+    img: "/equipments/clean/clarity2.webp",
     desc: "755nm·1064nm 두 가지 파장을 갖춘 레이저 장비로, 제모와 홍조·여드름 관리에 사용합니다. 냉각 기능이 함께 작동합니다.",
   },
   shurink: {
@@ -146,6 +146,7 @@ const EQ = {
   potenza: {
     name: "포텐자",
     engName: "Potenza",
+    img: "/equipments/clean/potenza.webp",
     desc: "미세한 바늘(마이크로니들)로 피부 속에 고주파 에너지를 전달하는 장비입니다. 모공·피부결·흉터 관리에 사용합니다.",
   },
   dermaShine: {
@@ -155,21 +156,20 @@ const EQ = {
     desc: "스킨부스터 약물을 정해진 양과 깊이로 일정하게 주입하는 자동 주입 장비입니다.",
   },
   ldm: {
-    name: "LDM",
-    engName: "LDM",
-    img: "/equipments/dermatology/LDM.webp",
+    name: "인소닉 물방울리프팅",
+    engName: "Insonic",
     desc: "고밀도 초음파를 이용한 피부 관리 장비로, 시술 후 진정·재생 관리에 함께 사용합니다.",
   },
   v7: {
     name: "삼성 초음파 V7",
     engName: "Samsung Medison V7",
-    img: "/equipments/western_medicine/021.png",
+    img: "/equipments/clean/v7.webp",
     desc: "근골격 초음파 진단 장비입니다. 힘줄·인대·관절 주변을 영상으로 확인하며 진료합니다.",
   },
   carm: {
     name: "C-arm",
     engName: "C-arm Fluoroscopy",
-    img: "/equipments/western_medicine/c-arm.webp",
+    img: "/equipments/clean/c-arm.webp",
     desc: "실시간 X-ray 투시 영상 장비입니다. 시술 중 바늘의 위치를 영상으로 확인합니다.",
   },
   kneeCpm: {
@@ -195,6 +195,18 @@ const EQ = {
     engName: "ESWT",
     img: "/equipments/western_medicine/체외충격파치료기.webp",
     desc: "충격파 에너지를 통증 부위에 전달하는 치료 장비입니다.",
+  },
+  cryo: {
+    name: "크라이오테라피",
+    engName: "Cryotherapy",
+    img: "/equipments/clean/cryomaster.webp",
+    desc: "영하의 냉기를 통증 부위에 분사하는 냉각 치료 장비입니다. 실손보험(실비) 청구가 가능합니다.",
+  },
+  scrambler: {
+    name: "페인스크램블러",
+    engName: "Pain Scrambler",
+    img: "/equipments/clean/pain-scrambler.webp",
+    desc: "기존 치료로 관리되지 않는 만성·난치성 통증에 사용하는 무통증 전기 신호 치료 장비입니다. 실손보험(실비) 청구가 가능합니다.",
   },
   turbo: {
     name: "터보싸소",
@@ -501,17 +513,12 @@ const pain: ClinicPage = {
     {
       type: "profile",
       eyebrow: "ULTRASOUND",
-      title: "초음파를 가르치는 원장이 직접 봅니다",
+      title: "삼성메디슨 Key Doctor가 직접 봅니다",
       body: [
-        // TODO(원장님 확인): 경력 문구
-        "황재연 원장은 삼성메디슨 초음파 Key Doctor로 활동하며, 의료진을 대상으로 근골격 초음파 강의를 여러 차례 진행해 왔습니다.",
-        "통증 부위를 초음파로 직접 보며 진료하고, 확인한 위치에 맞춰 치료합니다.",
+        "삼성메디슨 초음파 Key Doctor가 통증 부위를 초음파로 직접 보며 진료합니다.",
+        "어디가, 어떻게 문제인지 화면으로 함께 확인하고, 확인한 위치에 맞춰 치료합니다.",
       ],
-      badges: [
-        "삼성메디슨 Key Doctor",
-        "근골격 초음파 강의",
-        "초음파 · X-ray 확인 진료",
-      ],
+      badges: ["삼성메디슨 Key Doctor", "초음파 · X-ray 확인 진료"],
     },
     {
       type: "cards",
@@ -566,12 +573,28 @@ const pain: ClinicPage = {
         },
         { title: "터보싸소", desc: "통증 부위 물리치료 장비를 이용한 치료" },
         { title: "추나치료", desc: "손으로 척추·관절의 정렬을 바로잡는 치료" },
+        {
+          title: "크라이오테라피",
+          desc: "영하의 냉기를 통증 부위에 분사하는 냉각 치료 · 실비 가능",
+        },
+        {
+          title: "페인스크램블러",
+          desc: "만성·난치성 통증에 사용하는 무통증 전기 신호 치료 · 실비 가능",
+        },
       ],
     },
     {
       type: "equipment",
       title: "장비",
-      items: [EQ.v7, EQ.xray, EQ.carm, EQ.shockwave, EQ.turbo],
+      items: [
+        EQ.v7,
+        EQ.xray,
+        EQ.carm,
+        EQ.shockwave,
+        EQ.turbo,
+        EQ.cryo,
+        EQ.scrambler,
+      ],
     },
     {
       type: "list",
@@ -664,7 +687,7 @@ const rehab: ClinicPage = {
   path: "/rehab",
   title: "입원재활",
   eng: "Inpatient Rehabilitation",
-  lead: "교통사고, 수술 후, 골절 후. 회복에만 집중할 수 있도록 식사와 재활 환경을 갖췄습니다.",
+  lead: "교통사고, 수술 후, 산재, 골절 후. 회복에만 집중할 수 있도록 식사와 재활 환경을 갖췄습니다.",
   heroImage: "/clinic/rehab-7f.webp",
   blocks: [
     {
@@ -744,6 +767,7 @@ const rehab: ClinicPage = {
           title: "골절 후",
           desc: "깁스·고정 후 관절이 굳고 근력이 떨어진 경우",
         },
+        { title: "산재", desc: "업무 중 사고·부상 후 산재보험 입원 치료" },
         {
           title: "비수술 척추질환",
           desc: "목·허리 디스크, 척추관 협착 집중 치료",
@@ -839,10 +863,6 @@ const cancer: ClinicPage = {
         {
           title: "셀레늄 요법",
           desc: "미량 원소인 셀레늄을 보충하는 주사 요법입니다.",
-        },
-        {
-          title: "이뮤노시아닌",
-          desc: "단백질 성분의 면역 관련 주사제입니다.",
         },
         {
           title: "영양수액",

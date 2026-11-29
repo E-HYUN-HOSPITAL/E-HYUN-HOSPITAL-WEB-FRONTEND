@@ -188,8 +188,8 @@ $max: 1080px;
 }
 
 .equipImg {
-  flex: 0 0 96px;
-  height: 96px;
+  flex: 0 0 120px;
+  height: 120px;
   border-radius: 10px;
   background: $soft;
   display: flex;
@@ -198,9 +198,10 @@ $max: 1080px;
   overflow: hidden;
 
   img {
-    max-width: 88%;
-    max-height: 88%;
+    max-width: 94%;
+    max-height: 94%;
     object-fit: contain;
+    mix-blend-mode: multiply;
   }
 }
 
@@ -694,8 +695,8 @@ $max: 1080px;
     grid-template-columns: 1fr;
   }
   .equipImg {
-    flex-basis: 76px;
-    height: 76px;
+    flex-basis: 104px;
+    height: 104px;
   }
 
   .priceItem {

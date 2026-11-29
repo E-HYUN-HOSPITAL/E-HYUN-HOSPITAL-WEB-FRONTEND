@@ -40,7 +40,7 @@ export const EQUIPMENT_DATA: Record<EquipmentCategory, EquipmentItem[]> = {
     },
     {
       number: 7,
-      name: "LDM",
+      name: "인소닉 물방울리프팅",
       image: "/equipments/dermatology/018.png",
     },
     {
@@ -64,7 +64,7 @@ export const EQUIPMENT_DATA: Record<EquipmentCategory, EquipmentItem[]> = {
     {
       number: 2,
       name: "V7",
-      image: "/equipments/western_medicine/021.png",
+      image: "/equipments/clean/v7.webp",
     },
     { number: 3, name: "Xr", image: "/equipments/western_medicine/007.png" },
     {
