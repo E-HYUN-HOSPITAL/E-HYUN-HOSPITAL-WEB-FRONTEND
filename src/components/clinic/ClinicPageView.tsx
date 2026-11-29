@@ -8,6 +8,7 @@ import { ToolBar } from "../common/toolBar/ToolBar";
 import styles from "./clinicPage.module.scss";
 import type { Block, ClinicPage, Equipment } from "../../data/clinic-pages";
 import type { TreatmentCategory } from "../../data/treatment-data";
+import { PriceList, ProcedureCards } from "./SkinPrice";
 import { CONTACT } from "../../data/contact";
 import {
   trackKakaoClick,
@@ -190,11 +191,51 @@ const BlockView = ({ block }: { block: Block }) => {
           </div>
         </section>
       );
+    case "procedures":
+      return (
+        <section id={block.id} className={styles.section}>
+          <h2 className={styles.h2}>{block.title ?? "시술 · 가격"}</h2>
+          <ProcedureCards category={block.category} />
+        </section>
+      );
+    case "priceList":
+      return (
+        <section id={block.id ?? "price"} className={styles.section}>
+          <h2 className={styles.h2}>{block.title ?? "가격"}</h2>
+          <PriceList p={block.procedure} />
+        </section>
+      );
+    case "profile":
+      return (
+        <section id={block.id} className={`${styles.section}`}>
+          <div className={styles.profile}>
+            {block.eyebrow && (
+              <span className={styles.eyebrow}>{block.eyebrow}</span>
+            )}
+            <h2 className={styles.featureTitle}>{block.title}</h2>
+            {block.body.map((p) => (
+              <p key={p} className={styles.profileBody}>
+                {p}
+              </p>
+            ))}
+            <ul className={styles.profileBadges}>
+              {block.badges.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
     case "gallery":
       return (
         <section id={block.id} className={styles.section}>
           <h2 className={styles.h2}>{block.title}</h2>
-          <div className={styles.gallery}>
+          {block.lead && <p className={styles.sectionLead}>{block.lead}</p>}
+          <div
+            className={`${styles.gallery} ${
+              block.contain ? styles.galleryContain : ""
+            }`}
+          >
             {block.images.map((im) => (
               <figure key={im.src}>
                 <img src={im.src} alt={im.alt} loading="lazy" />
@@ -251,6 +292,7 @@ const BlockView = ({ block }: { block: Block }) => {
         </section>
       );
     case "links":
+      if (!block.items.length) return null;
       return (
         <section id={block.id} className={styles.section}>
           <h2 className={styles.h2}>{block.title}</h2>
@@ -301,7 +343,11 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
 
   return (
     <div className={styles.page}>
-      <Header sectionRefs={dummyRefs} activeSection="" handleScroll={() => {}} />
+      <Header
+        sectionRefs={dummyRefs}
+        activeSection=""
+        handleScroll={() => {}}
+      />
 
       <header
         className={styles.hero}

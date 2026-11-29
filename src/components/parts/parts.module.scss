@@ -9,7 +9,7 @@ $pink: #b8435a;
 
 .hours {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr 1.6fr 1.4fr;
   background: $ink;
   color: #fff;
 
@@ -147,11 +147,18 @@ $pink: #b8435a;
   .hours {
     grid-template-columns: repeat(2, 1fr);
 
+    div {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
     div:nth-child(2) {
       border-right: none;
     }
-    div:nth-child(-n + 2) {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    .wide {
+      grid-column: 1 / -1;
+      border-right: none;
+    }
+    div:last-child {
+      border-bottom: none;
     }
     strong {
       font-size: 0.98rem;

@@ -1,15 +1,8 @@
 // 진료/시술 페이지 내용 — 문구·가격 수정은 이 파일에서 합니다.
 // 의료광고 원칙: 효과 보장·과장·비교 표현 금지, 부작용·주의사항은 반드시 함께 표시.
 
-import {
-  ACNE_DATA,
-  HAIR_REMOVAL_DATA,
-  LIFTING_DATA,
-  PIGMENT_DATA,
-  SKIN_CARE_DATA,
-  TATTOO_DATA,
-  type TreatmentCategory,
-} from "./treatment-data";
+import type { TreatmentCategory } from "./treatment-data";
+import type { SkinProcedure } from "./skin-procedures";
 
 export type Equipment = {
   name: string;
@@ -48,7 +41,19 @@ export type Block =
       type: "gallery";
       id?: string;
       title: string;
+      lead?: string;
+      contain?: boolean;
       images: { src: string; alt: string }[];
+    }
+  | { type: "procedures"; id?: string; title?: string; category: string }
+  | { type: "priceList"; id?: string; title?: string; procedure: SkinProcedure }
+  | {
+      type: "profile";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      body: string[];
+      badges: string[];
     }
   | {
       type: "prices";
@@ -64,7 +69,12 @@ export type Block =
       items: { label: string; value: string }[];
     }
   | { type: "list"; id?: string; title: string; items: string[] }
-  | { type: "faq"; id?: string; title?: string; items: { q: string; a: string }[] }
+  | {
+      type: "faq";
+      id?: string;
+      title?: string;
+      items: { q: string; a: string }[];
+    }
   | {
       type: "links";
       id?: string;
@@ -130,6 +140,7 @@ const EQ = {
   inmode: {
     name: "인모드",
     engName: "InMode",
+    img: "/equipments/clean/inmode.webp",
     desc: "포마(Forma, 고주파 열 에너지)와 FX(고주파 + 고전압 펄스) 두 가지 핸드피스로 구성된 장비입니다. 부위와 목적에 따라 단독 또는 함께 사용합니다.",
   },
   potenza: {
@@ -167,30 +178,31 @@ const EQ = {
     img: "/equipments/western_medicine/KneeCPM_1.webp",
     desc: "무릎 관절을 정해진 각도와 속도로 천천히 움직여 주는 재활 장비입니다.",
   },
+  shoulderCpm: {
+    name: "어깨 CPM",
+    engName: "CARETECH Shoulder CPM",
+    img: "/equipments/clean/shoulder-cpm.webp",
+    desc: "어깨 관절을 정해진 범위와 속도로 반복해서 움직여 주는 재활 장비입니다.",
+  },
+  xray: {
+    name: "X-ray",
+    engName: "Digital Radiography",
+    img: "/equipments/western_medicine/xr.webp",
+    desc: "뼈와 관절의 구조를 확인하는 영상 장비입니다.",
+  },
+  shockwave: {
+    name: "체외충격파",
+    engName: "ESWT",
+    img: "/equipments/western_medicine/체외충격파치료기.webp",
+    desc: "충격파 에너지를 통증 부위에 전달하는 치료 장비입니다.",
+  },
+  turbo: {
+    name: "터보싸소",
+    engName: "Turbo SSASO",
+    img: "/equipments/western_medicine/터보싸소_다이얼.webp",
+    desc: "통증 부위 물리치료에 사용하는 장비입니다.",
+  },
 } satisfies Record<string, Equipment>;
-
-/* ---------------- 가격표 (신규) ---------------- */
-
-const INMODE_TABLE: TreatmentCategory = {
-  title: "인모드",
-  headers: ["첫만남 이벤트"],
-  items: [
-    { name: "FX 또는 포마 1부위", prices: ["9,000"] },
-    { name: "FX 또는 포마 얼굴 전체", prices: ["34,000"] },
-    { name: "FX + 포마 얼굴 전체", prices: ["59,000"] },
-  ],
-};
-
-// TODO(원장님 확인): 포텐자 가격
-const POTENZA_TABLE: TreatmentCategory = {
-  title: "포텐자",
-  headers: ["가격"],
-  items: [{ name: "포텐자 (팁 종류에 따라 상이)", prices: ["상담 시 안내"] }],
-};
-
-const [BOOSTER_TABLE, MEDICAL_CARE_TABLE, BOTOX_TABLE] = SKIN_CARE_DATA;
-const { note: _botoxNote, ...BOTOX_TABLE_NO_NOTE } = BOTOX_TABLE;
-void _botoxNote;
 
 /* ---------------- 피부·미용 ---------------- */
 
@@ -202,16 +214,24 @@ const toning: ClinicPage = {
   heroImage: "/clinic/skin-center.webp",
   blocks: [
     {
+      type: "procedures",
+      id: "price",
+      title: "시술 · 가격",
+      category: "toning",
+    },
+    {
       type: "cards",
       title: "이런 분께",
       items: [
-        { title: "기미·잡티", desc: "얼굴 전체에 옅게 퍼진 색소가 신경 쓰이는 분" },
+        {
+          title: "기미·잡티",
+          desc: "얼굴 전체에 옅게 퍼진 색소가 신경 쓰이는 분",
+        },
         { title: "칙칙한 톤", desc: "피부톤이 고르지 않고 어두워 보이는 분" },
         { title: "여드름 자국", desc: "붉거나 거뭇하게 남은 자국이 있는 분" },
       ],
     },
     { type: "equipment", items: [EQ.picoPlus, EQ.hollywood] },
-    { type: "prices", tables: PIGMENT_DATA },
     {
       type: "info",
       title: "시술 정보",
@@ -247,6 +267,12 @@ const lifting: ClinicPage = {
   heroImage: "/clinic/skin-center.webp",
   blocks: [
     {
+      type: "procedures",
+      id: "price",
+      title: "시술 · 가격",
+      category: "lifting",
+    },
+    {
       type: "cards",
       title: "이런 분께",
       items: [
@@ -258,11 +284,6 @@ const lifting: ClinicPage = {
     {
       type: "equipment",
       items: [EQ.shurink, EQ.oligio, EQ.inmode],
-    },
-    {
-      type: "prices",
-      tables: [INMODE_TABLE, ...LIFTING_DATA],
-      notice: ["인모드 첫만남 이벤트는 첫 방문 시 1회 적용됩니다."],
     },
     {
       type: "info",
@@ -299,11 +320,12 @@ const lifting: ClinicPage = {
 
 const acne: ClinicPage = {
   path: "/skin/acne",
-  title: "홍조·여드름·모공",
-  eng: "Redness · Acne · Pore",
-  lead: "붉은기, 반복되는 여드름, 넓어진 모공과 거친 피부결을 관리합니다.",
+  title: "홍조·여드름·모공·흉터",
+  eng: "Redness · Acne · Pore · Scar",
+  lead: "붉은기, 반복되는 여드름, 넓어진 모공과 흉터·거친 피부결을 관리합니다.",
   heroImage: "/clinic/skin-center.webp",
   blocks: [
+    { type: "procedures", id: "price", title: "시술 · 가격", category: "acne" },
     {
       type: "cards",
       title: "이런 분께",
@@ -311,10 +333,10 @@ const acne: ClinicPage = {
         { title: "홍조", desc: "얼굴이 쉽게 붉어지고 붉은기가 남는 분" },
         { title: "여드름", desc: "같은 자리에 여드름이 반복되는 분" },
         { title: "모공·피부결", desc: "모공이 넓어 보이고 피부결이 거친 분" },
+        { title: "흉터", desc: "여드름 흉터·패인 자국이 신경 쓰이는 분" },
       ],
     },
     { type: "equipment", items: [EQ.clarity2, EQ.picoPlus, EQ.potenza] },
-    { type: "prices", tables: [...ACNE_DATA, POTENZA_TABLE] },
     {
       type: "info",
       title: "시술 정보",
@@ -337,6 +359,12 @@ const booster: ClinicPage = {
   heroImage: "/clinic/skin-center.webp",
   blocks: [
     {
+      type: "procedures",
+      id: "price",
+      title: "시술 · 가격",
+      category: "booster",
+    },
+    {
       type: "cards",
       title: "이런 분께",
       items: [
@@ -346,7 +374,6 @@ const booster: ClinicPage = {
       ],
     },
     { type: "equipment", items: [EQ.dermaShine, EQ.ldm] },
-    { type: "prices", tables: [BOOSTER_TABLE, MEDICAL_CARE_TABLE] },
     {
       type: "info",
       title: "시술 정보",
@@ -378,7 +405,7 @@ const botox: ClinicPage = {
   mdNote: MD_NOTE,
   heroImage: "/clinic/skin-center.webp",
   blocks: [
-    { type: "prices", tables: [BOTOX_TABLE_NO_NOTE] },
+    { type: "procedures", id: "price", title: "가격", category: "botox" },
     {
       type: "info",
       title: "시술 정보",
@@ -409,8 +436,13 @@ const hairRemoval: ClinicPage = {
   lead: "여성·남성 부위별 레이저 제모. 클라리티2 냉각 기능과 함께 진행합니다.",
   heroImage: "/clinic/skin-center.webp",
   blocks: [
+    {
+      type: "procedures",
+      id: "price",
+      title: "시술 · 가격",
+      category: "hair-removal",
+    },
     { type: "equipment", items: [EQ.clarity2] },
-    { type: "prices", tables: HAIR_REMOVAL_DATA },
     {
       type: "info",
       title: "시술 정보",
@@ -432,12 +464,8 @@ const tattoo: ClinicPage = {
   lead: "피코 레이저로 문신 색소를 나눠서 제거합니다. 크기별 가격을 공개합니다.",
   heroImage: "/clinic/skin-center.webp",
   blocks: [
+    { type: "procedures", id: "price", title: "가격", category: "tattoo" },
     { type: "equipment", items: [EQ.picoPlus] },
-    {
-      type: "prices",
-      tables: TATTOO_DATA,
-      notice: ["문신의 색·깊이에 따라 필요한 횟수가 다릅니다."],
-    },
     {
       type: "info",
       title: "시술 정보",
@@ -467,17 +495,38 @@ const pain: ClinicPage = {
   path: "/pain",
   title: "초음파 통증 진료",
   eng: "Ultrasound Pain Clinic",
-  lead: "아픈 곳을 초음파로 직접 보면서 진료합니다. 어디가, 어떻게 문제인지 화면으로 함께 확인합니다.",
+  lead: "X-ray와 초음파로 아픈 곳을 직접 확인하고, 부위에 맞춰 치료합니다. 어디가 어떻게 문제인지 화면으로 함께 봅니다.",
   heroImage: "/clinic/lobby.webp",
   blocks: [
+    {
+      type: "profile",
+      eyebrow: "ULTRASOUND",
+      title: "초음파를 가르치는 원장이 직접 봅니다",
+      body: [
+        // TODO(원장님 확인): 경력 문구
+        "황재연 원장은 삼성메디슨 초음파 Key Doctor로 활동하며, 의료진을 대상으로 근골격 초음파 강의를 여러 차례 진행해 왔습니다.",
+        "통증 부위를 초음파로 직접 보며 진료하고, 확인한 위치에 맞춰 치료합니다.",
+      ],
+      badges: [
+        "삼성메디슨 Key Doctor",
+        "근골격 초음파 강의",
+        "초음파 · X-ray 확인 진료",
+      ],
+    },
     {
       type: "cards",
       title: "부위별 진료",
       items: [
-        { title: "목 · 어깨", desc: "목 디스크, 어깨 통증, 오십견, 회전근개 손상" },
+        {
+          title: "목 · 어깨",
+          desc: "목 디스크, 어깨 통증, 오십견, 회전근개 손상",
+        },
         { title: "허리", desc: "허리 디스크, 척추관 협착, 급성 요통·염좌" },
         { title: "무릎", desc: "퇴행성 무릎 통증, 인대·연골 주변 통증" },
-        { title: "손목 · 팔꿈치 · 발목", desc: "손목터널, 테니스·골프 엘보, 발목 염좌" },
+        {
+          title: "손목 · 팔꿈치 · 발목",
+          desc: "손목터널, 테니스·골프 엘보, 발목 염좌",
+        },
       ],
     },
     {
@@ -485,12 +534,12 @@ const pain: ClinicPage = {
       title: "진료는 이렇게 진행됩니다",
       items: [
         {
-          title: "문진 · 초음파 확인",
-          desc: "언제부터, 어떤 동작에서 아픈지 듣고 통증 부위를 초음파로 확인합니다.",
+          title: "문진 · X-ray · 초음파 확인",
+          desc: "언제부터, 어떤 동작에서 아픈지 듣고 X-ray로 뼈·관절 구조를, 초음파로 힘줄·인대·근육을 확인합니다.",
         },
         {
           title: "부위에 맞춘 치료",
-          desc: "확인한 위치와 상태에 맞춰 치료 방법을 정합니다.",
+          desc: "확인한 위치와 상태에 맞춰 아래 치료 중 필요한 것을 정합니다.",
         },
         {
           title: "경과 확인",
@@ -499,9 +548,40 @@ const pain: ClinicPage = {
       ],
     },
     {
+      type: "cards",
+      title: "치료 방법",
+      lead: "모든 치료는 진찰 후 상태에 맞춰 선택합니다.",
+      items: [
+        {
+          title: "포도당 어혈약침",
+          desc: "통증 부위에 약침액을 주입하는 약침 치료",
+        },
+        { title: "봉침", desc: "정제한 봉독을 이용하는 약침 치료" },
+        { title: "태반약침", desc: "태반 추출물을 이용하는 약침 치료" },
+        { title: "도침", desc: "끝이 납작한 침으로 굳은 조직을 푸는 치료" },
+        { title: "매선 · 실리프팅", desc: "녹는 실을 피부·근육층에 넣는 치료" },
+        {
+          title: "체외충격파",
+          desc: "충격파 에너지를 통증 부위에 전달하는 치료",
+        },
+        { title: "터보싸소", desc: "통증 부위 물리치료 장비를 이용한 치료" },
+        { title: "추나치료", desc: "손으로 척추·관절의 정렬을 바로잡는 치료" },
+      ],
+    },
+    {
       type: "equipment",
       title: "장비",
-      items: [EQ.v7, EQ.carm],
+      items: [EQ.v7, EQ.xray, EQ.carm, EQ.shockwave, EQ.turbo],
+    },
+    {
+      type: "list",
+      title: "주의사항",
+      items: [
+        "약침·봉침 시술 부위에 일시적인 통증, 붓기, 멍, 가려움이 생길 수 있습니다.",
+        "봉침은 드물게 알레르기 반응이 생길 수 있어, 벌 알레르기가 있으면 반드시 미리 알려 주세요.",
+        "혈액을 묽게 하는 약 복용, 임신 가능성, 당뇨가 있으면 진료 시 알려 주세요.",
+        "치료 반응과 경과는 개인에 따라 다를 수 있습니다.",
+      ],
     },
     {
       type: "links",
@@ -534,8 +614,14 @@ const carm: ClinicPage = {
       type: "cards",
       title: "이런 분께",
       items: [
-        { title: "디스크", desc: "목·허리 디스크로 팔이나 다리가 저리고 당기는 분" },
-        { title: "척추관 협착", desc: "걸으면 다리가 저려 자주 쉬어야 하는 분" },
+        {
+          title: "디스크",
+          desc: "목·허리 디스크로 팔이나 다리가 저리고 당기는 분",
+        },
+        {
+          title: "척추관 협착",
+          desc: "걸으면 다리가 저려 자주 쉬어야 하는 분",
+        },
         { title: "만성 통증", desc: "약·물리치료를 해도 통증이 계속되는 분" },
       ],
     },
@@ -544,9 +630,18 @@ const carm: ClinicPage = {
       type: "steps",
       title: "시술 과정",
       items: [
-        { title: "진찰 · 영상 확인", desc: "증상과 기존 검사 결과를 확인하고 시술 여부를 정합니다." },
-        { title: "시술", desc: "C-arm 영상으로 위치를 확인하며 약물을 주입합니다. 보통 10~20분 걸립니다." },
-        { title: "안정 후 귀가", desc: "시술 후 30분 내외 안정을 취한 뒤 귀가합니다." },
+        {
+          title: "진찰 · 영상 확인",
+          desc: "증상과 기존 검사 결과를 확인하고 시술 여부를 정합니다.",
+        },
+        {
+          title: "시술",
+          desc: "C-arm 영상으로 위치를 확인하며 약물을 주입합니다. 보통 10~20분 걸립니다.",
+        },
+        {
+          title: "안정 후 귀가",
+          desc: "시술 후 30분 내외 안정을 취한 뒤 귀가합니다.",
+        },
       ],
     },
     {
@@ -578,11 +673,21 @@ const rehab: ClinicPage = {
       eyebrow: "MEAL",
       title: "입원 생활의 절반은 식사입니다",
       body: [
-        // TODO(원장님 확인): 식사 관련 사실 정보로 교체
-        "회복기에는 잘 먹는 것이 치료의 일부입니다.",
-        "이현한방병원은 입원 환자 식사를 가장 신경 쓰는 부분으로 생각합니다.",
+        "회복기에는 잘 먹는 것이 치료의 일부라고 생각합니다.",
+        "식재료 비용을 아끼지 않고, 매일 나가는 일반식부터 맛있게 준비합니다.",
+        "암 환자분께는 암환자식이 따로 나갑니다.",
       ],
-      points: ["[확인 필요] 조리 방식", "[확인 필요] 식단 구성", "[확인 필요] 특별식·간식"],
+      points: ["일반식부터 맛있게", "좋은 식재료", "암환자식 별도 제공"],
+    },
+    {
+      type: "gallery",
+      title: "실제 입원 식단",
+      images: [
+        { src: "/clinic/meal-1.webp", alt: "입원 식단" },
+        { src: "/clinic/meal-2.webp", alt: "입원 식단" },
+        { src: "/clinic/meal-3.webp", alt: "입원 식단" },
+        { src: "/clinic/meal-4.webp", alt: "입원 식단" },
+      ],
     },
     {
       type: "feature",
@@ -593,8 +698,18 @@ const rehab: ClinicPage = {
         "CPM은 수술 후 굳기 쉬운 관절을 기계가 정해진 각도와 속도로 천천히 움직여 주는 재활 장비입니다.",
         "무릎용과 어깨용을 모두 갖추고 있어 인공관절·회전근개 수술 후 재활에 사용합니다.",
       ],
-      img: "/equipments/western_medicine/KneeCPM_1.webp",
-      imgAlt: "무릎 CPM 장비",
+    },
+    {
+      type: "gallery",
+      contain: true,
+      title: "CPM 장비",
+      images: [
+        { src: "/equipments/western_medicine/KneeCPM_1.webp", alt: "무릎 CPM" },
+        {
+          src: "/equipments/clean/shoulder-cpm.webp",
+          alt: "어깨 CPM (CARETECH)",
+        },
+      ],
     },
     {
       type: "gallery",
@@ -602,8 +717,14 @@ const rehab: ClinicPage = {
       title: "병실 · 재활 공간",
       images: [
         { src: "/hospital-interior/Two-Person-Room-2-3-2.webp", alt: "병실" },
-        { src: "/hospital-interior/Physical-Therapy-Room.webp", alt: "물리치료실" },
-        { src: "/hospital-interior/Exercise-Therapy-Room.webp", alt: "운동치료실" },
+        {
+          src: "/hospital-interior/Physical-Therapy-Room.webp",
+          alt: "물리치료실",
+        },
+        {
+          src: "/hospital-interior/Exercise-Therapy-Room.webp",
+          alt: "운동치료실",
+        },
         { src: "/clinic/rehab-7f.webp", alt: "입원 병동" },
       ],
     },
@@ -611,10 +732,22 @@ const rehab: ClinicPage = {
       type: "cards",
       title: "입원 대상",
       items: [
-        { title: "교통사고", desc: "사고 후 목·허리 통증, 두통, 어지럼 등 후유증" },
-        { title: "수술 후 재활", desc: "인공관절, 척추 유합술, 회전근개 봉합술 후" },
-        { title: "골절 후", desc: "깁스·고정 후 관절이 굳고 근력이 떨어진 경우" },
-        { title: "비수술 척추질환", desc: "목·허리 디스크, 척추관 협착 집중 치료" },
+        {
+          title: "교통사고",
+          desc: "사고 후 목·허리 통증, 두통, 어지럼 등 후유증",
+        },
+        {
+          title: "수술 후 재활",
+          desc: "인공관절, 척추 유합술, 회전근개 봉합술 후",
+        },
+        {
+          title: "골절 후",
+          desc: "깁스·고정 후 관절이 굳고 근력이 떨어진 경우",
+        },
+        {
+          title: "비수술 척추질환",
+          desc: "목·허리 디스크, 척추관 협착 집중 치료",
+        },
       ],
     },
     {
@@ -635,7 +768,7 @@ const rehab: ClinicPage = {
         },
         {
           q: "주말에도 입원·진료가 되나요?",
-          a: "주말·공휴일에도 오전 9시~오후 3시 진료합니다. 입원 병동은 365일 운영합니다.",
+          a: "외래·입원 병동·미용시술 모두 365일 운영합니다. 주말·공휴일은 오전 9시~오후 3시 진료합니다.",
         },
       ],
     },
@@ -643,8 +776,16 @@ const rehab: ClinicPage = {
       type: "links",
       title: "함께 보면 좋은 진료",
       items: [
-        { label: "암 면역 클리닉", desc: "암 치료 중·후 입원 관리", to: "/cancer" },
-        { label: "초음파 통증 진료", desc: "외래로 통증 부위 확인", to: "/pain" },
+        {
+          label: "암 면역 클리닉",
+          desc: "암 치료 중·후 입원 관리",
+          to: "/cancer",
+        },
+        {
+          label: "초음파 통증 진료",
+          desc: "외래로 통증 부위 확인",
+          to: "/pain",
+        },
       ],
     },
   ],
@@ -656,25 +797,75 @@ const cancer: ClinicPage = {
   path: "/cancer",
   title: "암 면역 클리닉",
   eng: "Cancer Immune Care",
-  lead: "암 치료 중이거나 치료를 마친 분께, 현재 치료 일정을 확인한 뒤 면역 관련 주사 요법과 입원 관리를 안내합니다.",
+  lead: "수술·항암·방사선 치료 중이거나 마친 분께, 현재 치료 일정을 확인한 뒤 면역 관련 요법과 입원 관리를 안내합니다.",
   heroImage: "/clinic/rehab-7f.webp",
   blocks: [
     {
       type: "cards",
+      title: "이현의 암 면역 클리닉",
+      items: [
+        {
+          title: "한의학 · 의학 협진",
+          desc: "한의사와 의사가 함께 상태를 보고 계획을 세웁니다.",
+        },
+        {
+          title: "기존 치료와 함께",
+          desc: "대학병원 수술·항암·방사선 일정에 맞춰 진행합니다.",
+        },
+        {
+          title: "환자별 맞춤",
+          desc: "진단명과 치료 단계, 컨디션에 따라 구성을 달리합니다.",
+        },
+      ],
+    },
+    {
+      type: "cards",
       title: "주사 요법",
-      lead: "모든 요법은 담당 의사가 현재 상태와 치료 일정을 확인한 뒤 적용 여부를 결정합니다.",
+      lead: "모든 요법은 담당 의료진이 현재 상태와 치료 일정을 확인한 뒤 적용 여부를 정합니다.",
       items: [
         {
           title: "싸이모신 알파1",
-          desc: "면역 조절 작용이 알려진 펩타이드 성분의 주사제입니다.",
+          desc: "면역 조절 작용이 알려진 펩타이드 성분 주사제입니다.",
         },
         {
-          title: "미슬토 (압노바)",
-          desc: "유럽에서 암 환자 보조 요법으로 사용되어 온 겨우살이 추출 주사제입니다.",
+          title: "미슬토 요법",
+          desc: "유럽에서 암 환자 보조 요법으로 써 온 겨우살이 추출 주사제입니다.",
         },
         {
-          title: "고용량 비타민C",
-          desc: "정맥 주사로 고용량의 비타민C를 투여하는 요법입니다.",
+          title: "고농도 비타민C",
+          desc: "정맥 주사로 고용량의 비타민C를 투여합니다.",
+        },
+        { title: "메시마F", desc: "상황버섯 균사체 추출물 제제입니다." },
+        {
+          title: "셀레늄 요법",
+          desc: "미량 원소인 셀레늄을 보충하는 주사 요법입니다.",
+        },
+        {
+          title: "이뮤노시아닌",
+          desc: "단백질 성분의 면역 관련 주사제입니다.",
+        },
+        {
+          title: "영양수액",
+          desc: "수술·항암 전후 식사가 어려울 때 영양을 보충합니다.",
+        },
+      ],
+    },
+    {
+      type: "cards",
+      title: "도수치료 · 한방 치료",
+      items: [
+        {
+          title: "림프 부종 도수치료",
+          desc: "1:1로 림프 순환과 부종을 관리하는 도수치료",
+        },
+        {
+          title: "근력 재활 도수",
+          desc: "치료 중 떨어진 근력·관절 움직임을 회복하는 운동",
+        },
+        { title: "면역 한약", desc: "체력과 컨디션에 맞춰 처방하는 한약" },
+        {
+          title: "왕뜸 · 부항 · 침",
+          desc: "전신 순환과 통증 관리를 위한 한방 치료",
         },
       ],
     },
@@ -692,7 +883,7 @@ const cancer: ClinicPage = {
         },
         {
           title: "외래 또는 입원",
-          desc: "통원 치료가 어렵거나 관리가 필요한 경우 입원하여 진행할 수 있습니다.",
+          desc: "통원이 어렵거나 관리가 필요하면 입원하여 진행하며, 입원 시 암환자식이 따로 나갑니다.",
         },
       ],
     },
@@ -700,7 +891,7 @@ const cancer: ClinicPage = {
       type: "list",
       title: "꼭 알아 두세요",
       items: [
-        "면역 관련 주사 요법은 수술·항암·방사선 등 기존 암 치료를 대신하지 않습니다.",
+        "면역 관련 요법은 수술·항암·방사선 등 기존 암 치료를 대신하지 않습니다.",
         "주사 부위 통증·붉어짐, 발열, 피로감 등이 생길 수 있으며, 드물게 알레르기 반응이 있을 수 있습니다.",
         "반응과 경과는 개인에 따라 다를 수 있습니다.",
         "처음 방문하실 때 진단서·최근 검사 결과지, 복용 중인 약 목록을 가져와 주세요.",
@@ -709,7 +900,9 @@ const cancer: ClinicPage = {
     {
       type: "links",
       title: "함께 보면 좋은 진료",
-      items: [{ label: "입원재활", desc: "식사 · 병실 · 재활 환경", to: "/rehab" }],
+      items: [
+        { label: "입원재활", desc: "식사 · 병실 · 재활 환경", to: "/rehab" },
+      ],
     },
   ],
 };
@@ -719,12 +912,12 @@ export const CLINIC_PAGES: ClinicPage[] = [
   carm,
   rehab,
   cancer,
-  toning,
+  hairRemoval,
   lifting,
+  toning,
   acne,
   booster,
   botox,
-  hairRemoval,
   tattoo,
 ];
 
@@ -734,18 +927,18 @@ export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
   { from: "/care/skinbooster", to: "/skin/booster" },
   { from: "/care/scaling", to: "/skin/booster" },
   { from: "/care", to: "/skin/booster" },
-  { from: "/acne/pico", to: "/skin/toning" },
-  { from: "/acne/hollywood", to: "/skin/toning" },
-  { from: "/acne/genesis", to: "/skin/toning" },
-  { from: "/acne/clarity2", to: "/skin/acne" },
-  { from: "/acne/goldPTT", to: "/skin/acne" },
+  { from: "/acne/pico", to: "/skin/toning/pico" },
+  { from: "/acne/hollywood", to: "/skin/toning/hollywood" },
+  { from: "/acne/genesis", to: "/skin/toning/genesis" },
+  { from: "/acne/clarity2", to: "/skin/acne/clarity2" },
+  { from: "/acne/goldPTT", to: "/skin/acne/gold-ptt" },
   { from: "/acne", to: "/skin/acne" },
   { from: "/pigment", to: "/skin/toning" },
-  { from: "/hair-removal/women", to: "/skin/hair-removal" },
-  { from: "/hair-removal/men", to: "/skin/hair-removal" },
+  { from: "/hair-removal/women", to: "/skin/hair-removal/women" },
+  { from: "/hair-removal/men", to: "/skin/hair-removal/men" },
   { from: "/hair-removal", to: "/skin/hair-removal" },
-  { from: "/lifting/shurink", to: "/skin/lifting" },
-  { from: "/lifting/oligio", to: "/skin/lifting" },
+  { from: "/lifting/shurink", to: "/skin/lifting/shurink" },
+  { from: "/lifting/oligio", to: "/skin/lifting/oligio" },
   { from: "/lifting", to: "/skin/lifting" },
   { from: "/tattoo/500coin", to: "/skin/tattoo" },
   { from: "/tattoo/1x5", to: "/skin/tattoo" },

@@ -1,6 +1,62 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { ClinicPageView } from "../../components/clinic/ClinicPageView";
-import { CLINIC_PAGES, LEGACY_REDIRECTS } from "../../data/clinic-pages";
+import {
+  CLINIC_PAGES,
+  LEGACY_REDIRECTS,
+  type ClinicPage,
+} from "../../data/clinic-pages";
+import { SKIN_CATEGORIES } from "../../data/skin-procedures";
+
+/** /skin/:category/:slug → 시술 상세 페이지 */
+const procedurePage = (path: string): ClinicPage | null => {
+  const m = path.match(/^\/skin\/([^/]+)\/([^/]+)$/);
+  if (!m) return null;
+  const cat = SKIN_CATEGORIES.find((c) => c.slug === m[1]);
+  const proc = cat?.procedures.find((p) => p.slug === m[2]);
+  const parent = CLINIC_PAGES.find((p) => p.path === `/skin/${m[1]}`);
+  if (!cat || !proc || !parent) return null;
+  const cautions = parent.blocks.filter(
+    (b) => b.type === "list" || b.type === "info" || b.type === "faq",
+  );
+  return {
+    path,
+    title: proc.name,
+    eng: proc.eng,
+    lead: proc.summary,
+    mdNote: proc.md ? "[MD 원장님 시술합니다]" : undefined,
+    heroImage: parent.heroImage,
+    blocks: [
+      { type: "priceList", title: "가격", procedure: proc },
+      { type: "text", title: "시술 안내", body: proc.desc },
+      ...(proc.equipment?.img
+        ? [
+            {
+              type: "equipment" as const,
+              items: [
+                {
+                  name: proc.equipment.name,
+                  img: proc.equipment.img,
+                  desc: proc.summary,
+                },
+              ],
+            },
+          ]
+        : []),
+      ...cautions,
+      {
+        type: "links",
+        title: `${cat.title} 다른 시술`,
+        items: cat.procedures
+          .filter((p) => p.slug !== proc.slug)
+          .map((p) => ({
+            label: p.name,
+            desc: p.summary,
+            to: `/skin/${cat.slug}/${p.slug}`,
+          })),
+      },
+    ],
+  };
+};
 
 const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 
@@ -8,7 +64,7 @@ const ClinicRoute = () => {
   const { pathname } = useLocation();
   const path = normalize(pathname);
 
-  const page = CLINIC_PAGES.find((p) => p.path === path);
+  const page = CLINIC_PAGES.find((p) => p.path === path) ?? procedurePage(path);
   if (page) return <ClinicPageView page={page} />;
 
   // 예전 주소 → 새 주소

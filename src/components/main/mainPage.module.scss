@@ -113,9 +113,13 @@
 @media (max-width: 768px) {
   .mobileHero {
     display: block;
-    width: 100%;
-    height: auto;
     margin-top: var(--header-height); // 고정 헤더에 이미지 윗부분이 가려지지 않게
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
   }
   .desktopHero {
     display: none;

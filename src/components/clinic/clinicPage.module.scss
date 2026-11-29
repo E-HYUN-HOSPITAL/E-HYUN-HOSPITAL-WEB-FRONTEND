@@ -333,6 +333,53 @@ $max: 1080px;
   }
 }
 
+.galleryContain {
+  figure {
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border: 1px solid $line;
+  }
+  img {
+    object-fit: contain;
+    padding: 1rem;
+  }
+}
+
+/* 원장 소개 (통증) */
+.profile {
+  background: $ink;
+  color: #fff;
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+
+  .featureTitle {
+    color: #fff;
+  }
+}
+
+.profileBody {
+  margin: 0 0 0.6rem;
+  line-height: 1.8;
+  opacity: 0.88;
+}
+
+.profileBadges {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+}
+
 /* 가격 */
 .priceGroup + .priceGroup {
   margin-top: 2rem;
@@ -635,6 +682,12 @@ $max: 1080px;
 
   .gallery {
     grid-template-columns: 1fr;
+  }
+  .galleryContain {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile {
+    padding: 2rem 1.25rem;
   }
 
   .equipGrid {

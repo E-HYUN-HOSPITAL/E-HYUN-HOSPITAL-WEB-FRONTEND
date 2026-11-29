@@ -57,15 +57,13 @@ export const HEADER_MENU: MainMenuItem[] = [
     children: [{ label: "암 면역 클리닉", key: "/cancer", type: "link" }],
   },
   {
-    label: "레이저토닝",
-    key: "toning",
-    href: "/skin/toning",
+    label: "제모",
+    key: "hair",
+    href: "/skin/hair-removal",
     group: "beauty",
     children: [
-      { label: "피코토닝", key: "/skin/toning", type: "link" },
-      { label: "할리우드토닝", key: "/skin/toning", type: "link" },
-      { label: "제네시스토닝", key: "/skin/toning", type: "link" },
-      { label: "듀얼토닝", key: "/skin/toning", type: "link" },
+      { label: "여성 제모", key: "/skin/hair-removal/women", type: "link" },
+      { label: "남성 제모", key: "/skin/hair-removal/men", type: "link" },
     ],
   },
   {
@@ -74,21 +72,34 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/lifting",
     group: "beauty",
     children: [
-      { label: "인모드", key: "/skin/lifting", type: "link" },
-      { label: "슈링크 유니버스", key: "/skin/lifting", type: "link" },
-      { label: "올리지오", key: "/skin/lifting", type: "link" },
+      { label: "인모드", key: "/skin/lifting/inmode", type: "link" },
+      { label: "슈링크 유니버스", key: "/skin/lifting/shurink", type: "link" },
+      { label: "올리지오", key: "/skin/lifting/oligio", type: "link" },
     ],
   },
   {
-    label: "홍조·여드름·모공",
+    label: "레이저토닝",
+    key: "toning",
+    href: "/skin/toning",
+    group: "beauty",
+    children: [
+      { label: "할리우드토닝", key: "/skin/toning/hollywood", type: "link" },
+      { label: "제네시스토닝", key: "/skin/toning/genesis", type: "link" },
+      { label: "피코토닝", key: "/skin/toning/pico", type: "link" },
+      { label: "듀얼토닝", key: "/skin/toning/dual", type: "link" },
+      { label: "화이트닝 패키지", key: "/skin/toning/whitening", type: "link" },
+    ],
+  },
+  {
+    label: "여드름·모공·흉터",
     key: "acne",
     href: "/skin/acne",
     group: "beauty",
     children: [
-      { label: "클라리티2", key: "/skin/acne", type: "link" },
-      { label: "골드PTT", key: "/skin/acne", type: "link" },
-      { label: "피코프락셀", key: "/skin/acne", type: "link" },
-      { label: "포텐자", key: "/skin/acne", type: "link" },
+      { label: "포텐자", key: "/skin/acne/potenza", type: "link" },
+      { label: "클라리티2 (홍조·여드름)", key: "/skin/acne/clarity2", type: "link" },
+      { label: "골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
+      { label: "피코프락셀", key: "/skin/acne/pico-fraxel", type: "link" },
     ],
   },
   {
@@ -97,8 +108,8 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/booster",
     group: "beauty",
     children: [
-      { label: "쥬베룩 · PN · PDRN", key: "/skin/booster", type: "link" },
-      { label: "메디컬 스킨케어", key: "/skin/booster", type: "link" },
+      { label: "쥬베룩 · PN · PDRN", key: "/skin/booster/booster", type: "link" },
+      { label: "메디컬 스킨케어", key: "/skin/booster/skincare", type: "link" },
     ],
   },
   {
@@ -107,16 +118,6 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/botox",
     group: "beauty",
     children: [{ label: "보톡스", key: "/skin/botox", type: "link" }],
-  },
-  {
-    label: "제모",
-    key: "hair",
-    href: "/skin/hair-removal",
-    group: "beauty",
-    children: [
-      { label: "여성 제모", key: "/skin/hair-removal", type: "link" },
-      { label: "남성 제모", key: "/skin/hair-removal", type: "link" },
-    ],
   },
   {
     label: "문신제거",
@@ -141,12 +142,12 @@ export const MOBILE_MENU: { title: string; items: SubMenuItem[] }[] = [
   {
     title: "피부·미용 클리닉",
     items: [
-      { label: "레이저토닝", key: "/skin/toning", type: "link" },
+      { label: "제모", key: "/skin/hair-removal", type: "link" },
       { label: "리프팅", key: "/skin/lifting", type: "link" },
-      { label: "홍조·여드름·모공", key: "/skin/acne", type: "link" },
+      { label: "레이저토닝", key: "/skin/toning", type: "link" },
+      { label: "홍조·여드름·모공·흉터", key: "/skin/acne", type: "link" },
       { label: "스킨부스터", key: "/skin/booster", type: "link" },
       { label: "보톡스", key: "/skin/botox", type: "link" },
-      { label: "제모", key: "/skin/hair-removal", type: "link" },
       { label: "문신제거", key: "/skin/tattoo", type: "link" },
     ],
   },

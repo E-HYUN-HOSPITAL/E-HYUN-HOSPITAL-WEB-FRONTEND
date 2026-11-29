@@ -5,7 +5,7 @@ const PARTS = [
   {
     no: "01",
     title: "통증 클리닉",
-    copy: "아픈 곳을 초음파로 보면서 진료합니다",
+    copy: "X-ray·초음파로 아픈 곳을 보면서 진료합니다",
     img: "/hospital-interior/Consultation-Room-(1).webp",
     to: "/pain",
     links: [
@@ -16,7 +16,7 @@ const PARTS = [
   {
     no: "02",
     title: "입원재활",
-    copy: "식사 · 무릎·어깨 CPM · 365일 입원 병동",
+    copy: "맛있는 식사 · 무릎·어깨 CPM · 암환자식",
     img: "/hospital-interior/Two-Person-Room-2-3-2.webp",
     to: "/rehab",
     links: [
@@ -29,14 +29,14 @@ const PARTS = [
     title: "피부·미용 클리닉",
     copy: "모든 시술 가격을 홈페이지에 공개합니다",
     img: "/hospital-interior/Skin-Treatment-Center-(2).webp",
-    to: "/skin/toning",
+    to: "/skin/hair-removal",
     links: [
-      { label: "레이저토닝", to: "/skin/toning" },
+      { label: "제모", to: "/skin/hair-removal" },
       { label: "리프팅", to: "/skin/lifting" },
-      { label: "홍조·여드름·모공", to: "/skin/acne" },
+      { label: "레이저토닝", to: "/skin/toning" },
+      { label: "홍조·여드름·모공·흉터", to: "/skin/acne" },
       { label: "스킨부스터", to: "/skin/booster" },
       { label: "보톡스", to: "/skin/botox" },
-      { label: "제모", to: "/skin/hair-removal" },
       { label: "문신제거", to: "/skin/tattoo" },
     ],
   },
@@ -53,13 +53,13 @@ export const PartsSection = () => (
         <span>주말·공휴일</span>
         <strong>09:00 – 15:00</strong>
       </div>
-      <div>
+      <div className={styles.wide}>
         <span>점심시간</span>
-        <strong>없음</strong>
+        <strong>평일·주말 모두 점심시간 없이 진료합니다</strong>
       </div>
-      <div>
-        <span>입원 병동</span>
-        <strong>365일</strong>
+      <div className={styles.wide}>
+        <span>365일</span>
+        <strong>외래 · 입원 병동 · 미용시술</strong>
       </div>
     </div>
 

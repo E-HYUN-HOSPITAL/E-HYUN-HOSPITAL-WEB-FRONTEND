@@ -14,6 +14,17 @@ const src =
 const routes = new Set(
   [...src.matchAll(/(?:key|path|from):\s*"(\/[^"#]*)/g)].map((m) => m[1]),
 );
+// 피부·미용 시술 상세 페이지 (/skin/카테고리/시술)
+{
+  const skin = readFileSync("src/data/skin-procedures.ts", "utf8");
+  let cat = null;
+  for (const line of skin.split("\n")) {
+    const c = line.match(/^  slug: "([^"]+)"/);
+    if (c) cat = c[1];
+    const p = line.match(/^      slug: "([^"]+)"/);
+    if (p && cat) routes.add(`/skin/${cat}/${p[1]}`);
+  }
+}
 // 각 메뉴의 상위 경로도 포함 (/care, /acne ...)
 for (const r of [...routes]) {
   const top = r.split("/").filter(Boolean)[0];

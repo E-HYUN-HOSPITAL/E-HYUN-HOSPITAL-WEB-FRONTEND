@@ -1,40 +1,29 @@
-import { forwardRef, useEffect } from "react";
+import { forwardRef } from "react";
 
 import { ToolBar } from "../common/toolBar/ToolBar";
 import styles from "./routeToCome.module.scss";
 import { trackPhoneClick } from "../../lib/track";
 
 export const RouteToComePage = forwardRef<HTMLDivElement, object>((_, ref) => {
-  useEffect(() => {
-    if (window.kakao && window.kakao.maps) {
-      const container = document.getElementById("map");
-
-      if (!container) return;
-
-      const options = {
-        center: new window.kakao.maps.LatLng(36.1543382, 128.431191),
-        level: 3,
-      };
-
-      const map = new window.kakao.maps.Map(container, options);
-
-      const markerPosition = new window.kakao.maps.LatLng(
-        36.1543382,
-        128.431191
-      );
-
-      const marker = new window.kakao.maps.Marker({
-        position: markerPosition,
-      });
-
-      marker.setMap(map);
-    }
-  }, []);
-
   return (
     <div className={styles.container} ref={ref}>
       <div className={styles.content}>
-        <div id="map" className={styles.map}></div>
+        <div className={styles.mapBox}>
+          <img
+            src="/clinic/parking-map.webp"
+            alt="주차 안내 모식도 — 가람주차장, 건물 지하주차장, 산동 우항공영주차장"
+            className={styles.mapImg}
+            loading="lazy"
+          />
+          <a
+            href="https://naver.me/5HrMQWVL"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.mapBtn}
+          >
+            네이버 지도에서 길찾기 →
+          </a>
+        </div>
 
         <div className={styles.infoContainer}>
           <h2 className={styles.title}>Location</h2>
@@ -74,7 +63,8 @@ export const RouteToComePage = forwardRef<HTMLDivElement, object>((_, ref) => {
             <p> 가람주차장, 우항공원 주차장, 건물 지하주차장 지원합니다</p>
           </div>
           <p className={styles.notice}>
-            *입원환자 당일무료/외래환자 최대 2시간 지원가능
+            {/* TODO(원장님 확인): 주차 지원 시간 (기존 문구: 외래 최대 2시간 / 주차안내 이미지: 최대 3시간) */}
+            *입원환자 당일무료 / 외래환자 최대 3시간 무료
           </p>
         </div>
       </div>
