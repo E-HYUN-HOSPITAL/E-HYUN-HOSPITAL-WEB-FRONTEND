@@ -44,8 +44,9 @@ export const HEADER_MENU: MainMenuItem[] = [
     group: "clinic",
     children: [
       { label: "입원 식사", key: "/rehab#meal", type: "link" },
+      { label: "병실·족욕실", key: "/rehab#room", type: "link" },
       { label: "무릎·어깨 CPM", key: "/rehab#cpm", type: "link" },
-      { label: "병실·재활 공간", key: "/rehab#facility", type: "link" },
+      { label: "재활 공간", key: "/rehab#facility", type: "link" },
       { label: "자동차보험", key: "/rehab#insurance", type: "link" },
     ],
   },

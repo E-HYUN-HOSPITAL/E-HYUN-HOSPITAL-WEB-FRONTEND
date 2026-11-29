@@ -246,7 +246,7 @@ const BlockView = ({ block }: { block: Block }) => {
           <div
             className={`${styles.gallery} ${
               block.contain ? styles.galleryContain : ""
-            }`}
+            } ${block.square ? styles.gallerySquare : ""}`}
           >
             {block.images.map((im) => (
               <figure key={im.src}>

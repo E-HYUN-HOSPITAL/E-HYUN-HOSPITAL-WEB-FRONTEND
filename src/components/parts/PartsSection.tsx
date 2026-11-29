@@ -16,7 +16,7 @@ const PARTS = [
   {
     no: "02",
     title: "입원재활",
-    copy: "맛있는 식사 · 무릎·어깨 CPM · 암환자식",
+    copy: "맛있는 식사 · 병실·족욕실 · 무릎·어깨 CPM",
     img: "/hospital-interior/Two-Person-Room-2-3-2.webp",
     to: "/rehab",
     links: [
