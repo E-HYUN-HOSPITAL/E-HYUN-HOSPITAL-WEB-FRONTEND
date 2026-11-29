@@ -43,6 +43,7 @@ export type Block =
       title: string;
       lead?: string;
       contain?: boolean;
+      square?: boolean;
       images: { src: string; alt: string }[];
     }
   | { type: "procedures"; id?: string; title?: string; category: string }
@@ -234,6 +235,17 @@ const toning: ClinicPage = {
       category: "toning",
     },
     {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
+    },
+    {
       type: "cards",
       title: "이런 분께",
       items: [
@@ -285,6 +297,17 @@ const lifting: ClinicPage = {
       id: "price",
       title: "시술 · 가격",
       category: "lifting",
+    },
+    {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
     },
     {
       type: "cards",
@@ -341,6 +364,17 @@ const acne: ClinicPage = {
   blocks: [
     { type: "procedures", id: "price", title: "시술 · 가격", category: "acne" },
     {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
+    },
+    {
       type: "cards",
       title: "이런 분께",
       items: [
@@ -377,6 +411,17 @@ const booster: ClinicPage = {
       id: "price",
       title: "시술 · 가격",
       category: "booster",
+    },
+    {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
     },
     {
       type: "cards",
@@ -421,6 +466,17 @@ const botox: ClinicPage = {
   blocks: [
     { type: "procedures", id: "price", title: "가격", category: "botox" },
     {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
+    },
+    {
       type: "info",
       title: "시술 정보",
       items: [
@@ -456,6 +512,17 @@ const hairRemoval: ClinicPage = {
       title: "시술 · 가격",
       category: "hair-removal",
     },
+    {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
+    },
     { type: "equipment", items: [EQ.clarity2] },
     {
       type: "info",
@@ -479,6 +546,17 @@ const tattoo: ClinicPage = {
   heroImage: "/clinic/skin-center.webp",
   blocks: [
     { type: "procedures", id: "price", title: "가격", category: "tattoo" },
+    {
+      type: "feature",
+      id: "powder",
+      eyebrow: "POWDER ROOM",
+      title: "시술 후, 파우더룸에서 정돈하고 가세요",
+      body: [
+        "피부·미용 시술을 받으신 분들이 메이크업과 머리를 정돈하고 나가실 수 있도록 파우더룸을 따로 마련했습니다.",
+      ],
+      img: "/clinic/powder-room.webp",
+      imgAlt: "파우더룸",
+    },
     { type: "equipment", items: [EQ.picoPlus] },
     {
       type: "info",
@@ -712,6 +790,17 @@ const rehab: ClinicPage = {
         { src: "/clinic/meal-2.webp", alt: "입원 식단" },
         { src: "/clinic/meal-3.webp", alt: "입원 식단" },
         { src: "/clinic/meal-4.webp", alt: "입원 식단" },
+      ],
+    },
+    {
+      type: "gallery",
+      id: "room",
+      title: "병실 · 족욕실",
+      lead: "회복에만 집중할 수 있도록 병실과 족욕실을 갖췄습니다.",
+      square: true,
+      images: [
+        { src: "/clinic/ward.webp", alt: "병실" },
+        { src: "/clinic/footbath.webp", alt: "족욕실" },
       ],
     },
     {
