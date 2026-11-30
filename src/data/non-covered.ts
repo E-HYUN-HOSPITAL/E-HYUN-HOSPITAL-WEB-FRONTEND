@@ -2,11 +2,6 @@
 export type FeeItem = { name: string; note?: string; price: string };
 export type FeeGroup = { title: string; items: FeeItem[] };
 
-const vitC = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((g) => ({
-  name: `고농도비타민C ${g}g`,
-  price: `${(g * 1000).toLocaleString()}원`,
-}));
-
 export const NON_COVERED: FeeGroup[] = [
   {
     title: "한의과 치료",
@@ -50,7 +45,11 @@ export const NON_COVERED: FeeGroup[] = [
       { name: "갱년기 태반주사", note: "플라몬 1@", price: "30,000원" },
       { name: "리포토신", note: "신데렐라 2배", price: "60,000원" },
       { name: "오마프원페리주", price: "150,000원" },
-      ...vitC,
+      {
+        name: "고농도비타민C",
+        note: "10g~100g, 10g당 10,000원",
+        price: "10,000~100,000원",
+      },
       { name: "뇌기능수액 1,2,3", price: "80,000~200,000원" },
       { name: "면역수액 1,2,3", price: "80,000~200,000원" },
       { name: "통증수액 1,2,3", price: "80,000~160,000원" },
