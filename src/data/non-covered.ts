@@ -45,7 +45,7 @@ export const NON_COVERED: FeeGroup[] = [
       { name: "감초주사", price: "30,000원" },
       { name: "마늘주사", price: "30,000원" },
       { name: "백옥주사", price: "30,000원" },
-      { name: "백옥주사 2배", price: "30,000원" },
+      { name: "백옥주사 2배", price: "50,000원" },
       { name: "태반주사", note: "라이넥 1@", price: "30,000원" },
       { name: "갱년기 태반주사", note: "플라몬 1@", price: "30,000원" },
       { name: "리포토신", note: "신데렐라 2배", price: "60,000원" },
