@@ -99,8 +99,8 @@ function MainPage() {
     
       <EquipmentInfo ref={equipmentRef} />
       <HospitalPicturePage ref={hospitalRef} />
-      <NonCoveredPage ref={nonCoveredRef} />
       <RouteToComePage ref={routeRef} />
+      <NonCoveredPage ref={nonCoveredRef} />
       <Footer />
     </div>
   );

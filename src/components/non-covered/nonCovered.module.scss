@@ -1,18 +1,18 @@
-// nonCovered.module.scss — 비급여 안내 (텍스트 표, 블랙 심플)
+// nonCovered.module.scss — 비급여 안내 (탭 + 접기, 블랙 심플)
 
 .pageWrapper {
-  padding-top: 2rem;
+  padding-top: 1rem;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 3rem 1.5rem 4rem;
 }
 
 .headerSection {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 
   .title {
     font-size: 2rem;
@@ -27,55 +27,47 @@
   }
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.group {
-  box-sizing: border-box;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
-
-}
-
-.col {
+.tabs {
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  min-width: 0;
-}
+  border: 1px solid #111;
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto 1.25rem;
 
-.groupTitle {
-  margin: 0;
-  padding: 0.9rem 1.2rem;
-  background: #111;
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 700;
+  button {
+    flex: 1;
+    padding: 0.7rem 0.5rem;
+    border: none;
+    background: #fff;
+    color: #111;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.active {
+      background: #111;
+      color: #fff;
+    }
+  }
 }
 
 .list {
   list-style: none;
   margin: 0;
-  padding: 0.4rem 1.2rem 0.6rem;
+  padding: 0;
+  border-top: 2px solid #111;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
 
   li {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 0.7rem 0.2rem;
+    border-bottom: 1px solid #eee;
     font-size: 0.95rem;
-    break-inside: avoid;
-
-    &:last-child {
-      border-bottom: none;
-    }
   }
 
   .name {
@@ -97,35 +89,40 @@
   }
 }
 
+.more {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
 .notice {
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
   text-align: center;
   font-size: 0.85rem;
   color: #888;
 }
 
 @media (max-width: 768px) {
-  .pageWrapper {
-    padding-top: 0;
-  }
   .container {
     padding: 2.5rem 1rem 3rem;
   }
   .headerSection .title {
     font-size: 1.5rem;
   }
-  .grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .tabs button {
+    font-size: 0.88rem;
   }
-  .col {
-    display: contents; // 모바일: 한의과 → 의과 → 서류 순서
-  }
-  .docs {
-    order: 3;
+  .list {
+    grid-template-columns: 1fr;
   }
   .list li {
     font-size: 0.9rem;
+    padding: 0.6rem 0.1rem;
   }
 }
