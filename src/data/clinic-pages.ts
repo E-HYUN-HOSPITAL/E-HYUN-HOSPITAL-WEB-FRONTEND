@@ -1054,6 +1054,8 @@ export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
   { from: "/hair-removal/women", to: "/skin/hair-removal/women" },
   { from: "/hair-removal/men", to: "/skin/hair-removal/men" },
   { from: "/hair-removal", to: "/skin/hair-removal" },
+  { from: "/skin/lifting/inmode", to: "/skin/lifting/inmode-fx" },
+  { from: "/lifting/inmode", to: "/skin/lifting/inmode-fx" },
   { from: "/lifting/shurink", to: "/skin/lifting/shurink" },
   { from: "/lifting/oligio", to: "/skin/lifting/oligio" },
   { from: "/lifting", to: "/skin/lifting" },

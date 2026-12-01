@@ -749,3 +749,66 @@ $max: 1080px;
     }
   }
 }
+
+/* ---------- 공용 상세 페이지 추가 ---------- */
+.consult {
+  border: 1.5px solid #111;
+  border-radius: 14px;
+  padding: 1.2rem;
+  b {
+    font-size: 1.2rem;
+  }
+  p {
+    margin: 0.5rem 0 1rem;
+    color: #555;
+  }
+  a {
+    display: inline-block;
+    background: #fee500;
+    color: #111;
+    font-weight: 800;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+}
+.deviceRowLight {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  img {
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 1rem;
+    box-sizing: border-box;
+    object-fit: contain;
+  }
+  .hairTypes div {
+    background: #fff;
+  }
+}
+.otherList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  a {
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.6rem 1.1rem;
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+@media (max-width: 768px) {
+  .deviceRowLight {
+    grid-template-columns: 1fr;
+    img {
+      max-width: 220px;
+      margin: 0 auto;
+    }
+  }
+}
