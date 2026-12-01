@@ -1,0 +1,148 @@
+// 제모 페이지 전용 데이터 (가격은 skin-procedures.ts 의 hair-removal 을 그대로 사용)
+// 부위 → 탭(얼굴/상체/하체) + 그림에서 칠할 영역
+
+export type Region = "face" | "upper" | "lower";
+export type Area =
+  | "glabella"
+  | "philtrum"
+  | "chin"
+  | "cheeks"
+  | "beard"
+  | "armpit"
+  | "upperArm"
+  | "forearm"
+  | "hand"
+  | "chest"
+  | "belly"
+  | "thigh"
+  | "calf"
+  | "foot";
+
+export const REGION_LABEL: Record<Region, string> = {
+  face: "얼굴",
+  upper: "상체",
+  lower: "하체",
+};
+
+// 가격표 부위 이름 → 영역
+export const AREA_MAP: Record<string, { region: Region; areas: Area[] }> = {
+  // 여성
+  인중: { region: "face", areas: ["philtrum"] },
+  "얼굴 전체": { region: "face", areas: ["glabella", "philtrum", "cheeks"] },
+  겨드랑이: { region: "upper", areas: ["armpit"] },
+  "겨드랑이 양쪽": { region: "upper", areas: ["armpit"] },
+  "팔 상완": { region: "upper", areas: ["upperArm"] },
+  "팔 하완": { region: "upper", areas: ["forearm"] },
+  "팔 전체": { region: "upper", areas: ["upperArm", "forearm"] },
+  "손가락·손등": { region: "upper", areas: ["hand"] },
+  "종아리·무릎 전면": { region: "lower", areas: ["calf"] },
+  허벅지: { region: "lower", areas: ["thigh"] },
+  "다리 전체": { region: "lower", areas: ["thigh", "calf"] },
+  "발가락·발등": { region: "lower", areas: ["foot"] },
+  // 남성
+  풀페이스: { region: "face", areas: ["beard", "philtrum"] },
+  "풀페이스 (쿨맨)": { region: "face", areas: ["beard", "philtrum"] },
+  "인중+턱끝": { region: "face", areas: ["philtrum", "chin"] },
+  "팔 상완 / 하완": { region: "upper", areas: ["upperArm", "forearm"] },
+  "가슴 전면": { region: "upper", areas: ["chest"] },
+  배렛나루: { region: "upper", areas: ["belly"] },
+};
+
+// 제모 3대 장비 스펙 비교 (제조사·인허가 공개 자료 기준)
+export const DEVICE_SPECS = {
+  headers: ["클라리티2", "젠틀맥스 프로", "아포지 엘리트+"],
+  rows: [
+    { label: "제조사", values: ["루트로닉", "캔델라", "사이노슈어"] },
+    {
+      label: "파장",
+      values: ["755 + 1064nm", "755 + 1064nm", "755 + 1064nm"],
+    },
+    { label: "최대 스팟", values: ["25mm", "24mm", "24mm"] },
+    { label: "펄스 폭", values: ["0.1~300ms", "0.25~100ms", "0.1~300ms"] },
+    {
+      label: "냉각 방식",
+      values: ["냉각가스 + 냉풍 (선택)", "냉각가스", "냉풍"],
+    },
+  ],
+};
+
+export const HAIR_TYPES = [
+  {
+    type: "굵고 진한 털",
+    how: "에너지를 빠르게 흡수해 열이 몰리기 쉬워, 펄스를 길게 잡아 천천히 열을 전달합니다.",
+  },
+  {
+    type: "가늘고 밝은 털",
+    how: "반응할 색소가 적어, 출력과 조사 횟수를 조정해 모근까지 열이 닿게 합니다.",
+  },
+  {
+    type: "털이 빽빽한 부위",
+    how: "열이 한꺼번에 쌓이지 않도록 구간을 나눠서 조사합니다.",
+  },
+  {
+    type: "피부톤이 어두운 경우",
+    how: "피부 표면 반응을 줄이기 위해 파장·출력을 조정하고 쿨링을 충분히 씁니다.",
+  },
+];
+
+export const STEPS = [
+  {
+    when: "시술 전",
+    what: "신경 쓰이는 부위를 직접 짚어 주시면, 범위를 함께 정합니다.",
+  },
+  {
+    when: "시술 중",
+    what: "피부 반응을 보면서 출력과 쿨링을 그때그때 조절합니다.",
+  },
+  {
+    when: "시술 후",
+    what: "거울로 직접 확인하시고, 놓친 곳이 없을 때 마무리합니다.",
+  },
+];
+
+export const INFO = [
+  { label: "TIME", title: "시술 시간", value: "부위에 따라 5~40분" },
+  { label: "ANESTHESIA", title: "마취", value: "필요 시 마취크림" },
+  { label: "RECOVERY", title: "회복", value: "바로 일상생활 가능" },
+  { label: "CYCLE", title: "권장 간격", value: "4~8주 간격" },
+];
+
+export const RECOMMEND = [
+  "면도·왁싱을 매번 하기 번거로우신 분",
+  "면도 후 붉어짐·트러블이 자주 생기시는 분",
+  "통증이 걱정돼 레이저 제모를 미뤄 오신 분",
+  "예전에 제모를 받았지만 남은 털이 신경 쓰이시는 분",
+  "부위별로 꼼꼼하게 받고 싶으신 분",
+];
+
+export const QNA = [
+  {
+    q: "몇 번 받아야 하나요?",
+    a: "부위와 털의 굵기, 호르몬 영향에 따라 다릅니다. 보통 여성은 5~10회, 남성 수염은 10회 이상 받는 경우가 많습니다. 시간이 지나 일부 털이 다시 자랄 수 있어 영구적인 제거를 약속드리지는 않습니다.",
+  },
+  {
+    q: "많이 아픈가요?",
+    a: "고무줄로 가볍게 튕기는 듯한 따끔함과 열감이 있습니다. 클라리티2는 냉각가스와 냉풍 쿨링을 함께 쓸 수 있고, 예민하신 분은 마취크림을 바르고 진행합니다.",
+  },
+  {
+    q: "시술 간격은 어떻게 되나요?",
+    a: "털이 자라는 주기에 맞춰 4~8주 간격을 권합니다. 너무 빠르면 반응할 털이 적고, 너무 늦으면 다시 자란 털 때문에 효과를 이어가기 어렵습니다.",
+  },
+  {
+    q: "면도는 꼭 하고 와야 하나요?",
+    a: "네. 시술 전날이나 당일 면도해 주세요. 털이 길면 피부 표면에서 열이 생겨 자극이 커집니다. 레이저는 모근에 반응해야 하므로 뽑거나 왁싱은 피해 주세요.",
+  },
+  {
+    q: "다른 피부 시술과 같이 받을 수 있나요?",
+    a: "토닝이나 피부관리와 같은 날 받으실 수 있습니다. 같은 날 받으셨다면 진정·보습 관리에 더 신경 써 주세요.",
+  },
+  {
+    q: "제모 후 오돌토돌하게 올라왔어요.",
+    a: "열에 대한 일시적인 모낭 반응일 수 있으며 대부분 며칠 안에 가라앉습니다. 손으로 짜지 말고 보습해 주시고, 붓기나 통증이 심해지면 바로 연락 주세요.",
+  },
+];
+
+export const PREP = [
+  "시술 전날 또는 당일, 시술 부위를 면도하고 오세요. 뽑거나 왁싱은 피해 주세요.",
+  "시술 후 털은 1~3주에 걸쳐 자연스럽게 빠집니다. 억지로 뽑지 말고 기다려 주세요.",
+];
