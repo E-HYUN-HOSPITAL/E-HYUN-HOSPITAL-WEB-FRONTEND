@@ -22,6 +22,18 @@ import {
   showRegular,
 } from "../../data/skin-procedures";
 import { AreaFigure } from "./AreaFigure";
+import { Header } from "../common/headers/Header";
+import { ToolBar } from "../common/toolBar/ToolBar";
+import { Footer } from "../footer/Footer";
+
+const dummyRefs = {
+  introduce: { current: null },
+  doctor: { current: null },
+  equipment: { current: null },
+  hospital: { current: null },
+  noncovered: { current: null },
+  route: { current: null },
+};
 import styles from "./hairRemoval.module.scss";
 
 type Gender = "women" | "men";
@@ -85,6 +97,11 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
 
   return (
     <div className={styles.page}>
+      <Header
+        sectionRefs={dummyRefs}
+        activeSection=""
+        handleScroll={() => {}}
+      />
       {/* 1. 대표 배너 */}
       <section className={styles.hero}>
         <div className={styles.inner}>
@@ -450,6 +467,8 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
           다른 피부·미용 시술 보기 →
         </Link>
       </section>
+      <ToolBar />
+      <Footer />
     </div>
   );
 };
