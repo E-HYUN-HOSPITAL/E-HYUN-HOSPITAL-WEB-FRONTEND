@@ -48,6 +48,119 @@ export const AREA_MAP: Record<string, { region: Region; areas: Area[] }> = {
   배렛나루: { region: "upper", areas: ["belly"] },
 };
 
+// 부위 그림 (원장님 제공 모델 이미지, 348x467) 위에 칠할 영역
+export type View = "face" | "arms" | "stand";
+type Shape =
+  | { e: [number, number, number, number] } // 타원 cx cy rx ry
+  | { l: [number, number, number, number, number] } // 굵은 선 x1 y1 x2 y2 두께
+  | { p: string }; // 경로
+export type AreaShape = { view: View; shapes: Shape[] };
+
+export const IMG_SIZE = { w: 348, h: 467 };
+export const HAIR_IMG = (g: "women" | "men", v: View) =>
+  `/hair/${g === "women" ? "w" : "m"}-${v}.webp`;
+export const DEFAULT_VIEW: Record<Region, View> = {
+  face: "face",
+  upper: "arms",
+  lower: "stand",
+};
+
+export const AREA_SHAPES: Record<
+  "women" | "men",
+  Partial<Record<Area, AreaShape>>
+> = {
+  women: {
+    glabella: { view: "face", shapes: [{ e: [175, 150, 13, 12] }] },
+    philtrum: { view: "face", shapes: [{ e: [175, 237, 15, 9] }] },
+    cheeks: {
+      view: "face",
+      shapes: [{ e: [122, 228, 22, 30] }, { e: [228, 228, 22, 30] }],
+    },
+    armpit: {
+      view: "arms",
+      shapes: [{ e: [147, 108, 8, 14] }, { e: [213, 108, 8, 14] }],
+    },
+    upperArm: {
+      view: "arms",
+      shapes: [{ l: [145, 92, 108, 46, 20] }, { l: [215, 92, 252, 46, 20] }],
+    },
+    forearm: {
+      view: "arms",
+      shapes: [{ l: [108, 46, 80, 0, 16] }, { l: [252, 46, 280, 0, 16] }],
+    },
+    hand: {
+      view: "stand",
+      shapes: [{ e: [121, 257, 11, 17] }, { e: [226, 257, 11, 17] }],
+    },
+    thigh: {
+      view: "stand",
+      shapes: [
+        { l: [152, 262, 158, 322, 34] },
+        { l: [196, 262, 190, 322, 34] },
+      ],
+    },
+    calf: {
+      view: "stand",
+      shapes: [
+        { l: [158, 332, 166, 422, 26] },
+        { l: [190, 332, 183, 422, 26] },
+      ],
+    },
+    foot: {
+      view: "stand",
+      shapes: [{ e: [163, 450, 13, 9] }, { e: [187, 450, 13, 9] }],
+    },
+  },
+  men: {
+    beard: {
+      view: "face",
+      shapes: [
+        {
+          p: "M106 215 Q108 275 140 300 Q177 320 214 300 Q246 275 249 215 Q232 240 212 244 Q177 236 142 244 Q122 240 106 215 Z",
+        },
+      ],
+    },
+    philtrum: { view: "face", shapes: [{ e: [177, 239, 15, 8] }] },
+    chin: { view: "face", shapes: [{ e: [177, 291, 28, 15] }] },
+    armpit: {
+      view: "arms",
+      shapes: [{ e: [128, 106, 9, 14] }, { e: [232, 106, 9, 14] }],
+    },
+    upperArm: {
+      view: "arms",
+      shapes: [{ l: [135, 86, 98, 48, 22] }, { l: [225, 86, 262, 48, 22] }],
+    },
+    forearm: {
+      view: "arms",
+      shapes: [{ l: [98, 48, 62, 0, 18] }, { l: [262, 48, 298, 0, 18] }],
+    },
+    chest: { view: "arms", shapes: [{ e: [180, 126, 46, 22] }] },
+    belly: { view: "arms", shapes: [{ e: [180, 190, 9, 12] }] },
+    hand: {
+      view: "stand",
+      shapes: [{ e: [116, 257, 12, 18] }, { e: [238, 257, 12, 18] }],
+    },
+    thigh: {
+      view: "stand",
+      shapes: [
+        { l: [150, 286, 150, 333, 36] },
+        { l: [205, 286, 205, 333, 36] },
+      ],
+    },
+    calf: {
+      view: "stand",
+      shapes: [
+        { l: [148, 340, 146, 425, 28] },
+        { l: [207, 340, 209, 425, 28] },
+      ],
+    },
+    foot: {
+      view: "stand",
+      shapes: [{ e: [143, 455, 16, 10] }, { e: [213, 455, 16, 10] }],
+    },
+  },
+};
+
 // 제모 3대 장비 스펙 비교 (제조사·인허가 공개 자료 기준)
 export const DEVICE_SPECS = {
   headers: ["클라리티2", "젠틀맥스 프로", "아포지 엘리트+"],

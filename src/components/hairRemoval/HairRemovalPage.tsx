@@ -4,6 +4,8 @@ import { CONTACT } from "../../data/contact";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
 import {
   AREA_MAP,
+  AREA_SHAPES,
+  DEFAULT_VIEW,
   DEVICE_SPECS,
   HAIR_TYPES,
   INFO,
@@ -19,6 +21,7 @@ import {
   discountRate,
   showRegular,
 } from "../../data/skin-procedures";
+import { AreaFigure } from "./AreaFigure";
 import styles from "./hairRemoval.module.scss";
 
 type Gender = "women" | "men";
@@ -55,6 +58,11 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
   const [picked, setPicked] = useState<string>("");
   useEffect(() => setPicked(mapItems[0]?.name ?? ""), [gender, mapRegion]); // eslint-disable-line react-hooks/exhaustive-deps
   const pickedRow = rows.find((r) => r.name === picked);
+  // 손처럼 다른 사진에서 보이는 부위면 그 사진으로
+  const firstArea = AREA_MAP[picked]?.areas[0];
+  const figView =
+    (firstArea && AREA_SHAPES[gender][firstArea]?.view) ||
+    DEFAULT_VIEW[mapRegion];
 
   useEffect(() => {
     document.title = "레이저 제모 | 이현한방병원";
@@ -215,10 +223,16 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
           <div className={styles.head}>
             <span className={styles.tag}>TREATMENT AREA</span>
             <h2>제모 부위 안내</h2>
-            <p>부위를 누르면 회차별 가격이 표시됩니다.</p>
+            <p>부위를 누르면 시술 범위와 가격이 표시됩니다.</p>
           </div>
           <div className={styles.mapBox}>
-            {/* 부위 그림: 원장님 모델 이미지 받으면 여기에 추가 */}
+            <div className={styles.mapFigure}>
+              <AreaFigure
+                gender={gender}
+                view={figView}
+                areas={AREA_MAP[picked]?.areas ?? []}
+              />
+            </div>
             <div className={styles.mapSide}>
               <GenderToggle />
               <div className={styles.segment}>
