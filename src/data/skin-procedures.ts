@@ -43,6 +43,20 @@ export type SkinCategory = {
 
 const won = (v: string) => v;
 
+/** 할인율(%) — 정가·할인가가 모두 있을 때만 */
+export const discountRate = (regular?: string, price?: string) => {
+  const n = (v: string) => Number(v.replace(/[^\d]/g, "")) || 0;
+  if (!regular || !price || !n(regular)) return 0;
+  return Math.round((1 - n(price) / n(regular)) * 100);
+};
+
+/**
+ * 정가(취소선)를 보여줘도 되는지.
+ * 50% 이상 할인은 과도한 할인(환자 유인)으로 볼 수 있어 정가·할인율을 표시하지 않는다.
+ */
+export const showRegular = (regular?: string, price?: string) =>
+  !!regular && discountRate(regular, price) < 50;
+
 /* ---------------- 제모 ---------------- */
 const hair: SkinCategory = {
   slug: "hair-removal",

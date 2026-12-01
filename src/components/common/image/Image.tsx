@@ -1,4 +1,4 @@
-import styles from './image.module.scss';
+import styles from "./image.module.scss";
 
 type Props = {
   source: string;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT } from "../../data/contact";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
@@ -14,8 +14,11 @@ import {
   STEPS,
   type Region,
 } from "../../data/hair-removal";
-import { SKIN_CATEGORIES } from "../../data/skin-procedures";
-import { BodyMap } from "./BodyMap";
+import {
+  SKIN_CATEGORIES,
+  discountRate,
+  showRegular,
+} from "../../data/skin-procedures";
 import styles from "./hairRemoval.module.scss";
 
 type Gender = "women" | "men";
@@ -23,8 +26,6 @@ const REGIONS: Region[] = ["face", "upper", "lower"];
 
 const num = (v: string) => Number(v.replace(/[^\d]/g, "")) || 0;
 const fmt = (n: number) => n.toLocaleString("ko-KR");
-const off = (regular?: string, price?: string) =>
-  regular && price ? Math.round((1 - num(price) / num(regular)) * 100) : 0;
 
 const NAV = [
   { id: "price", label: "가격" },
@@ -54,9 +55,6 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
   const [picked, setPicked] = useState<string>("");
   useEffect(() => setPicked(mapItems[0]?.name ?? ""), [gender, mapRegion]); // eslint-disable-line react-hooks/exhaustive-deps
   const pickedRow = rows.find((r) => r.name === picked);
-  const active = useMemo(() => AREA_MAP[picked]?.areas ?? [], [picked]);
-
-  const [openQ, setOpenQ] = useState<number | null>(0);
 
   useEffect(() => {
     document.title = "레이저 제모 | 이현한방병원";
@@ -145,9 +143,11 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
                 <p className={styles.limit}>★ 1인 1회 한정</p>
                 <div className={styles.priceLine}>
                   <strong>{f.price}원</strong>
-                  {f.regular && <s>{f.regular}원</s>}
-                  {off(f.regular, f.price) > 0 && (
-                    <em>{off(f.regular, f.price)}%</em>
+                  {showRegular(f.regular, f.price) && (
+                    <>
+                      <s>{f.regular}원</s>
+                      <em>{discountRate(f.regular, f.price)}%</em>
+                    </>
                   )}
                 </div>
               </div>
@@ -215,12 +215,10 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
           <div className={styles.head}>
             <span className={styles.tag}>TREATMENT AREA</span>
             <h2>제모 부위 안내</h2>
-            <p>부위를 누르면 시술 범위와 가격이 표시됩니다.</p>
+            <p>부위를 누르면 회차별 가격이 표시됩니다.</p>
           </div>
           <div className={styles.mapBox}>
-            <div className={styles.mapFigure}>
-              <BodyMap region={mapRegion} active={active} />
-            </div>
+            {/* 부위 그림: 원장님 모델 이미지 받으면 여기에 추가 */}
             <div className={styles.mapSide}>
               <GenderToggle />
               <div className={styles.segment}>
@@ -316,16 +314,21 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
         <div className={styles.inner}>
           <div className={styles.head}>
             <span className={styles.tag}>EQUIPMENT</span>
-            <h2>클라리티2</h2>
+            <h2>제모 3대장, 클라리티2</h2>
             <p>
-              레이저 제모 장비로 흔히 젠틀맥스, 아포지, 클라리티2를 꼽습니다.
+              레이저 제모 3대장으로 꼽히는 젠틀맥스 · 아포지 · 클라리티2.
               <br />
-              이름보다 스펙을 나란히 놓고 비교해 보세요.
+              이현한방병원은 클라리티2로 시술합니다.
             </p>
           </div>
           <div className={styles.deviceRow}>
             <img src="/equipments/clean/clarity2.webp" alt="클라리티2" />
             <ul className={styles.devicePoints}>
+              <li>
+                <b>냉각가스는 아끼지 않고, 매번 최대로</b>
+                냉각가스는 소모품이지만, 통증을 줄이기 위해 시술할 때마다 항상
+                최대로 틀어 사용합니다.
+              </li>
               <li>
                 <b>두 가지 쿨링</b>
                 레이저 직전에 냉각가스를 뿌리는 방식과 찬 바람 방식을 모두 쓸 수
@@ -398,12 +401,12 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
             <h2>자주 묻는 질문</h2>
           </div>
           <div className={styles.qna}>
-            {QNA.map((q, i) => (
-              <div key={q.q} className={openQ === i ? styles.open : ""}>
-                <button onClick={() => setOpenQ(openQ === i ? null : i)}>
+            {QNA.map((q) => (
+              <div key={q.q}>
+                <h3>
                   <span>Q.</span> {q.q}
-                </button>
-                {openQ === i && <p>{q.a}</p>}
+                </h3>
+                <p>{q.a}</p>
               </div>
             ))}
           </div>

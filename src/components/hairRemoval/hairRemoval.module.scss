@@ -111,9 +111,6 @@ $max: 1080px;
 
 /* ---------- 고정 탭 ---------- */
 .nav {
-  position: sticky;
-  top: var(--header-height);
-  z-index: 20;
   background: #fff;
   border-bottom: 1px solid $line;
   margin-top: 1.5rem;
@@ -147,7 +144,7 @@ $max: 1080px;
 .section {
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
-  scroll-margin-top: calc(var(--header-height) + 3.2rem);
+  scroll-margin-top: var(--header-height);
 }
 .soft {
   background: $soft;
@@ -356,8 +353,9 @@ $max: 1080px;
 
 /* ---------- 부위 안내 ---------- */
 .mapBox {
+  max-width: 560px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: center;
   background: #fff;
@@ -607,12 +605,9 @@ $max: 1080px;
     border-radius: 12px;
     overflow: hidden;
   }
-  button {
-    width: 100%;
-    text-align: left;
-    border: none;
-    background: none;
-    padding: 1rem 1.1rem;
+  h3 {
+    padding: 1rem 1.1rem 0.5rem;
+    font-size: 1rem;
     font-weight: 700;
     span {
       color: $pink;

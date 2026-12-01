@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import styles from "./skinPrice.module.scss";
 import {
   SKIN_CATEGORIES,
+  showRegular,
   startPrice,
   type SkinProcedure,
 } from "../../data/skin-procedures";
@@ -24,7 +25,7 @@ export const PriceList = ({ p }: { p: SkinProcedure }) => (
                 {f.sub && <span>{f.sub}</span>}
               </div>
               <div className={styles.firstPrice}>
-                {f.regular && <del>{f.regular}</del>}
+                {showRegular(f.regular, f.price) && <del>{f.regular}</del>}
                 <b>
                   {f.price}
                   <small>원</small>
@@ -52,7 +53,10 @@ export const PriceList = ({ p }: { p: SkinProcedure }) => (
                 {e.sub && <span>{e.sub}</span>}
               </div>
               <dl className={styles.cells}>
-                {e.regular && (
+                {showRegular(
+                  e.regular,
+                  e.prices.find((v) => !isNone(v)),
+                ) && (
                   <div className={styles.cell}>
                     <dt>정가</dt>
                     <dd>
@@ -126,7 +130,7 @@ export const ProcedureCards = ({ category }: { category: string }) => {
                   >
                     {sp.label}
                   </span>
-                  {firstReg && <del>{firstReg}</del>}
+                  {showRegular(firstReg, sp.price) && <del>{firstReg}</del>}
                   <b>
                     {sp.price}
                     <small>원~</small>

@@ -1,4 +1,4 @@
-import styles from './equipmentBar.module.scss';
+import styles from "./equipmentBar.module.scss";
 
 type Props = {
   number: number;
@@ -15,11 +15,11 @@ export const EquitmentBar = ({
 }: Props) => {
   return (
     <div
-      className={`${styles.container} ${selected ? styles.selected : ''}`}
+      className={`${styles.container} ${selected ? styles.selected : ""}`}
       onClick={onClick}
     >
       <div
-        className={`${styles.textBox} ${selected ? styles.selectedText : ''}`}
+        className={`${styles.textBox} ${selected ? styles.selectedText : ""}`}
       >
         <span className={styles.number}>0{number}.</span>
         <span className={styles.name}>{equipmentName}</span>

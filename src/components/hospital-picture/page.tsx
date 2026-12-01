@@ -10,9 +10,18 @@ const Images: { src: string; alt: string }[] = [
   { src: "/hospital-interior/Exercise-Therapy-Room.webp", alt: "운동치료실" },
   { src: "/hospital-interior/Consultation-Room-(1).webp", alt: "진료실" },
   { src: "/hospital-interior/Consultation-Room-(3).webp", alt: "진료실" },
-  { src: "/hospital-interior/Skin-Treatment-Center-(1).webp", alt: "피부 시술실" },
-  { src: "/hospital-interior/Skin-Treatment-Center-(4).webp", alt: "피부 시술실" },
-  { src: "/hospital-interior/Skin-Treatment-Center-(5).webp", alt: "피부 시술실" },
+  {
+    src: "/hospital-interior/Skin-Treatment-Center-(1).webp",
+    alt: "피부 시술실",
+  },
+  {
+    src: "/hospital-interior/Skin-Treatment-Center-(4).webp",
+    alt: "피부 시술실",
+  },
+  {
+    src: "/hospital-interior/Skin-Treatment-Center-(5).webp",
+    alt: "피부 시술실",
+  },
   { src: "/hospital-interior/Powder-Room-(2).webp", alt: "파우더룸" },
   { src: "/hospital-interior/Lobby-(4).webp", alt: "로비" },
   { src: "/hospital-interior/Hallway.webp", alt: "복도" },
@@ -38,10 +47,18 @@ export const HospitalPicturePage = forwardRef<HTMLDivElement, object>(
             </p>
           </div>
           <div className={styles.nav}>
-            <button type="button" aria-label="이전 사진" onClick={() => move(-1)}>
+            <button
+              type="button"
+              aria-label="이전 사진"
+              onClick={() => move(-1)}
+            >
               ←
             </button>
-            <button type="button" aria-label="다음 사진" onClick={() => move(1)}>
+            <button
+              type="button"
+              aria-label="다음 사진"
+              onClick={() => move(1)}
+            >
               →
             </button>
           </div>

@@ -165,7 +165,9 @@ $pink: #b8435a;
   border-radius: 16px;
   color: $ink;
   text-decoration: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     border-color: $ink;
