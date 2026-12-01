@@ -4,6 +4,7 @@
 export type Region = "face" | "upper" | "lower";
 export type Area =
   | "glabella"
+  | "hairline"
   | "philtrum"
   | "chin"
   | "cheeks"
@@ -43,7 +44,7 @@ export const AREA_MAP: Record<string, { region: Region; areas: Area[] }> = {
   풀페이스: { region: "face", areas: ["beard", "philtrum"] },
   "풀페이스 (쿨맨)": { region: "face", areas: ["beard", "philtrum"] },
   "인중+턱끝": { region: "face", areas: ["philtrum", "chin"] },
-  "팔 상완 / 하완": { region: "upper", areas: ["upperArm", "forearm"] },
+  헤어라인: { region: "face", areas: ["hairline"] },
   "가슴 전면": { region: "upper", areas: ["chest"] },
   배렛나루: { region: "upper", areas: ["belly"] },
 };
@@ -61,7 +62,7 @@ export const HAIR_IMG = (g: "women" | "men", v: View) =>
   `/hair/${g === "women" ? "w" : "m"}-${v}.webp`;
 export const DEFAULT_VIEW: Record<Region, View> = {
   face: "face",
-  upper: "arms",
+  upper: "stand",
   lower: "stand",
 };
 
@@ -80,13 +81,27 @@ export const AREA_SHAPES: Record<
       view: "arms",
       shapes: [{ e: [147, 108, 8, 14] }, { e: [213, 108, 8, 14] }],
     },
+    hairline: {
+      view: "face",
+      shapes: [
+        {
+          p: "M102 128 Q104 64 175 58 Q246 64 248 128 Q238 84 175 78 Q112 84 102 128 Z",
+        },
+      ],
+    },
     upperArm: {
-      view: "arms",
-      shapes: [{ l: [145, 92, 108, 46, 20] }, { l: [215, 92, 252, 46, 20] }],
+      view: "stand",
+      shapes: [
+        { l: [132, 106, 127, 172, 18] },
+        { l: [216, 106, 221, 172, 18] },
+      ],
     },
     forearm: {
-      view: "arms",
-      shapes: [{ l: [108, 46, 80, 0, 16] }, { l: [252, 46, 280, 0, 16] }],
+      view: "stand",
+      shapes: [
+        { l: [125, 176, 123, 238, 15] },
+        { l: [223, 176, 225, 238, 15] },
+      ],
     },
     hand: {
       view: "stand",
@@ -127,15 +142,21 @@ export const AREA_SHAPES: Record<
       shapes: [{ e: [128, 106, 9, 14] }, { e: [232, 106, 9, 14] }],
     },
     upperArm: {
-      view: "arms",
-      shapes: [{ l: [135, 86, 98, 48, 22] }, { l: [225, 86, 262, 48, 22] }],
+      view: "stand",
+      shapes: [
+        { l: [130, 102, 124, 168, 22] },
+        { l: [230, 102, 236, 168, 22] },
+      ],
     },
     forearm: {
-      view: "arms",
-      shapes: [{ l: [98, 48, 62, 0, 18] }, { l: [262, 48, 298, 0, 18] }],
+      view: "stand",
+      shapes: [
+        { l: [119, 174, 118, 234, 18] },
+        { l: [238, 174, 239, 234, 18] },
+      ],
     },
-    chest: { view: "arms", shapes: [{ e: [180, 126, 46, 22] }] },
-    belly: { view: "arms", shapes: [{ e: [180, 190, 9, 12] }] },
+    chest: { view: "stand", shapes: [{ e: [177, 128, 44, 20] }] },
+    belly: { view: "stand", shapes: [{ e: [176, 192, 9, 13] }] },
     hand: {
       view: "stand",
       shapes: [{ e: [116, 257, 12, 18] }, { e: [238, 257, 12, 18] }],
@@ -215,7 +236,7 @@ export const STEPS = [
 
 export const INFO = [
   { label: "TIME", title: "시술 시간", value: "부위에 따라 5~40분" },
-  { label: "ANESTHESIA", title: "마취", value: "필요 시 마취크림" },
+  { label: "ANESTHESIA", title: "마취", value: "꼼꼼한 마취크림" },
   { label: "RECOVERY", title: "회복", value: "바로 일상생활 가능" },
   { label: "CYCLE", title: "권장 간격", value: "4~8주 간격" },
 ];
@@ -235,7 +256,7 @@ export const QNA = [
   },
   {
     q: "많이 아픈가요?",
-    a: "고무줄로 가볍게 튕기는 듯한 따끔함과 열감이 있습니다. 이현한방병원은 통증을 줄이기 위해 냉각가스를 항상 최대로 사용하고, 예민하신 분은 마취크림을 바르고 진행합니다.",
+    a: "고무줄로 가볍게 튕기는 듯한 따끔함과 열감이 있습니다. 이현한방병원은 통증을 줄이기 위해 냉각가스를 항상 최대로 사용하고, 마취크림도 꼼꼼하게 바르고 진행합니다.",
   },
   {
     q: "시술 간격은 어떻게 되나요?",
