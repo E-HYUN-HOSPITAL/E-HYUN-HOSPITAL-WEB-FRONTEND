@@ -1,4 +1,4 @@
-import styles from './imageBtn.module.scss';
+import styles from "./imageBtn.module.scss";
 
 type Props = {
   url: string;
@@ -8,7 +8,7 @@ type Props = {
 export const ImageBtn = ({ url, onClick }: Props) => {
   return (
     <div className={styles.container} onClick={onClick}>
-      <img src={url} alt='아이콘 이미지' />
+      <img src={url} alt="아이콘 이미지" />
     </div>
   );
 };

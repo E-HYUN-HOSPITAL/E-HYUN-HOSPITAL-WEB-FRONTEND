@@ -83,7 +83,11 @@ $pink: #b8435a;
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 35%,
+      rgba(0, 0, 0, 0.78) 100%
+    );
   }
   &:hover img {
     transform: scale(1.04);

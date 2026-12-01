@@ -1,4 +1,4 @@
-import styles from './circleText.module.scss';
+import styles from "./circleText.module.scss";
 
 type Props = {
   number: string;
@@ -7,7 +7,7 @@ type Props = {
 };
 
 export const CircleText = ({ number, title, description }: Props) => {
-  const descriptionLines = description.split('\n');
+  const descriptionLines = description.split("\n");
 
   return (
     <div className={styles.container}>

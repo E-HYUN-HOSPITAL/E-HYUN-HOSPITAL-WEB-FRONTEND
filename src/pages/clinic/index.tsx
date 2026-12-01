@@ -6,6 +6,7 @@ import {
   type ClinicPage,
 } from "../../data/clinic-pages";
 import { SKIN_CATEGORIES } from "../../data/skin-procedures";
+import { HairRemovalPage } from "../../components/hairRemoval/HairRemovalPage";
 
 /** /skin/:category/:slug → 시술 상세 페이지 */
 const procedurePage = (path: string): ClinicPage | null => {
@@ -63,6 +64,12 @@ const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const ClinicRoute = () => {
   const { pathname } = useLocation();
   const path = normalize(pathname);
+
+  // 제모: 전용 페이지 (여성/남성 주소는 성별만 미리 선택)
+  if (path === "/skin/hair-removal" || path.startsWith("/skin/hair-removal/")) {
+    const g = path.endsWith("/men") ? "men" : "women";
+    return <HairRemovalPage key={g} initial={g} />;
+  }
 
   const page = CLINIC_PAGES.find((p) => p.path === path) ?? procedurePage(path);
   if (page) return <ClinicPageView page={page} />;

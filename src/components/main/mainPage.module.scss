@@ -99,7 +99,6 @@
   }
 }
 
-
 /* 모바일 첫 화면은 대문 이미지, PC는 기존 슬라이드 */
 .mobileHero {
   display: none;
@@ -162,7 +161,9 @@
 @media (max-width: 768px) {
   .mobileHero {
     display: block;
-    margin-top: var(--header-height); // 고정 헤더에 이미지 윗부분이 가려지지 않게
+    margin-top: var(
+      --header-height
+    ); // 고정 헤더에 이미지 윗부분이 가려지지 않게
 
     img {
       display: block;
