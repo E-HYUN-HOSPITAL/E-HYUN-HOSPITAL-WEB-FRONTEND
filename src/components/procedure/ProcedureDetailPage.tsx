@@ -49,7 +49,9 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
     window.scrollTo(0, 0);
   }, [proc.name]);
 
-  const others = cat.procedures.filter((p) => p.slug !== proc.slug);
+  const others = cat.procedures.filter(
+    (p) => !p.linkTo && p.slug !== proc.slug,
+  );
 
   return (
     <div className={styles.page}>
@@ -59,32 +61,42 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
         handleScroll={() => {}}
       />
 
-      {/* 배너 */}
-      <section className={styles.hero}>
-        <div className={styles.inner}>
-          <span className={styles.eyebrow}>{d.eyebrow}</span>
-          <h1>{proc.name}</h1>
-          <p className={styles.heroSub}>{d.heroSub}</p>
-          <p className={styles.heroCopy}>
-            {d.heroCopy.map((l, i) => (
-              <span key={i}>
-                {l}
-                {i < d.heroCopy.length - 1 && <br />}
-              </span>
-            ))}
-          </p>
-          {proc.first?.length ? (
-            <div className={styles.heroPrice}>
-              <span>첫 시술 EVENT</span>
-              <strong>
-                {
-                  [...proc.first].sort((a, b) => num(a.price) - num(b.price))[0]
-                    .price
-                }
-                원~
-              </strong>
-            </div>
-          ) : null}
+      {/* 배너: 사진이 먼저 */}
+      <section className={styles.heroPhoto}>
+        <div className={styles.heroPhotoInner}>
+          <div className={styles.heroImg}>
+            <img
+              src={d.heroImg ?? proc.cardImg ?? proc.equipment?.img}
+              alt={proc.name}
+            />
+          </div>
+          <div className={styles.heroText}>
+            <span className={styles.eyebrow}>{d.eyebrow}</span>
+            <h1>{proc.name}</h1>
+            <p className={styles.heroSub}>{d.heroSub}</p>
+            {d.hooks && (
+              <ul className={styles.hooks}>
+                {d.hooks.map((h, i) => (
+                  <li key={h} className={i === 0 ? styles.hookMain : ""}>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {proc.first?.length ? (
+              <div className={styles.heroPrice}>
+                <span>첫 시술 EVENT</span>
+                <strong>
+                  {
+                    [...proc.first].sort(
+                      (a, b) => num(a.price) - num(b.price),
+                    )[0].price
+                  }
+                  원~
+                </strong>
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
@@ -172,7 +184,12 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((r) => (
+                  {rows.map((r) => [
+                    r.group ? (
+                      <tr key={r.group} className={styles.groupRow}>
+                        <th colSpan={headers.length + 1}>{r.group}</th>
+                      </tr>
+                    ) : null,
                     <tr key={r.name}>
                       <th>
                         {r.name}
@@ -197,8 +214,8 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
                           </td>
                         );
                       })}
-                    </tr>
-                  ))}
+                    </tr>,
+                  ])}
                 </tbody>
               </table>
             </div>
@@ -206,6 +223,25 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
           </>
         )}
       </section>
+
+      {/* 사진 강조 블록 */}
+      {d.highlights?.map((h, i) => (
+        <section
+          key={h.title}
+          className={`${styles.section} ${i % 2 ? "" : styles.tint}`}
+        >
+          <div className={`${styles.inner} ${styles.highlight}`}>
+            {h.imgs?.map((src) => (
+              <img key={src} src={src} alt={h.title} />
+            ))}
+            <div>
+              {h.tag && <span className={styles.tag}>{h.tag}</span>}
+              <h2>{h.title}</h2>
+              <p>{h.body}</p>
+            </div>
+          </div>
+        </section>
+      ))}
 
       {/* 시술 특징 */}
       <section id="detail" className={`${styles.section} ${styles.soft}`}>

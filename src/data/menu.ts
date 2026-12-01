@@ -75,8 +75,7 @@ export const HEADER_MENU: MainMenuItem[] = [
     children: [
       { label: "슈링크 유니버스", key: "/skin/lifting/shurink", type: "link" },
       { label: "올리지오", key: "/skin/lifting/oligio", type: "link" },
-      { label: "인모드 FX", key: "/skin/lifting/inmode-fx", type: "link" },
-      { label: "인모드 포마", key: "/skin/lifting/inmode-forma", type: "link" },
+      { label: "인모드 FX · 포마", key: "/skin/lifting/inmode", type: "link" },
       {
         label: "포텐자 다이아 리프팅",
         key: "/skin/lifting/potenza-dia",

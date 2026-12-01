@@ -1,7 +1,7 @@
 $ink: #111;
 $sub: #6b6b6b;
 $line: #e9e9e9;
-$pink: #b8435a;
+$pink: #b8405a;
 
 .page {
   padding-top: var(--header-height);
@@ -20,19 +20,21 @@ $pink: #b8435a;
   box-sizing: border-box;
 }
 .hero {
-  background: #0f0f0f;
-  color: #fff;
+  background: #fbf2f1;
+  color: $ink;
   padding: 3rem 0 2.6rem;
   h1 {
     font-size: 2.4rem;
     font-weight: 800;
+    color: $pink;
   }
   p {
     margin: 0.8rem 0 0;
-    color: #bbb;
+    color: #555;
   }
 }
 .eyebrow {
+  color: $pink;
   display: block;
   font-size: 0.75rem;
   letter-spacing: 0.25em;
@@ -63,6 +65,7 @@ $pink: #b8435a;
     transform 0.2s,
     box-shadow 0.2s;
   &:hover {
+    border-color: $pink;
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
   }
@@ -114,7 +117,7 @@ $pink: #b8435a;
   color: $sub;
   strong {
     font-size: 1.2rem;
-    color: $ink;
+    color: $pink;
   }
 }
 .consult {

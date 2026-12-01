@@ -85,6 +85,8 @@ const ClinicRoute = () => {
     const cat = SKIN_CATEGORIES.find((c) => c.slug === cm[1]);
     if (cat && !cm[2]) return <CategoryCardsPage cat={cat} />;
     const proc = cat?.procedures.find((p) => p.slug === cm[2]);
+    if (proc?.linkTo)
+      return <Navigate to={`/skin/${cm[1]}/${proc.linkTo}`} replace />;
     const detail = cm[2] ? CARD_CATEGORIES[cm[1]][cm[2]] : undefined;
     if (cat && proc && detail)
       return (

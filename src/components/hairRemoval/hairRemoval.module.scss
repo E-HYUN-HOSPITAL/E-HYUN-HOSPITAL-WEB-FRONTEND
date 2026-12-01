@@ -3,7 +3,10 @@ $ink: #111;
 $sub: #6b6b6b;
 $line: #e9e9e9;
 $soft: #f6f6f6;
-$pink: #b8435a;
+$pink: #b8405a;
+$red: #b8405a; // 브랜드 포인트 (인모드 포스터 붉은색)
+$redDeep: #9e2c46;
+$blush: #fbf2f1;
 $max: 1080px;
 
 .page {
@@ -33,8 +36,8 @@ $max: 1080px;
 
 /* ---------- 배너 ---------- */
 .hero {
-  background: #0f0f0f;
-  color: #fff;
+  background: $blush;
+  color: $ink;
   padding: 3.5rem 0 3rem;
 
   h1 {
@@ -52,7 +55,7 @@ $max: 1080px;
 }
 .heroSub {
   margin: 0.6rem 0 0;
-  color: #aaa;
+  color: #777;
   font-size: 0.95rem;
 }
 .heroCopy {
@@ -66,13 +69,14 @@ $max: 1080px;
   display: inline-flex;
   align-items: baseline;
   gap: 0.8rem;
-  border: 1px solid #333;
+  background: $red;
+  color: #fff;
   border-radius: 999px;
   padding: 0.55rem 1.2rem;
 
   span {
     font-size: 0.8rem;
-    color: #ccc;
+    color: #ffe3e8;
   }
   strong {
     font-size: 1.35rem;
@@ -91,7 +95,7 @@ $max: 1080px;
     font-weight: 800;
     line-height: 1.4;
     padding-bottom: 0.9rem;
-    border-bottom: 2px solid $ink;
+    border-bottom: 2px solid $red;
     display: inline-block;
   }
   p {
@@ -150,13 +154,16 @@ $max: 1080px;
   background: $soft;
 }
 .dark {
-  background: #111;
+  background: $redDeep;
   color: #fff;
   .head p {
-    color: #bbb;
+    color: #ffd9e0;
   }
   .note {
-    color: #888;
+    color: #f3c2cc;
+  }
+  .tag {
+    color: #ffd9e0;
   }
 }
 .head {
@@ -195,7 +202,7 @@ $max: 1080px;
 .gender,
 .segment {
   display: inline-flex;
-  border: 1px solid $ink;
+  border: 1px solid $red;
   border-radius: 999px;
   overflow: hidden;
 
@@ -206,7 +213,7 @@ $max: 1080px;
     font-weight: 700;
     padding: 0.6rem 1.6rem;
     &.on {
-      background: $ink;
+      background: $red;
       color: #fff;
     }
   }
@@ -233,8 +240,8 @@ $max: 1080px;
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
     &.on {
-      border-color: $ink;
-      background: $ink;
+      border-color: $red;
+      background: $red;
       color: #fff;
     }
   }
@@ -251,7 +258,7 @@ $max: 1080px;
   gap: 0.9rem;
 }
 .firstCard {
-  border: 1.5px solid $ink;
+  border: 1.5px solid $red;
   border-radius: 14px;
   padding: 1.2rem 1.2rem 1.1rem;
 
@@ -268,7 +275,7 @@ $max: 1080px;
 }
 .badge {
   display: inline-block;
-  background: $ink;
+  background: $red;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -308,7 +315,7 @@ $max: 1080px;
 .table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 2px solid $ink;
+  border-top: 2px solid $red;
   font-variant-numeric: tabular-nums;
 
   th,
@@ -483,7 +490,7 @@ $max: 1080px;
   margin: 2rem 0 0;
   padding: 1.4rem;
   border-radius: 16px;
-  background: $ink;
+  background: $red;
   color: #fff;
   display: grid;
   gap: 1rem;
@@ -498,7 +505,7 @@ $max: 1080px;
   }
   p {
     margin: 0.25rem 0 0;
-    color: #ccc;
+    color: #ffe3e8;
     font-size: 0.92rem;
     line-height: 1.6;
   }
@@ -509,7 +516,7 @@ $max: 1080px;
   height: 2rem;
   border-radius: 50%;
   background: #fff;
-  color: $ink;
+  color: $red;
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -600,7 +607,7 @@ $max: 1080px;
   }
   .ours {
     background: #fff;
-    color: $ink !important;
+    color: $red !important;
     font-weight: 800;
   }
 }
@@ -809,6 +816,128 @@ $max: 1080px;
     img {
       max-width: 220px;
       margin: 0 auto;
+    }
+  }
+}
+
+/* ---------- 사진 먼저 배너 ---------- */
+.heroPhoto {
+  background: $blush;
+  padding: 1.5rem 0 2.2rem;
+}
+.heroPhotoInner {
+  max-width: $max;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.heroImg {
+  background: #fff;
+  border-radius: 24px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  img {
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+  }
+}
+.heroText {
+  h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: $red;
+  }
+  .eyebrow {
+    color: $red;
+    opacity: 0.8;
+  }
+}
+.hooks {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  li {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #333;
+    &::before {
+      content: "✓ ";
+      color: $red;
+    }
+  }
+  .hookMain {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $ink;
+    &::before {
+      content: "";
+    }
+  }
+}
+.tint {
+  background: $blush;
+}
+.highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  img {
+    width: 100%;
+    border-radius: 18px;
+    background: #fff;
+  }
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  p {
+    margin: 1rem 0 0;
+    color: #333;
+    line-height: 1.8;
+  }
+}
+.groupRow th {
+  background: $blush;
+  color: $red !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+  padding: 0.6rem 0.6rem !important;
+}
+@media (max-width: 768px) {
+  .heroPhoto {
+    padding: 0 0 1.8rem;
+  }
+  .heroPhotoInner {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 0;
+  }
+  .heroImg {
+    border-radius: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .heroText {
+    padding: 0 1.25rem;
+    h1 {
+      font-size: 2rem;
+    }
+  }
+  .highlight {
+    grid-template-columns: 1fr;
+    h2 {
+      font-size: 1.3rem;
     }
   }
 }

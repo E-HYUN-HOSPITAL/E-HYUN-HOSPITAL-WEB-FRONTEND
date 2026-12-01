@@ -12,6 +12,8 @@ export type FirstEvent = {
 };
 
 export type EventRow = {
+  /** 표 안에서 구분 제목 (이 줄 위에 한 줄 띄워 표시) */
+  group?: string;
   name: string;
   sub?: string;
   best?: boolean;
@@ -37,6 +39,10 @@ export type SkinProcedure = {
   cardFirst?: string;
   /** 가격 대신 '상담 후 안내' 표시 */
   priceByConsult?: boolean;
+  /** 카드를 누르면 이 시술 페이지로 (예: 인모드 FX·포마 → inmode) */
+  linkTo?: string;
+  /** 카드 목록에는 안 보이고 상세 페이지만 있는 시술 */
+  hidden?: boolean;
 };
 
 export type SkinCategory = {
@@ -212,6 +218,8 @@ const lifting: SkinCategory = {
       summary: "턱밑·볼 라인 고주파 윤곽",
       desc: ["고주파와 고전압 펄스를 함께 쓰는 인모드 FX 핸드피스 시술입니다."],
       equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      cardImg: "/equipments/clean/inmode-fx-card.webp",
+      linkTo: "inmode",
       cardFirst: "[첫 시술 EVENT] 인모드 FX 1부위",
       first: [
         { name: "FX 1부위", regular: "28,000", price: "9,000" },
@@ -253,6 +261,8 @@ const lifting: SkinCategory = {
         "피부 온도를 실시간으로 확인하며 고주파 열을 전달하는 인모드 포마 핸드피스 시술입니다.",
       ],
       equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      cardImg: "/equipments/clean/inmode-forma-card.webp",
+      linkTo: "inmode",
       cardFirst: "[첫 시술 EVENT] 인모드 포마 1부위",
       first: [
         { name: "포마 1부위", regular: "28,000", price: "9,000" },
@@ -282,6 +292,62 @@ const lifting: SkinCategory = {
       ],
     },
     {
+      slug: "inmode",
+      name: "인모드 FX · 포마",
+      eng: "InMode FX · Forma",
+      summary: "FX로 라인, 포마로 탄력",
+      desc: ["인모드 FX와 포마 두 가지 핸드피스로 진행하는 고주파 시술입니다."],
+      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      hidden: true,
+      first: [
+        { name: "FX or 포마 1부위", regular: "28,000", price: "9,000" },
+        { name: "FX or 포마 얼굴 전체", regular: "68,000", price: "34,000" },
+        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { group: "인모드 FX", name: "FX 1부위", prices: ["28,000", "-"] },
+        {
+          name: "FX 얼굴 전체",
+          sub: "고주파 주입 6분 · 실제 시술 10분 이상",
+          prices: ["68,000", "179,000"],
+        },
+        {
+          name: "[파워] FX 얼굴 전체",
+          sub: "고주파 주입 8분 · 실제 시술 15분 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          group: "인모드 포마",
+          name: "포마 1부위",
+          sub: "2K",
+          prices: ["28,000", "-"],
+        },
+        { name: "포마 얼굴 전체", sub: "4~6K", prices: ["68,000", "179,000"] },
+        {
+          name: "[파워] 포마 얼굴 전체",
+          sub: "8K 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          group: "FX + 포마",
+          name: "FX + 포마 얼굴 전체",
+          prices: ["99,000", "259,000"],
+        },
+        {
+          name: "[파워] FX + 포마 얼굴 전체",
+          sub: "고주파 주입 8분 + 포마 8K",
+          prices: ["170,000", "469,000"],
+        },
+        {
+          group: "1년권",
+          name: "FX 또는 포마 1년권",
+          sub: "얼굴 전체 중 택1 · 월 1회 · 총 12회",
+          prices: ["599,000", "-"],
+        },
+      ],
+    },
+    {
       slug: "potenza-dia",
       name: "포텐자 다이아 리프팅",
       eng: "Potenza Diamond",
@@ -290,7 +356,7 @@ const lifting: SkinCategory = {
         "바늘 없이 피부 표면에 닿는 다이아 팁으로 고주파를 전달하는 리프팅입니다.",
       ],
       equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
-      cardImg: "/equipments/clean/potenza-diamond-tip.webp",
+      cardImg: "/equipments/clean/potenza-dia-tip.webp",
       cardFirst: "[첫 시술 EVENT] 포텐자 다이아 100샷",
       first: [
         { name: "다이아 100샷", regular: "99,000", price: "89,000" },
@@ -306,15 +372,37 @@ const lifting: SkinCategory = {
     },
     {
       slug: "eye",
-      name: "아이슈링크 + 아이올리지오",
-      eng: "Eye Shurink + Eye Oligio",
-      summary: "눈가 전용 팁 리프팅",
-      desc: ["눈가 전용 팁으로 진행하는 슈링크 · 올리지오 조합 시술입니다."],
+      name: "아이볼뉴머 + 아이슈링크",
+      eng: "Eye Volnewmer + Eye Shurink",
+      summary: "눈가 전용 팁 · 펜타입 리프팅",
+      desc: [
+        "눈가 전용 팁으로 진행하는 볼뉴머 · 슈링크(펜타입) 조합 시술입니다.",
+      ],
       equipment: {
-        name: "슈링크 · 올리지오",
-        img: "/equipments/clean/oligio.webp",
+        name: "슈링크 유니버스",
+        img: "/equipments/clean/shurink.webp",
       },
-      priceByConsult: true,
+      cardFirst: "[첫 시술 EVENT] 아이볼뉴머 + 아이슈링크",
+      first: [
+        {
+          name: "아이볼뉴머 100샷 + 아이슈링크 100샷",
+          regular: "179,000",
+          price: "129,000",
+        },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        {
+          name: "아이볼뉴머 100샷 + 아이슈링크 100샷",
+          prices: ["179,000", "469,000"],
+        },
+        { name: "아이볼뉴머 100샷", prices: ["129,000", "339,000"] },
+        {
+          name: "아이슈링크 100샷",
+          sub: "펜타입",
+          prices: ["59,000", "149,000"],
+        },
+      ],
     },
     {
       slug: "insonic",
