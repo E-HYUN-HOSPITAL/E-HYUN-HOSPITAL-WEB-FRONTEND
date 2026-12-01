@@ -50,20 +50,25 @@ export const AREA_MAP: Record<string, { region: Region; areas: Area[] }> = {
 };
 
 // 부위 그림 (원장님 제공 모델 이미지, 348x467) 위에 칠할 영역
-export type View = "face" | "arms" | "stand";
+export type View = "face" | "arms" | "stand" | "legs";
 type Shape =
   | { e: [number, number, number, number] } // 타원 cx cy rx ry
   | { l: [number, number, number, number, number] } // 굵은 선 x1 y1 x2 y2 두께
   | { p: string }; // 경로
 export type AreaShape = { view: View; shapes: Shape[] };
 
-export const IMG_SIZE = { w: 348, h: 467 };
+export const IMG_SIZE: Record<View, { w: number; h: number }> = {
+  face: { w: 348, h: 467 },
+  arms: { w: 348, h: 467 },
+  stand: { w: 348, h: 467 },
+  legs: { w: 420, h: 467 }, // 앞모습 + 뒷모습
+};
 export const HAIR_IMG = (g: "women" | "men", v: View) =>
   `/hair/${g === "women" ? "w" : "m"}-${v}.webp`;
 export const DEFAULT_VIEW: Record<Region, View> = {
   face: "face",
   upper: "stand",
-  lower: "stand",
+  lower: "legs",
 };
 
 export const AREA_SHAPES: Record<
@@ -92,15 +97,15 @@ export const AREA_SHAPES: Record<
     upperArm: {
       view: "stand",
       shapes: [
-        { l: [132, 106, 127, 172, 18] },
-        { l: [216, 106, 221, 172, 18] },
+        { l: [132, 100, 126, 174, 18] },
+        { l: [216, 100, 222, 174, 18] },
       ],
     },
     forearm: {
       view: "stand",
       shapes: [
-        { l: [125, 176, 123, 238, 15] },
-        { l: [223, 176, 225, 238, 15] },
+        { l: [126, 174, 123, 240, 15] },
+        { l: [222, 174, 225, 240, 15] },
       ],
     },
     hand: {
@@ -108,22 +113,26 @@ export const AREA_SHAPES: Record<
       shapes: [{ e: [121, 257, 11, 17] }, { e: [226, 257, 11, 17] }],
     },
     thigh: {
-      view: "stand",
+      view: "legs",
       shapes: [
-        { l: [152, 262, 158, 322, 34] },
-        { l: [196, 262, 190, 322, 34] },
+        { l: [84, 250, 89, 326, 36] },
+        { l: [126, 250, 121, 326, 36] },
+        { l: [290, 248, 295, 326, 36] },
+        { l: [338, 248, 333, 326, 36] },
       ],
     },
     calf: {
-      view: "stand",
+      view: "legs",
       shapes: [
-        { l: [158, 332, 166, 422, 26] },
-        { l: [190, 332, 183, 422, 26] },
+        { l: [89, 326, 95, 432, 26] },
+        { l: [121, 326, 115, 432, 26] },
+        { l: [295, 326, 302, 432, 28] },
+        { l: [333, 326, 326, 432, 28] },
       ],
     },
     foot: {
-      view: "stand",
-      shapes: [{ e: [163, 450, 13, 9] }, { e: [187, 450, 13, 9] }],
+      view: "legs",
+      shapes: [{ e: [95, 452, 14, 9] }, { e: [118, 452, 14, 9] }],
     },
   },
   men: {
@@ -131,7 +140,7 @@ export const AREA_SHAPES: Record<
       view: "face",
       shapes: [
         {
-          p: "M106 215 Q108 275 140 300 Q177 320 214 300 Q246 275 249 215 Q232 240 212 244 Q177 236 142 244 Q122 240 106 215 Z",
+          p: "M110 184 L150 184 Q160 192 160 212 L158 226 Q177 234 196 226 L196 212 Q196 192 206 184 L246 184 Q252 222 247 252 Q240 290 214 306 L242 350 Q178 425 114 350 L140 306 Q114 290 107 252 Q102 222 110 184 Z",
         },
       ],
     },
@@ -144,15 +153,15 @@ export const AREA_SHAPES: Record<
     upperArm: {
       view: "stand",
       shapes: [
-        { l: [130, 102, 124, 168, 22] },
-        { l: [230, 102, 236, 168, 22] },
+        { l: [130, 96, 122, 171, 22] },
+        { l: [230, 96, 238, 171, 22] },
       ],
     },
     forearm: {
       view: "stand",
       shapes: [
-        { l: [119, 174, 118, 234, 18] },
-        { l: [238, 174, 239, 234, 18] },
+        { l: [120, 171, 118, 236, 18] },
+        { l: [238, 171, 239, 236, 18] },
       ],
     },
     chest: { view: "stand", shapes: [{ e: [177, 128, 44, 20] }] },
@@ -162,22 +171,26 @@ export const AREA_SHAPES: Record<
       shapes: [{ e: [116, 257, 12, 18] }, { e: [238, 257, 12, 18] }],
     },
     thigh: {
-      view: "stand",
+      view: "legs",
       shapes: [
-        { l: [150, 286, 150, 333, 36] },
-        { l: [205, 286, 205, 333, 36] },
+        { l: [80, 282, 79, 337, 38] },
+        { l: [131, 282, 133, 337, 38] },
+        { l: [288, 282, 287, 337, 38] },
+        { l: [342, 282, 346, 337, 38] },
       ],
     },
     calf: {
-      view: "stand",
+      view: "legs",
       shapes: [
-        { l: [148, 340, 146, 425, 28] },
-        { l: [207, 340, 209, 425, 28] },
+        { l: [79, 337, 74, 432, 30] },
+        { l: [133, 337, 140, 432, 30] },
+        { l: [287, 337, 280, 432, 30] },
+        { l: [346, 337, 354, 432, 30] },
       ],
     },
     foot: {
-      view: "stand",
-      shapes: [{ e: [143, 455, 16, 10] }, { e: [213, 455, 16, 10] }],
+      view: "legs",
+      shapes: [{ e: [72, 452, 16, 10] }, { e: [142, 452, 16, 10] }],
     },
   },
 };

@@ -20,7 +20,7 @@ export const AreaFigure = ({ gender, view, areas }: Props) => {
     <div className={styles.figureBox}>
       <img src={HAIR_IMG(gender, view)} alt="" />
       <svg
-        viewBox={`0 0 ${IMG_SIZE.w} ${IMG_SIZE.h}`}
+        viewBox={`0 0 ${IMG_SIZE[view].w} ${IMG_SIZE[view].h}`}
         className={styles.overlay}
         aria-hidden
       >
