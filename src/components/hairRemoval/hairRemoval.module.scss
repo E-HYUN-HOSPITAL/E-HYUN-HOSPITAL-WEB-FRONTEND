@@ -913,6 +913,13 @@ $max: 1080px;
     line-height: 1.8;
   }
 }
+.highlight.hlTextOnly {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+  p {
+    white-space: pre-line;
+  }
+}
 .hlImgs {
   display: grid;
   gap: 0.8rem;
