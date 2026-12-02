@@ -10,7 +10,12 @@ import { HairRemovalPage } from "../../components/hairRemoval/HairRemovalPage";
 import { CategoryCardsPage } from "../../components/procedure/CategoryCardsPage";
 import { ProcedureDetailPage } from "../../components/procedure/ProcedureDetailPage";
 import { LIFTING_DETAIL } from "../../data/lifting-detail";
-import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
+import {
+  TONING_CONCERNS,
+  TONING_DETAIL,
+  TONING_GROUPS,
+} from "../../data/toning-detail";
+import { ToningIntro } from "../../components/procedure/ToningIntro";
 
 // 카드형 목록 + 전용 상세 페이지를 쓰는 카테고리
 const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
@@ -90,6 +95,8 @@ const ClinicRoute = () => {
         <CategoryCardsPage
           cat={cat}
           concerns={cm[1] === "toning" ? TONING_CONCERNS : undefined}
+          intro={cm[1] === "toning" ? <ToningIntro /> : undefined}
+          groups={cm[1] === "toning" ? TONING_GROUPS : undefined}
         />
       );
     const proc = cat?.procedures.find((p) => p.slug === cm[2]);

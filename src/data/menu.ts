@@ -99,12 +99,21 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/toning",
     group: "beauty",
     children: [
+      { label: "색소 패키지", key: "/skin/toning/whitening", type: "link" },
       { label: "피코토닝", key: "/skin/toning/pico", type: "link" },
       { label: "듀얼토닝", key: "/skin/toning/dual", type: "link" },
-      { label: "할리우드토닝", key: "/skin/toning/hollywood", type: "link" },
+      {
+        label: "레이저토닝 (할리우드)",
+        key: "/skin/toning/hollywood",
+        type: "link",
+      },
       { label: "제네시스토닝", key: "/skin/toning/genesis", type: "link" },
-      { label: "클라리티 토닝 (홍조)", key: "/skin/toning/clarity", type: "link" },
-      { label: "색소 패키지", key: "/skin/toning/whitening", type: "link" },
+      { label: "홍조 레이저", key: "/skin/toning/clarity", type: "link" },
+      {
+        label: "인소닉 물방울 재생관리",
+        key: "/skin/toning/insonic",
+        type: "link",
+      },
     ],
   },
   {

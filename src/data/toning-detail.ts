@@ -46,6 +46,8 @@ export const TONING_CONCERNS: {
   name: string;
   depth: string;
   body: string;
+  /** 원장님이 만들어 줄 예시 사진 */
+  img?: string;
   picks: { label: string; slug: string }[];
 }[] = [
   {
@@ -80,8 +82,17 @@ export const TONING_CONCERNS: {
     depth: "혈관",
     body: "늘어난 혈관과 염증이 원인입니다. 색소 토닝이 아니라 붉은기를 가라앉히는 레이저가 필요합니다.",
     picks: [
-      { label: "클라리티 토닝", slug: "clarity" },
+      { label: "홍조 레이저", slug: "clarity" },
       { label: "제네시스토닝", slug: "genesis" },
+    ],
+  },
+  {
+    name: "색소침착",
+    depth: "표피 · 일부 진피",
+    body: "여드름 · 염증 뒤 남은 갈색 자국, 마찰 · 화장품으로 생긴 착색(리엘흑피증), 카페오레반점까지. 원인을 먼저 끊고 저자극으로 옅게 만듭니다.",
+    picks: [
+      { label: "레이저토닝", slug: "hollywood" },
+      { label: "피코토닝", slug: "pico" },
     ],
   },
   {
@@ -89,9 +100,37 @@ export const TONING_CONCERNS: {
     depth: "피부 전체",
     body: "고르게 쌓인 멜라닌으로 칙칙해 보이는 상태. 저자극 토닝으로 전체 톤을 맑게 정리합니다.",
     picks: [
-      { label: "할리우드토닝", slug: "hollywood" },
+      { label: "레이저토닝", slug: "hollywood" },
       { label: "듀얼토닝", slug: "dual" },
     ],
+  },
+];
+
+/** 카드 묶음 (순서대로 보임) */
+export const TONING_GROUPS = [
+  {
+    key: "signature",
+    tag: "SIGNATURE",
+    title: "시그니처 색소 프로그램",
+    desc: "피코토닝 + 복합 레이저 + 맞춤 관리를 회차별로",
+  },
+  {
+    key: "focus",
+    tag: "집중 케어",
+    title: "색소 · 톤",
+    desc: "기미 · 잡티 · ABNOM · 칙칙한 톤",
+  },
+  {
+    key: "care",
+    tag: "유지 관리",
+    title: "붉은기 · 재생",
+    desc: "홍조 · 모공 · 피부결 · 탄력",
+  },
+  {
+    key: "plus",
+    tag: "PLUS",
+    title: "함께 받는 관리",
+    desc: "토닝 후 진정 · 재생",
   },
 ];
 
@@ -146,7 +185,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     qna: [
       {
-        q: "할리우드토닝과 뭐가 다른가요?",
+        q: "레이저토닝(할리우드)과 뭐가 다른가요?",
         a: "할리우드토닝은 나노초, 피코토닝은 피코초 레이저입니다. 피코가 더 짧은 시간에 에너지를 모아 색소를 더 잘게 부수고 열 자극이 적습니다. 색소 종류와 피부 상태를 보고 골라 드립니다.",
       },
       ...QNA_COMMON,
@@ -172,7 +211,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     introTitle: "[듀얼토닝] 색소와 붉은기를 함께 관리하는 복합 토닝",
     intro:
-      "헐리우드 스펙트라 레이저토닝과 클라리티2 제네시스를 한 번에 진행합니다. 색소 · 잡티와 함께 붉은기 · 모공 · 피부결까지 정돈합니다.",
+      "헐리우드 스펙트라 레이저토닝과 제네시스를 한 번에 진행합니다. 색소 · 잡티와 함께 붉은기 · 모공 · 피부결까지 정돈합니다.",
     notes: [VAT, FIRST],
     pointsTitle: "듀얼토닝 포인트",
     points: [
@@ -213,7 +252,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
     intro:
       "나노초 Nd:YAG 레이저로 멜라닌을 부드럽게 분해해 피부톤을 맑고 고르게 정리합니다. 자극이 적어 처음 토닝을 받는 분, 정기적인 톤 관리에 잘 맞습니다.",
     notes: [VAT, FIRST],
-    pointsTitle: "할리우드토닝 포인트",
+    pointsTitle: "레이저토닝 포인트",
     points: [
       {
         title: "저자극",
@@ -240,7 +279,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
   },
   genesis: {
     eyebrow: "GENESIS TONING",
-    heroSub: "클라리티2 · 1064nm 롱펄스",
+    heroSub: "헐리우드 스펙트라 · 클라리티2",
     heroCopy: ["붉은기 · 모공 · 피부결,", "부드러운 열로 정돈."],
     hooks: [
       "[제네시스토닝]",
@@ -279,10 +318,10 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
   },
   clarity: {
     eyebrow: "REDNESS",
-    heroSub: "클라리티2 · 홍조 · 붉은기 토닝",
+    heroSub: "클라리티2 · 1064nm 롱펄스",
     heroCopy: ["붉은기는", "색소 토닝으로 안 됩니다."],
     hooks: [
-      "[홍조 · 붉은기엔 클라리티 토닝]",
+      "[홍조 레이저 · 클라리티2]",
       "1064nm 롱펄스로 붉은기 DOWN",
       "염증 진정 · 모공 · 탄력까지",
       "3000샷 이상",
@@ -295,11 +334,11 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
         imgs: ["/equipments/clean/clarity-redness.webp"],
       },
     ],
-    introTitle: "[클라리티 토닝] 홍조 · 붉은기 · 염증을 가라앉히는 토닝",
+    introTitle: "[홍조 레이저] 홍조 · 붉은기 · 염증을 가라앉히는 레이저",
     intro:
       "1064nm 롱펄스 레이저로 붉은기와 염증을 진정시키고, 모공 수축과 피부 탄력까지 함께 개선하는 복합 레이저 시술입니다.",
     notes: [VAT],
-    pointsTitle: "클라리티 토닝 포인트",
+    pointsTitle: "홍조 레이저 포인트",
     points: [
       {
         title: "붉은기 진정",
@@ -388,6 +427,49 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
       "관리까지 한 번에 받고 싶은 분",
     ],
     qna: QNA_COMMON,
+    cautions: CAUTIONS,
+  },
+  insonic: {
+    eyebrow: "PLUS CARE",
+    heroSub: "인소닉 · 물방울 초음파 관리",
+    heroCopy: ["토닝 다음엔,", "진정과 재생."],
+    hooks: [
+      "[인소닉 물방울 재생관리]",
+      "토닝 후 예민해진 피부 진정",
+      "통증 없는 초음파 관리",
+      "12분 집중 재생",
+    ],
+    introTitle: "[인소닉 재생관리] 토닝과 함께 받는 진정 · 재생 관리",
+    intro:
+      "초음파 진동을 물방울처럼 피부에 전달해, 레이저 후 예민해진 피부를 진정시키고 재생을 돕습니다. 통증이 거의 없어 토닝과 함께 받기 좋습니다.",
+    notes: [VAT],
+    pointsTitle: "재생관리 포인트",
+    points: [
+      { title: "진정", body: "레이저 후 열감과 붉은기를 빠르게 가라앉힙니다." },
+      { title: "재생", body: "초음파 진동으로 피부 컨디션 회복을 돕습니다." },
+      {
+        title: "무통",
+        body: "통증 부담이 거의 없어 매 회차 함께 받기 좋습니다.",
+      },
+    ],
+    steps: [
+      "토닝 후 피부 상태 확인",
+      "진정 앰플 도포",
+      "인소닉 물방울 초음파 관리 12분",
+      "마무리 보습 후 귀가",
+    ],
+    info: info("12분", "일상생활 바로 가능", "토닝 받을 때마다"),
+    recommend: [
+      "토닝 후 붉은기 · 열감이 오래 가는 분",
+      "피부가 예민해 진정 관리가 필요한 분",
+      "토닝 효과를 꾸준히 이어 가고 싶은 분",
+    ],
+    qna: [
+      {
+        q: "토닝 없이 따로 받아도 되나요?",
+        a: "네. 단독으로도 진정 · 재생 관리로 받으실 수 있습니다.",
+      },
+    ],
     cautions: CAUTIONS,
   },
 };

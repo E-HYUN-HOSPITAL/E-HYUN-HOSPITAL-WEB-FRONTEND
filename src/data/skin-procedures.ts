@@ -45,6 +45,8 @@ export type SkinProcedure = {
   cardCover?: boolean;
   /** 카드 목록에는 안 보이고 상세 페이지만 있는 시술 */
   hidden?: boolean;
+  /** 카드 목록 묶음 이름 (CARD_GROUPS 키) */
+  group?: string;
 };
 
 export type SkinCategory = {
@@ -484,6 +486,7 @@ const toning: SkinCategory = {
   procedures: [
     {
       slug: "pico",
+      group: "focus",
       name: "피코토닝",
       eng: "Pico Toning",
       summary: "기미 · 잡티 · ABNOM 미세 색소까지",
@@ -515,6 +518,7 @@ const toning: SkinCategory = {
     },
     {
       slug: "dual",
+      group: "focus",
       name: "듀얼토닝",
       eng: "Dual Toning",
       summary: "레이저토닝 + 제네시스 한 번에",
@@ -546,7 +550,8 @@ const toning: SkinCategory = {
     },
     {
       slug: "hollywood",
-      name: "할리우드토닝",
+      group: "focus",
+      name: "레이저토닝 (할리우드)",
       eng: "Hollywood Toning",
       summary: "저자극 레이저토닝 · 맑은 톤",
       desc: toningDesc(
@@ -577,6 +582,7 @@ const toning: SkinCategory = {
     },
     {
       slug: "genesis",
+      group: "care",
       name: "제네시스토닝",
       eng: "Genesis Toning",
       summary: "붉은기 · 모공 · 피부결",
@@ -584,7 +590,7 @@ const toning: SkinCategory = {
         "진피층에 미세한 열을 전달하는 방식의 레이저 토닝입니다.",
       ),
       equipment: {
-        name: "클라리티2",
+        name: "헐리우드 스펙트라 · 클라리티2",
         img: "/equipments/clean/clarity2.webp",
       },
       cardFirst: "[첫 시술 EVENT] 제네시스토닝 + 진정관리",
@@ -608,7 +614,8 @@ const toning: SkinCategory = {
     },
     {
       slug: "clarity",
-      name: "클라리티 토닝",
+      group: "care",
+      name: "홍조 레이저 (클라리티)",
       eng: "Clarity Toning",
       summary: "홍조 · 붉은기 · 염증 진정",
       desc: [
@@ -621,7 +628,7 @@ const toning: SkinCategory = {
       eventHeaders: ["1회", "5회", "10회"],
       events: [
         {
-          name: "클라리티 토닝",
+          name: "홍조 레이저 (클라리티)",
           sub: "3000샷 이상",
           regular: "100,000",
           prices: ["60,000", "230,000", "430,000"],
@@ -630,6 +637,7 @@ const toning: SkinCategory = {
     },
     {
       slug: "whitening",
+      group: "signature",
       name: "색소 패키지",
       eng: "Premium Whitening",
       summary: "피코토닝 + 복합 레이저 + 맞춤 관리",
@@ -653,6 +661,17 @@ const toning: SkinCategory = {
           prices: ["1,500,000"],
         },
       ],
+    },
+    {
+      slug: "insonic",
+      group: "plus",
+      name: "인소닉 물방울 재생관리",
+      eng: "Insonic Care",
+      summary: "토닝 후 진정 · 재생 초음파 관리",
+      desc: ["초음파 진동으로 토닝 후 피부 진정과 재생을 돕는 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["1회", "10회"],
+      events: [{ name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] }],
     },
   ],
 };
