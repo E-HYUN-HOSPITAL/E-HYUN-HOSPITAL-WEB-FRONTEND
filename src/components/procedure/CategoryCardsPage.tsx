@@ -16,7 +16,20 @@ const dummyRefs = {
 };
 
 /** 시술 카테고리 첫 화면: 카드에서 시술 하나를 고른다 (끗한의원 방식) */
-export const CategoryCardsPage = ({ cat }: { cat: SkinCategory }) => {
+type Concern = {
+  name: string;
+  depth: string;
+  body: string;
+  picks: { label: string; slug: string }[];
+};
+
+export const CategoryCardsPage = ({
+  cat,
+  concerns,
+}: {
+  cat: SkinCategory;
+  concerns?: Concern[];
+}) => {
   useEffect(() => {
     document.title = `${cat.title} | 이현한방병원`;
     window.scrollTo(0, 0);
@@ -36,6 +49,35 @@ export const CategoryCardsPage = ({ cat }: { cat: SkinCategory }) => {
           <p>{cat.lead}</p>
         </div>
       </section>
+
+      {concerns && (
+        <section className={`${styles.inner} ${styles.concernWrap}`}>
+          <span className={styles.eyebrowDark}>SKIN CONCERN</span>
+          <h2 className={styles.concernTitle}>색소, 보이는 것과 다릅니다</h2>
+          <p className={styles.concernLead}>
+            비슷해 보여도 있는 깊이와 원인이 다르면 필요한 레이저가 달라집니다.
+            고민을 고르면 맞는 시술을 안내해 드려요.
+          </p>
+          <div className={styles.concerns}>
+            {concerns.map((c) => (
+              <div key={c.name} className={styles.concern}>
+                <div className={styles.concernHead}>
+                  <h3>{c.name}</h3>
+                  <span>{c.depth}</span>
+                </div>
+                <p>{c.body}</p>
+                <div className={styles.picks}>
+                  {c.picks.map((pk) => (
+                    <Link key={pk.slug} to={`/skin/${cat.slug}/${pk.slug}`}>
+                      {pk.label} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className={styles.inner}>
         <p className={styles.count}>

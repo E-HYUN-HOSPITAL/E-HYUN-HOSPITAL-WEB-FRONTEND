@@ -232,12 +232,16 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
           key={h.title}
           className={`${styles.section} ${i % 2 ? "" : styles.tint}`}
         >
-          <div className={`${styles.inner} ${styles.highlight}`}>
-            <div className={styles.hlImgs}>
-              {h.imgs?.map((src) => (
-                <img key={src} src={src} alt={h.title} />
-              ))}
-            </div>
+          <div
+            className={`${styles.inner} ${styles.highlight} ${h.imgs?.length ? "" : styles.hlTextOnly}`}
+          >
+            {!!h.imgs?.length && (
+              <div className={styles.hlImgs}>
+                {h.imgs.map((src) => (
+                  <img key={src} src={src} alt={h.title} />
+                ))}
+              </div>
+            )}
             <div>
               {h.tag && <span className={styles.tag}>{h.tag}</span>}
               <h2>{h.title}</h2>
@@ -256,7 +260,11 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
           </div>
           <div className={styles.deviceRowLight}>
             <img
-              src={proc.cardImg ?? proc.equipment?.img}
+              src={
+                proc.cardCover
+                  ? (proc.equipment?.img ?? proc.cardImg)
+                  : (proc.cardImg ?? proc.equipment?.img)
+              }
               alt={proc.equipment?.name ?? proc.name}
             />
             <div className={styles.hairTypes}>

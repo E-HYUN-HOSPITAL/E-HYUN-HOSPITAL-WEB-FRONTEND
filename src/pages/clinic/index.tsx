@@ -10,10 +10,12 @@ import { HairRemovalPage } from "../../components/hairRemoval/HairRemovalPage";
 import { CategoryCardsPage } from "../../components/procedure/CategoryCardsPage";
 import { ProcedureDetailPage } from "../../components/procedure/ProcedureDetailPage";
 import { LIFTING_DETAIL } from "../../data/lifting-detail";
+import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
 
 // 카드형 목록 + 전용 상세 페이지를 쓰는 카테고리
 const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
   lifting: LIFTING_DETAIL,
+  toning: TONING_DETAIL,
 };
 
 /** /skin/:category/:slug → 시술 상세 페이지 */
@@ -83,7 +85,13 @@ const ClinicRoute = () => {
   const cm = path.match(/^\/skin\/([^/]+)(?:\/([^/]+))?$/);
   if (cm && CARD_CATEGORIES[cm[1]]) {
     const cat = SKIN_CATEGORIES.find((c) => c.slug === cm[1]);
-    if (cat && !cm[2]) return <CategoryCardsPage cat={cat} />;
+    if (cat && !cm[2])
+      return (
+        <CategoryCardsPage
+          cat={cat}
+          concerns={cm[1] === "toning" ? TONING_CONCERNS : undefined}
+        />
+      );
     const proc = cat?.procedures.find((p) => p.slug === cm[2]);
     if (proc?.linkTo)
       return <Navigate to={`/skin/${cm[1]}/${proc.linkTo}`} replace />;

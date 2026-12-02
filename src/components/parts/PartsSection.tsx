@@ -35,7 +35,7 @@ const PARTS = [
     links: [
       { label: "제모", to: "/skin/hair-removal" },
       { label: "리프팅", to: "/skin/lifting" },
-      { label: "레이저토닝", to: "/skin/toning" },
+      { label: "미백·기미·홍조·잡티", to: "/skin/toning" },
       { label: "홍조·여드름·모공·흉터", to: "/skin/acne" },
       { label: "스킨부스터", to: "/skin/booster" },
       { label: "보톡스", to: "/skin/botox" },

@@ -94,16 +94,17 @@ export const HEADER_MENU: MainMenuItem[] = [
     ],
   },
   {
-    label: "레이저토닝",
+    label: "미백·기미·홍조·잡티",
     key: "toning",
     href: "/skin/toning",
     group: "beauty",
     children: [
-      { label: "할리우드토닝", key: "/skin/toning/hollywood", type: "link" },
-      { label: "제네시스토닝", key: "/skin/toning/genesis", type: "link" },
       { label: "피코토닝", key: "/skin/toning/pico", type: "link" },
       { label: "듀얼토닝", key: "/skin/toning/dual", type: "link" },
-      { label: "화이트닝 패키지", key: "/skin/toning/whitening", type: "link" },
+      { label: "할리우드토닝", key: "/skin/toning/hollywood", type: "link" },
+      { label: "제네시스토닝", key: "/skin/toning/genesis", type: "link" },
+      { label: "클라리티 토닝 (홍조)", key: "/skin/toning/clarity", type: "link" },
+      { label: "색소 패키지", key: "/skin/toning/whitening", type: "link" },
     ],
   },
   {
@@ -168,7 +169,7 @@ export const MOBILE_MENU: { title: string; items: SubMenuItem[] }[] = [
     items: [
       { label: "제모", key: "/skin/hair-removal", type: "link" },
       { label: "리프팅", key: "/skin/lifting", type: "link" },
-      { label: "레이저토닝", key: "/skin/toning", type: "link" },
+      { label: "미백·기미·홍조·잡티", key: "/skin/toning", type: "link" },
       { label: "홍조·여드름·모공·흉터", key: "/skin/acne", type: "link" },
       { label: "스킨부스터", key: "/skin/booster", type: "link" },
       { label: "보톡스", key: "/skin/botox", type: "link" },
