@@ -50,6 +50,7 @@ const EVENT_NOTE =
 export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
   shurink: {
     eyebrow: "HIFU LIFTING",
+    heroImg: "/equipments/clean/shurink-banner.webp",
     heroSub: "슈링크 유니버스 · 집속 초음파(HIFU)",
     heroCopy: ["처진 라인은 디자인부터,", "샷은 약속한 만큼."],
     hooks: [
@@ -136,6 +137,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
 
   oligio: {
     eyebrow: "RF LIFTING",
+    heroImg: "/equipments/clean/oligio-banner.webp",
     heroSub: "올리지오 · 고주파(RF)",
     heroCopy: ["피부 속부터", "탄탄하게 데웁니다."],
     hooks: [

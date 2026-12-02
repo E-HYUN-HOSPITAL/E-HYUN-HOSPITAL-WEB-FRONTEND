@@ -207,6 +207,8 @@ const lifting: SkinCategory = {
       summary: "고주파(RF) 리프팅",
       desc: ["고주파(RF) 열 에너지를 진피층에 전달하는 리프팅입니다."],
       equipment: { name: "올리지오", img: "/equipments/clean/oligio.webp" },
+      cardImg: "/equipments/clean/oligio-banner.webp",
+      cardCover: true,
       cardFirst: "[첫 시술 EVENT] 정품팁 올리지오 100샷",
       first: [
         { name: "정품팁 올리지오 100샷", price: "120,000" },
