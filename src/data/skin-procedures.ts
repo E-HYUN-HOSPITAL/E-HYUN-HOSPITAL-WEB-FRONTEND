@@ -45,6 +45,8 @@ export type SkinProcedure = {
   cardCover?: boolean;
   /** 카드 목록에는 안 보이고 상세 페이지만 있는 시술 */
   hidden?: boolean;
+  /** 카드에 보일 시작 가격 (자동 최저가 대신) */
+  cardPrice?: string;
   /** 카드 목록 묶음 이름 (CARD_GROUPS 키) */
   group?: string;
 };
@@ -486,18 +488,17 @@ const toning: SkinCategory = {
   procedures: [
     {
       slug: "pico",
-      group: "focus",
       name: "피코토닝",
       eng: "Pico Toning",
       summary: "기미 · 잡티 · ABNOM 미세 색소까지",
       desc: toningDesc(
         "피코초(1조분의 1초) 단위로 레이저를 조사하는 토닝입니다.",
       ),
-      equipment: {
-        name: "피코플러스",
-        img: "/equipments/clean/picoplus.webp",
-      },
+      equipment: { name: "피코플러스", img: "/equipments/clean/picoplus.webp" },
+      cardImg: "/equipments/clean/pico-toning-card.webp",
+      cardCover: true,
       cardFirst: "[첫 시술 EVENT] 피코토닝 + 진정관리",
+      cardPrice: "40,000",
       first: [
         {
           name: "피코토닝 + 진정관리",
@@ -505,6 +506,24 @@ const toning: SkinCategory = {
           regular: "110,000",
           price: "40,000",
         },
+        {
+          name: "듀얼토닝 + 진정관리",
+          sub: "4000샷 이상",
+          regular: "95,000",
+          price: "33,000",
+        },
+        {
+          name: "할리우드토닝 + 진정관리",
+          sub: "3000샷 이상 · 토닝 · PTP · Q4",
+          regular: "70,000",
+          price: "25,000",
+        },
+        {
+          name: "제네시스토닝 + 진정관리",
+          sub: "3000샷 이상",
+          regular: "70,000",
+          price: "25,000",
+        },
       ],
       eventHeaders: ["1회", "5회", "10회"],
       events: [
@@ -514,57 +533,62 @@ const toning: SkinCategory = {
           regular: "110,000",
           prices: ["78,000", "360,000", "660,000"],
         },
-      ],
-    },
-    {
-      slug: "dual",
-      group: "focus",
-      name: "듀얼토닝",
-      eng: "Dual Toning",
-      summary: "레이저토닝 + 제네시스 한 번에",
-      desc: toningDesc(
-        "나노초 레이저토닝과 제네시스 레이저를 함께 사용하는 복합 토닝입니다.",
-      ),
-      equipment: {
-        name: "헐리우드 스펙트라 · 클라리티2",
-        img: "/equipments/clean/hollywood.webp",
-      },
-      cardFirst: "[첫 시술 EVENT] 듀얼토닝 + 진정관리",
-      first: [
-        {
-          name: "듀얼토닝 + 진정관리",
-          sub: "4000샷 이상",
-          regular: "95,000",
-          price: "33,000",
-        },
-      ],
-      eventHeaders: ["1회", "5회", "10회"],
-      events: [
         {
           name: "듀얼토닝 + 진정관리",
           sub: "4000샷 이상",
           regular: "95,000",
           prices: ["78,000", "360,000", "660,000"],
         },
+        {
+          name: "할리우드토닝 + 진정관리",
+          sub: "3000샷 이상 · 토닝 · PTP · Q4",
+          regular: "70,000",
+          prices: ["54,000", "240,000", "432,000"],
+        },
+        {
+          name: "제네시스토닝 + 진정관리",
+          sub: "3000샷 이상",
+          regular: "70,000",
+          prices: ["54,000", "240,000", "432,000"],
+        },
       ],
     },
     {
-      slug: "hollywood",
-      group: "focus",
-      name: "레이저토닝 (할리우드)",
-      eng: "Hollywood Toning",
-      summary: "저자극 레이저토닝 · 맑은 톤",
+      slug: "laser",
+      name: "레이저토닝",
+      eng: "Laser Toning",
+      summary: "헐리우드 토닝 · 듀얼 · 제네시스",
       desc: toningDesc(
-        "나노초 Nd:YAG 레이저로 멜라닌을 부드럽게 분해하는 토닝입니다.",
+        "헐리우드 스펙트라(토닝 · PTP · Q4)와 제네시스를 피부에 맞춰 고르는 토닝입니다.",
       ),
       equipment: {
-        name: "헐리우드 스펙트라",
+        name: "헐리우드 스펙트라 · 클라리티2",
         img: "/equipments/clean/hollywood.webp",
       },
-      cardFirst: "[첫 시술 EVENT] 할리우드토닝 + 진정관리",
+      cardImg: "/equipments/clean/laser-toning-card.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 할리우드 · 제네시스토닝",
       first: [
         {
+          name: "피코토닝 + 진정관리",
+          sub: "3000샷 이상",
+          regular: "110,000",
+          price: "40,000",
+        },
+        {
+          name: "듀얼토닝 + 진정관리",
+          sub: "4000샷 이상",
+          regular: "95,000",
+          price: "33,000",
+        },
+        {
           name: "할리우드토닝 + 진정관리",
+          sub: "3000샷 이상 · 토닝 · PTP · Q4",
+          regular: "70,000",
+          price: "25,000",
+        },
+        {
+          name: "제네시스토닝 + 진정관리",
           sub: "3000샷 이상",
           regular: "70,000",
           price: "25,000",
@@ -573,7 +597,25 @@ const toning: SkinCategory = {
       eventHeaders: ["1회", "5회", "10회"],
       events: [
         {
+          name: "피코토닝 + 진정관리",
+          sub: "3000샷 이상",
+          regular: "110,000",
+          prices: ["78,000", "360,000", "660,000"],
+        },
+        {
+          name: "듀얼토닝 + 진정관리",
+          sub: "4000샷 이상",
+          regular: "95,000",
+          prices: ["78,000", "360,000", "660,000"],
+        },
+        {
           name: "할리우드토닝 + 진정관리",
+          sub: "3000샷 이상 · 토닝 · PTP · Q4",
+          regular: "70,000",
+          prices: ["54,000", "240,000", "432,000"],
+        },
+        {
+          name: "제네시스토닝 + 진정관리",
           sub: "3000샷 이상",
           regular: "70,000",
           prices: ["54,000", "240,000", "432,000"],
@@ -581,61 +623,83 @@ const toning: SkinCategory = {
       ],
     },
     {
+      slug: "dual",
+      name: "듀얼토닝",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "laser",
+    },
+    {
+      slug: "hollywood",
+      name: "할리우드토닝",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "laser",
+    },
+    {
+      slug: "genesis",
+      name: "제네시스토닝",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "laser",
+    },
+    {
       slug: "spot",
-      group: "focus",
       name: "잡티 · 주근깨 딱지 레이저",
       eng: "Spot Laser",
-      summary: "눈에 띄는 잡티 · 흑자 · 주근깨를 콕 집어서",
+      summary: "잡티 · 흑자 · 주근깨를 콕 집어서",
       desc: [
         "색소 하나하나에 레이저를 정확히 조준해 얇은 딱지로 떨어뜨리는 잡티 제거 시술입니다.",
       ],
       equipment: {
-        name: "헐리우드 스펙트라 532nm · 피코플러스",
+        name: "피코플러스 · 헐리우드 스펙트라 · 클라리티2",
         img: "/equipments/clean/hollywood.webp",
       },
-      priceByConsult: true,
-    },
-    {
-      slug: "genesis",
-      group: "care",
-      name: "제네시스토닝",
-      eng: "Genesis Toning",
-      summary: "붉은기 · 모공 · 피부결",
-      desc: toningDesc(
-        "진피층에 미세한 열을 전달하는 방식의 레이저 토닝입니다.",
-      ),
-      equipment: {
-        name: "헐리우드 스펙트라 · 클라리티2",
-        img: "/equipments/clean/clarity2.webp",
-      },
-      cardFirst: "[첫 시술 EVENT] 제네시스토닝 + 진정관리",
-      first: [
-        {
-          name: "제네시스토닝 + 진정관리",
-          sub: "3000샷 이상",
-          regular: "70,000",
-          price: "25,000",
-        },
-      ],
-      eventHeaders: ["1회", "5회", "10회"],
+      cardImg: "/equipments/clean/spot-card.webp",
+      cardCover: true,
+      cardFirst: "[EVENT] 피코 흑자 제거 1개부터",
+      eventHeaders: ["1회", "리터치 포함 (2~3개월 내)"],
       events: [
         {
-          name: "제네시스토닝 + 진정관리",
-          sub: "3000샷 이상",
-          regular: "70,000",
-          prices: ["54,000", "240,000", "432,000"],
+          group: "주근깨",
+          name: "피코 주근깨 딱지 레이저 풀페이스",
+          prices: ["99,000", "160,000"],
         },
+        {
+          group: "흑자 · 잡티",
+          name: "피코 흑자 제거 1개",
+          sub: "3mm 이하",
+          prices: ["20,000", "35,000"],
+        },
+        {
+          name: "피코 흑자 제거 1개",
+          sub: "3mm ~ 1cm",
+          prices: ["50,000", "90,000"],
+        },
+        {
+          name: "피코 흑자 제거 1개",
+          sub: "1cm 이상",
+          prices: ["90,000", "160,000"],
+        },
+        { name: "피코 흑자 제거 풀페이스", prices: ["270,000", "450,000"] },
       ],
     },
     {
       slug: "clarity",
-      group: "care",
       name: "홍조 레이저 (클라리티)",
       eng: "Clarity Toning",
       summary: "홍조 · 붉은기 · 염증 진정",
       desc: [
         "1064nm 롱펄스 에너지로 붉은기와 염증을 가라앉히고 모공·탄력까지 관리하는 토닝입니다.",
       ],
+      cardImg: "/equipments/clean/clarity-card.webp",
+      cardCover: true,
       equipment: {
         name: "클라리티2",
         img: "/equipments/clean/clarity2.webp",
@@ -651,8 +715,17 @@ const toning: SkinCategory = {
       ],
     },
     {
+      slug: "insonic",
+      name: "인소닉 물방울 재생관리",
+      eng: "Insonic Care",
+      summary: "토닝 후 진정 · 재생 초음파 관리",
+      desc: ["초음파 진동으로 토닝 후 피부 진정과 재생을 돕는 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["1회", "10회"],
+      events: [{ name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] }],
+    },
+    {
       slug: "whitening",
-      group: "signature",
       name: "색소 패키지",
       eng: "Premium Whitening",
       summary: "피코토닝 + 복합 레이저 + 맞춤 관리",
@@ -676,17 +749,6 @@ const toning: SkinCategory = {
           prices: ["1,500,000"],
         },
       ],
-    },
-    {
-      slug: "insonic",
-      group: "plus",
-      name: "인소닉 물방울 재생관리",
-      eng: "Insonic Care",
-      summary: "토닝 후 진정 · 재생 초음파 관리",
-      desc: ["초음파 진동으로 토닝 후 피부 진정과 재생을 돕는 관리입니다."],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
-      eventHeaders: ["1회", "10회"],
-      events: [{ name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] }],
     },
   ],
 };
@@ -1019,6 +1081,7 @@ const num = (s: string) => Number(s.replace(/[^\d]/g, "")) || Infinity;
 export const startPrice = (
   p: SkinProcedure,
 ): { label: string; price: string } | null => {
+  if (p.cardPrice) return { label: "첫시술 EVENT", price: p.cardPrice };
   if (p.first?.length) {
     const min = [...p.first].sort((a, b) => num(a.price) - num(b.price))[0];
     return { label: "첫시술 EVENT", price: min.price };

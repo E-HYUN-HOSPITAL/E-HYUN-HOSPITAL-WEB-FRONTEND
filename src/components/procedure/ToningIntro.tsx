@@ -11,6 +11,11 @@ export const ToningIntro = () => (
           alt="미라쥬3D 피부 분석 화면 (자연광 · 색소 · UV 스팟 · 붉은기)"
         />
         <div>
+          <img
+            className={styles.mirageDevice}
+            src="/equipments/clean/mirage3d.webp"
+            alt="미라쥬3D 피부 분석기"
+          />
           <span className={styles.eyebrowDark}>3D SKIN ANALYSIS</span>
           <h2 className={styles.concernTitle}>
             눈에 보이는 게 전부가 아닙니다
@@ -50,13 +55,13 @@ export const ToningIntro = () => (
           <span className={styles.specTag}>집중 케어</span>
           <strong>레이저토닝</strong>
           <div className={styles.specChips}>
-            <Link to="/skin/toning/hollywood">토닝</Link>
-            <Link to="/skin/toning/hollywood">PTP</Link>
-            <Link to="/skin/toning/hollywood">Q4</Link>
+            <Link to="/skin/toning/laser">토닝</Link>
+            <Link to="/skin/toning/laser">PTP</Link>
+            <Link to="/skin/toning/laser">Q4</Link>
           </div>
           <small>헐리우드 스펙트라</small>
         </div>
-        <Link to="/skin/toning/genesis" className={styles.specBox}>
+        <Link to="/skin/toning/laser" className={styles.specBox}>
           <span className={styles.specTag}>유지 관리</span>
           <strong>제네시스 · 홍조</strong>
           <small>클라리티2</small>
