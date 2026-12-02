@@ -860,6 +860,11 @@ $max: 1080px;
     opacity: 0.8;
   }
 }
+.heroImgCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .hooks {
   list-style: none;
   margin: 1.4rem 0 0;
@@ -943,5 +948,10 @@ $max: 1080px;
     h2 {
       font-size: 1.3rem;
     }
+  }
+}
+@media (max-width: 768px) {
+  .heroImg.heroImgCover {
+    aspect-ratio: 1 / 1;
   }
 }

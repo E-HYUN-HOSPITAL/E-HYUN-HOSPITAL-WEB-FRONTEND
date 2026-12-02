@@ -77,7 +77,7 @@ export const HEADER_MENU: MainMenuItem[] = [
       { label: "올리지오", key: "/skin/lifting/oligio", type: "link" },
       { label: "인모드 FX · 포마", key: "/skin/lifting/inmode", type: "link" },
       {
-        label: "포텐자 다이아 리프팅",
+        label: "포텐자 다이아리프팅",
         key: "/skin/lifting/potenza-dia",
         type: "link",
       },

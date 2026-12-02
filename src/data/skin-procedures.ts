@@ -41,6 +41,8 @@ export type SkinProcedure = {
   priceByConsult?: boolean;
   /** 카드를 누르면 이 시술 페이지로 (예: 인모드 FX·포마 → inmode) */
   linkTo?: string;
+  /** 카드 사진을 꽉 채워서 보여줌 (배너형 이미지) */
+  cardCover?: boolean;
   /** 카드 목록에는 안 보이고 상세 페이지만 있는 시술 */
   hidden?: boolean;
 };
@@ -205,6 +207,12 @@ const lifting: SkinCategory = {
       summary: "고주파(RF) 리프팅",
       desc: ["고주파(RF) 열 에너지를 진피층에 전달하는 리프팅입니다."],
       equipment: { name: "올리지오", img: "/equipments/clean/oligio.webp" },
+      cardFirst: "[첫 시술 EVENT] 정품팁 올리지오 100샷",
+      first: [
+        { name: "정품팁 올리지오 100샷", price: "120,000" },
+        { name: "정품팁 올리지오 300샷", regular: "440,000", price: "360,000" },
+        { name: "정품팁 올리지오 600샷", regular: "810,000", price: "660,000" },
+      ],
       eventHeaders: ["1회"],
       events: [
         { name: "300샷", prices: ["440,000"] },
@@ -219,6 +227,7 @@ const lifting: SkinCategory = {
       desc: ["고주파와 고전압 펄스를 함께 쓰는 인모드 FX 핸드피스 시술입니다."],
       equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
       cardImg: "/equipments/clean/inmode-fx-card.webp",
+      cardCover: true,
       linkTo: "inmode",
       cardFirst: "[첫 시술 EVENT] 인모드 FX 1부위",
       first: [
@@ -262,6 +271,7 @@ const lifting: SkinCategory = {
       ],
       equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
       cardImg: "/equipments/clean/inmode-forma-card.webp",
+      cardCover: true,
       linkTo: "inmode",
       cardFirst: "[첫 시술 EVENT] 인모드 포마 1부위",
       first: [
@@ -371,15 +381,16 @@ const lifting: SkinCategory = {
     },
     {
       slug: "potenza-dia",
-      name: "포텐자 다이아 리프팅",
+      name: "포텐자 다이아리프팅",
       eng: "Potenza Diamond",
       summary: "바늘 없는 다이아 팁 고주파",
       desc: [
         "바늘 없이 피부 표면에 닿는 다이아 팁으로 고주파를 전달하는 리프팅입니다.",
       ],
       equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
-      cardImg: "/equipments/clean/potenza-dia-card.webp",
-      cardFirst: "[첫 시술 EVENT] 포텐자 다이아 100샷",
+      cardImg: "/equipments/clean/potenza-dia-banner.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 포텐자 다이아리프팅 100샷",
       first: [
         { name: "다이아 100샷", regular: "99,000", price: "89,000" },
         { name: "다이아 500샷", regular: "295,000", price: "270,000" },
@@ -399,7 +410,8 @@ const lifting: SkinCategory = {
       summary: "눈가 전용 팁 고주파 리프팅",
       desc: ["눈가 전용 EYE 팁으로 진행하는 올리지오 시술입니다."],
       equipment: { name: "올리지오", img: "/equipments/clean/oligio.webp" },
-      cardImg: "/equipments/clean/oligio-eye-tip.webp",
+      cardImg: "/equipments/clean/oligio-eye-banner.webp",
+      cardCover: true,
       cardFirst: "[첫 시술 EVENT] 정품팁 EYE 올리지오 100샷",
       first: [
         {

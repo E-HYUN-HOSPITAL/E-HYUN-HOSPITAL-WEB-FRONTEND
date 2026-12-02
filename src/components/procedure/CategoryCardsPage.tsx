@@ -53,7 +53,9 @@ export const CategoryCardsPage = ({ cat }: { cat: SkinCategory }) => {
                   to={`/skin/${cat.slug}/${p.linkTo ?? p.slug}`}
                   className={styles.card}
                 >
-                  <div className={styles.thumb}>
+                  <div
+                    className={`${styles.thumb} ${p.cardCover ? styles.cover : ""}`}
+                  >
                     <img src={p.cardImg ?? p.equipment?.img} alt={p.name} />
                   </div>
                   <div className={styles.body}>

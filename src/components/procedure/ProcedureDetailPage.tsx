@@ -64,7 +64,9 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
       {/* 배너: 사진이 먼저 */}
       <section className={styles.heroPhoto}>
         <div className={styles.heroPhotoInner}>
-          <div className={styles.heroImg}>
+          <div
+            className={`${styles.heroImg} ${(d.heroImg ?? "").includes("banner") ? styles.heroImgCover : ""}`}
+          >
             <img
               src={d.heroImg ?? proc.cardImg ?? proc.equipment?.img}
               alt={proc.name}

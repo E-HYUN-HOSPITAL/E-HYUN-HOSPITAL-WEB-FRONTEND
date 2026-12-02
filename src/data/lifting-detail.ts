@@ -64,7 +64,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
         tag: "DESIGN",
         title: "슈링크는 '어떻게 쏘느냐'가 결과를 가릅니다",
         body: "같은 300샷이라도 어디에, 어느 깊이로, 어느 방향으로 쏘느냐에 따라 결과가 달라집니다. 이현한방병원은 미라쥬3D 피부 분석으로 처짐과 볼륨을 먼저 확인하고, 얼굴 라인을 디자인한 뒤 시술을 시작합니다. 샷을 아끼지 않고 꼼꼼하게, 빈 곳 없이 쏘는 것이 원칙입니다.",
-        imgs: ["/equipments/clean/mirage3d-scan.webp"],
+        imgs: ["/equipments/clean/mirage3d-combo.webp"],
       },
     ],
     introTitle: "[슈링크 유니버스] 디자인 후 시술하는 초음파 리프팅",
@@ -146,7 +146,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     introTitle: "[올리지오] 진피층을 데우는 고주파 리프팅",
     intro:
       "고주파(RF) 열 에너지를 진피층에 전달해 피부 탄력을 관리하는 리프팅입니다. 시술 중 쿨링이 함께 작동해 피부 표면을 보호하며, 부위와 피부 두께에 맞춰 샷을 나눠 시술합니다.",
-    notes: [VAT, EVENT_NOTE],
+    notes: [VAT, "* 첫 시술 EVENT는 1인 1회 한정", EVENT_NOTE],
     points: [
       {
         title: "진피층 고주파",
@@ -289,21 +289,21 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     eyebrow: "POTENZA DIAMOND",
     heroSub: "포텐자 · 다이아 팁 고주파",
     heroCopy: ["바늘 없이,", "깊은 층과 얕은 층을 함께."],
-    heroImg: "/equipments/clean/potenza-dia-card.webp",
+    heroImg: "/equipments/clean/potenza-dia-banner.webp",
     hooks: [
-      "[포텐자 다이아 리프팅]",
+      "[포텐자 다이아리프팅]",
       "한 샷에 두 가지 고주파",
       "다운타임과 통증이 적은 고주파 리프팅",
     ],
     highlights: [
       {
         tag: "DIAMOND TIP",
-        title: "포텐자 다이아 리프팅이란?",
+        title: "포텐자 다이아리프팅이란?",
         body: "한 샷에 단극성(모노폴라)과 양극성(바이폴라) 두 종류의 고주파가 함께 나오는 리프팅입니다. 단극성은 깊은 층까지, 양극성은 얕은 층을 넓게 데워 콜라겐 생성과 탄력 관리를 돕습니다. 바늘을 쓰지 않아 다운타임과 통증 부담이 적습니다.",
         imgs: ["/equipments/clean/potenza-dia-explain.webp"],
       },
     ],
-    introTitle: "[포텐자 다이아 리프팅] 바늘 없는 다이아 팁 고주파",
+    introTitle: "[포텐자 다이아리프팅] 바늘 없는 다이아 팁 고주파",
     intro:
       "포텐자 다이아 팁은 바늘 없이 피부 표면에 닿아 고주파를 전달하는 팁입니다. 단극성과 양극성 고주파를 함께 사용해 깊은 층과 얕은 층에 에너지를 고르게 전달합니다. 바늘을 쓰지 않아 다운타임 부담이 적습니다.",
     notes: [VAT, "* 첫 시술 EVENT는 1인 1회 한정"],
@@ -336,7 +336,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     qna: [
       {
         q: "모공 포텐자와 같은 건가요?",
-        a: "같은 포텐자 장비지만 팁이 다릅니다. 모공 포텐자는 미세바늘 팁을, 다이아 리프팅은 바늘 없는 다이아 팁을 씁니다.",
+        a: "같은 포텐자 장비지만 팁이 다릅니다. 모공 포텐자는 미세바늘 팁을, 다이아리프팅은 바늘 없는 다이아 팁을 씁니다.",
       },
       {
         q: "아픈가요?",
@@ -352,7 +352,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
   eye: {
     eyebrow: "EYE OLIGIO",
     heroSub: "아이올리지오 · 눈가 전용 EYE 팁 고주파",
-    heroImg: "/equipments/clean/oligio-eye-tip.webp",
+    heroImg: "/equipments/clean/oligio-eye-banner.webp",
     heroCopy: ["얇고 예민한 눈가는", "눈가 전용 팁으로."],
     hooks: [
       "[정품팁 EYE 올리지오]",
