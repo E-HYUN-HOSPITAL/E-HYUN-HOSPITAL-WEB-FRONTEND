@@ -101,9 +101,11 @@ export const CategoryCardsPage = ({
           <div className={styles.concerns}>
             {concerns.map((c) => (
               <div key={c.name} className={styles.concern}>
-                {c.img && (
+                {c.img ? (
                   <img className={styles.concernImg} src={c.img} alt={c.name} />
-                )}
+                ) : concerns.some((x) => x.img) ? (
+                  <div className={styles.concernImgEmpty}>{c.name}</div>
+                ) : null}
                 <div className={styles.concernHead}>
                   <h3>{c.name}</h3>
                   <span>{c.depth}</span>

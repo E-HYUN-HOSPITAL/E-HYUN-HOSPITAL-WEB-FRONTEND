@@ -433,3 +433,17 @@ $pink: #b8405a;
     display: none;
   }
 }
+
+.concernImgEmpty {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(135deg, #f7e3e6, #fdf6f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b8405a;
+  font-weight: 800;
+  font-size: 1.2rem;
+}

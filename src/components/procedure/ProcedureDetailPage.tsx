@@ -138,7 +138,7 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
           <div className={styles.consult}>
             <b>상담 후 안내</b>
             <p>
-              눈가 상태와 시술 범위에 따라 구성이 달라 상담 후 안내해 드립니다.
+              피부 상태와 시술 범위에 따라 구성이 달라 상담 후 안내해 드립니다.
             </p>
             <a href={CONTACT.kakao} target="_blank" rel="noreferrer">
               카톡으로 가격 문의

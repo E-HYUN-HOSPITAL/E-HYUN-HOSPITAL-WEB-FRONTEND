@@ -581,6 +581,21 @@ const toning: SkinCategory = {
       ],
     },
     {
+      slug: "spot",
+      group: "focus",
+      name: "잡티 · 주근깨 딱지 레이저",
+      eng: "Spot Laser",
+      summary: "눈에 띄는 잡티 · 흑자 · 주근깨를 콕 집어서",
+      desc: [
+        "색소 하나하나에 레이저를 정확히 조준해 얇은 딱지로 떨어뜨리는 잡티 제거 시술입니다.",
+      ],
+      equipment: {
+        name: "헐리우드 스펙트라 532nm · 피코플러스",
+        img: "/equipments/clean/hollywood.webp",
+      },
+      priceByConsult: true,
+    },
+    {
       slug: "genesis",
       group: "care",
       name: "제네시스토닝",
