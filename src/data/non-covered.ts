@@ -4,25 +4,6 @@ export type FeeGroup = { title: string; items: FeeItem[] };
 
 export const NON_COVERED: FeeGroup[] = [
   {
-    title: "한의과 치료",
-    items: [
-      { name: "봉침", price: "10,000원" },
-      { name: "태반약침 1회", price: "29,000원" },
-      { name: "태반약침 (5+1) PKG", price: "145,000원" },
-      { name: "치료한약", note: "15일", price: "250,000원" },
-      { name: "치료한약", note: "30일", price: "480,000원" },
-      { name: "단순추나", price: "26,330원" },
-      { name: "복잡추나", price: "44,450원" },
-      { name: "수정콩고", note: "30P", price: "175,000원" },
-      { name: "녹용경옥고", note: "30P", price: "195,000원" },
-      { name: "사향공진단", note: "10환", price: "450,000원" },
-      { name: "원방공진단", note: "10환", price: "680,000원" },
-      { name: "쾌통환", price: "10,000원" },
-      { name: "소화환", price: "10,000원" },
-      { name: "자운고", price: "10,000원" },
-    ],
-  },
-  {
     title: "의과 치료",
     items: [
       { name: "도수치료", note: "30분", price: "43,850원" },
@@ -31,8 +12,8 @@ export const NON_COVERED: FeeGroup[] = [
       { name: "크라이오테라피", note: "신장분사치료", price: "70,000원" },
       { name: "페인스크램블러 1", note: "60분", price: "140,000원" },
       { name: "페인스크램블러 2", note: "90분", price: "210,000원" },
-      { name: "이온합파", price: "70,000원" },
-      { name: "싸이합파", price: "150,000원" },
+      { name: "이뮨알파", price: "70,000원" },
+      { name: "싸이알파", price: "150,000원" },
       { name: "압노바(미슬토) M, A", price: "69,000원" },
       { name: "압노바(미슬토) Q, F", price: "99,000원" },
       { name: "메시마F", note: "1P", price: "16,000원" },
@@ -56,6 +37,25 @@ export const NON_COVERED: FeeGroup[] = [
       { name: "만성통증수액 1,2,3", price: "80,000~160,000원" },
       { name: "항염수액 1,2,3", price: "80,000~160,000원" },
       { name: "독감예방접종", price: "30,000원" },
+    ],
+  },
+  {
+    title: "한의과 치료",
+    items: [
+      { name: "봉침", price: "10,000원" },
+      { name: "태반약침 1회", price: "29,000원" },
+      { name: "태반약침 (5+1) PKG", price: "145,000원" },
+      { name: "치료한약", note: "15일", price: "250,000원" },
+      { name: "치료한약", note: "30일", price: "480,000원" },
+      { name: "단순추나", price: "26,330원" },
+      { name: "복잡추나", price: "44,450원" },
+      { name: "수정콩고", note: "30P", price: "175,000원" },
+      { name: "녹용경옥고", note: "30P", price: "195,000원" },
+      { name: "사향공진단", note: "10환", price: "450,000원" },
+      { name: "원방공진단", note: "10환", price: "680,000원" },
+      { name: "쾌통환", price: "10,000원" },
+      { name: "소화환", price: "10,000원" },
+      { name: "자운고", price: "10,000원" },
     ],
   },
   {
