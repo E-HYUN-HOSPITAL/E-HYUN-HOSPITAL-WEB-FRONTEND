@@ -152,10 +152,7 @@ export const AREA_SHAPES: Record<
     },
     upperArm: {
       view: "stand",
-      shapes: [
-        { l: [130, 96, 122, 171, 22] },
-        { l: [230, 96, 238, 171, 22] },
-      ],
+      shapes: [{ l: [130, 96, 122, 171, 22] }, { l: [230, 96, 238, 171, 22] }],
     },
     forearm: {
       view: "stand",

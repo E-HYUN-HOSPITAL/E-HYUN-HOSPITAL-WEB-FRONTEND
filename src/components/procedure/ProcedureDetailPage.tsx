@@ -231,9 +231,11 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
           className={`${styles.section} ${i % 2 ? "" : styles.tint}`}
         >
           <div className={`${styles.inner} ${styles.highlight}`}>
-            {h.imgs?.map((src) => (
-              <img key={src} src={src} alt={h.title} />
-            ))}
+            <div className={styles.hlImgs}>
+              {h.imgs?.map((src) => (
+                <img key={src} src={src} alt={h.title} />
+              ))}
+            </div>
             <div>
               {h.tag && <span className={styles.tag}>{h.tag}</span>}
               <h2>{h.title}</h2>

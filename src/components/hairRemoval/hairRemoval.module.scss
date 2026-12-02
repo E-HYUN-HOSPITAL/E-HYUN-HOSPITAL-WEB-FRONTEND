@@ -908,6 +908,10 @@ $max: 1080px;
     line-height: 1.8;
   }
 }
+.hlImgs {
+  display: grid;
+  gap: 0.8rem;
+}
 .groupRow th {
   background: $blush;
   color: $red !important;

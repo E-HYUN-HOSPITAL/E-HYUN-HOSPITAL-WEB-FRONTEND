@@ -64,7 +64,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
         tag: "DESIGN",
         title: "슈링크는 '어떻게 쏘느냐'가 결과를 가릅니다",
         body: "같은 300샷이라도 어디에, 어느 깊이로, 어느 방향으로 쏘느냐에 따라 결과가 달라집니다. 이현한방병원은 미라쥬3D 피부 분석으로 처짐과 볼륨을 먼저 확인하고, 얼굴 라인을 디자인한 뒤 시술을 시작합니다. 샷을 아끼지 않고 꼼꼼하게, 빈 곳 없이 쏘는 것이 원칙입니다.",
-        imgs: ["/equipments/dermatology/미라쥬3D.webp"],
+        imgs: ["/equipments/clean/mirage3d-scan.webp"],
       },
     ],
     introTitle: "[슈링크 유니버스] 디자인 후 시술하는 초음파 리프팅",
@@ -85,13 +85,19 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
         body: "미라쥬3D로 피부 상태를 분석하고, 처진 방향을 보며 범위를 먼저 그린 뒤 시작합니다.",
       },
       {
-        title: "정량 시술",
-        body: "안내드린 샷 수 그대로 시술합니다.",
+        title: "정량 · 정품",
+        body: "정품 팁으로, 안내드린 샷 수 그대로 꼼꼼하게 시술합니다.",
       },
     ],
-    steps: STEPS_DESIGN,
+    steps: [
+      "1:1 상담으로 고민 부위 확인",
+      "미라쥬3D 피부 분석",
+      "얼굴 라인과 처진 방향을 보며 시술 범위 디자인",
+      "부위별로 깊이·방향을 나눠 꼼꼼하게 시술",
+      "진정 마무리 후 귀가",
+    ],
     info: info(
-      "부위·샷 수에 따라 20~40분",
+      "20~30분 이내",
       "필요 시 꼼꼼한 마취크림",
       "바로 일상생활 가능",
       "보통 3~6개월 간격",
@@ -161,7 +167,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     steps: STEPS_DESIGN,
     info: info(
-      "약 30~40분",
+      "15~30분 이내",
       "필요 시 꼼꼼한 마취크림",
       "바로 일상생활 가능",
       "보통 6개월 전후",
@@ -205,14 +211,17 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
       {
         tag: "MINI FX",
         title: "인모드 FX — 이중턱 · 볼살 라인",
-        body: "고주파 열과 고전압 펄스를 함께 쓰는 핸드피스입니다. 이중턱·턱밑·볼처럼 라인이 무너진 부위를 골라 집중적으로 시술합니다.",
-        imgs: ["/equipments/clean/inmode-fx-card.webp"],
+        body: "어플리케이터로 조직을 흡입한 뒤, 42~43℃의 고주파(RF) 열과 나노초 단위의 고전압 펄스(HVP)를 함께 전달하는 핸드피스입니다. 이중턱·턱밑·볼처럼 라인이 무너진 부위를 골라 집중적으로 시술합니다. 1부위는 고주파 주입 2분·실제 시술 4분 이상, 얼굴 전체는 6분·10분 이상, 파워 FX는 8분·15분 이상으로 진행합니다.",
+        imgs: [
+          "/equipments/clean/inmode-fx-tip.webp",
+          "/equipments/clean/inmode-fx-diagram.webp",
+        ],
       },
       {
         tag: "FORMA",
         title: "인모드 포마 — 탄력 · 잔주름",
-        body: "피부 온도를 실시간으로 확인하면서 고주파 열을 고르게 전달하는 핸드피스입니다. 따뜻한 마사지를 받는 느낌으로 진행되어 통증 부담이 적습니다.",
-        imgs: ["/equipments/clean/inmode-forma-card.webp"],
+        body: "피부 온도를 실시간으로 확인하면서 고주파 열을 고르게 전달하는 핸드피스입니다. 따뜻한 마사지를 받는 느낌으로 진행되어 통증 부담이 적습니다. 에너지 양(K)으로 시술량을 정합니다. 1부위 2K, 얼굴 전체 4~6K, 파워 포마는 8K 이상으로 충분히 데웁니다.",
+        imgs: ["/equipments/clean/inmode-forma-tip.webp"],
       },
     ],
     introTitle: "[인모드 FX · 포마] 라인과 탄력을 함께",
@@ -226,12 +235,12 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
         body: "턱밑, 볼, 턱선 등 필요한 부위만 골라 1부위 단위로 받을 수 있습니다.",
       },
       {
-        title: "시간을 지키는 시술",
-        body: "FX 얼굴 전체는 고주파 주입 6분·실제 시술 10분 이상, 파워 FX는 8분·15분 이상으로 진행합니다.",
+        title: "시간을 지키는 시술 (FX)",
+        body: "1부위 고주파 주입 2분·실제 시술 4분 이상 / 얼굴 전체 6분·10분 이상 / 파워 FX 8분·15분 이상",
       },
       {
-        title: "출력 단계별 선택",
-        body: "포마는 기본 4~6K, 파워 포마는 8K 이상으로 더 충분히 데웁니다.",
+        title: "에너지 양을 지키는 시술 (포마)",
+        body: "1부위 2K / 얼굴 전체 4~6K (첫 시술 4~5K) / 파워 포마 8K 이상",
       },
       {
         title: "FX + 포마 조합",
@@ -280,7 +289,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     eyebrow: "POTENZA DIAMOND",
     heroSub: "포텐자 · 다이아 팁 고주파",
     heroCopy: ["바늘 없이,", "깊은 층과 얕은 층을 함께."],
-    heroImg: "/equipments/clean/potenza-dia-tip.webp",
+    heroImg: "/equipments/clean/potenza-dia-card.webp",
     hooks: [
       "[포텐자 다이아 리프팅]",
       "한 샷에 두 가지 고주파",
@@ -291,7 +300,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
         tag: "DIAMOND TIP",
         title: "포텐자 다이아 리프팅이란?",
         body: "한 샷에 단극성(모노폴라)과 양극성(바이폴라) 두 종류의 고주파가 함께 나오는 리프팅입니다. 단극성은 깊은 층까지, 양극성은 얕은 층을 넓게 데워 콜라겐 생성과 탄력 관리를 돕습니다. 바늘을 쓰지 않아 다운타임과 통증 부담이 적습니다.",
-        imgs: ["/equipments/clean/potenza-dia-rf.webp"],
+        imgs: ["/equipments/clean/potenza-dia-explain.webp"],
       },
     ],
     introTitle: "[포텐자 다이아 리프팅] 바늘 없는 다이아 팁 고주파",
@@ -314,7 +323,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     steps: STEPS_DESIGN,
     info: info(
-      "샷 수에 따라 15~40분",
+      "15~30분 이내",
       "필요 시 꼼꼼한 마취크림",
       "바로 일상생활 가능",
       "보통 4주 간격",
@@ -341,52 +350,82 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
   },
 
   eye: {
-    eyebrow: "EYE LIFTING",
-    heroSub: "아이볼뉴머 + 아이슈링크(펜타입)",
+    eyebrow: "EYE OLIGIO",
+    heroSub: "아이올리지오 · 눈가 전용 EYE 팁 고주파",
+    heroImg: "/equipments/clean/oligio-eye-tip.webp",
     heroCopy: ["얇고 예민한 눈가는", "눈가 전용 팁으로."],
     hooks: [
-      "[정품팁 아이볼뉴머 + 아이슈링크]",
-      "눈가만을 위한 전용 팁",
+      "[정품팁 EYE 올리지오]",
+      "눈가만을 위한 전용 EYE 팁",
+      "눈가 탄력을 위한 부드러운 리프팅",
       "모든 리프팅은 디자인 후 시술",
     ],
-    introTitle: "[아이볼뉴머 + 아이슈링크] 눈가 전용 리프팅",
-    intro:
-      "눈가는 피부가 얇고 예민해 얼굴과 같은 팁으로 시술하기 어렵습니다. 눈가 전용 팁으로 고주파(아이볼뉴머)와 펜타입 초음파(아이슈링크)를 함께 사용해 눈가 처짐과 잔주름을 관리합니다.",
-    notes: [VAT, "* 첫 시술 EVENT는 1인 1회 한정"],
-    points: [
+    highlights: [
       {
-        title: "눈가 전용 팁",
-        body: "얇은 눈가 피부에 맞춘 전용 팁으로 시술합니다.",
-      },
-      {
-        title: "고주파 + 초음파",
-        body: "아이볼뉴머(고주파)와 아이슈링크(펜타입 초음파)를 함께 써서 서로 다른 층을 관리합니다.",
-      },
-      {
-        title: "펜타입 핸드피스",
-        body: "눈가처럼 굴곡진 부위도 펜타입으로 섬세하게 접근합니다.",
+        tag: "EYE TIP",
+        title: "얼굴 팁과 다른, 눈가 전용 팁",
+        body: "눈가는 피부가 얇고 굴곡이 많아 얼굴용 팁으로는 꼼꼼하게 닿기 어렵습니다. 아이올리지오는 끝이 작은 눈가 전용 EYE 팁으로 눈꺼풀과 눈밑까지 고주파 열을 고르게 전달합니다.",
+        imgs: ["/equipments/clean/oligio-eye-tip.webp"],
       },
     ],
-    steps: STEPS_DESIGN,
+    introTitle: "[아이올리지오] 눈가 전용 팁 고주파 리프팅",
+    intro:
+      "아이올리지오는 눈가의 처짐과 잔주름, 피부 두께를 확인한 뒤 눈가 전용 팁으로 고주파 열을 전달하는 시술입니다. 단순히 눈가에만 쏘는 것이 아니라, 처진 방향과 굴곡을 고려해 디자인한 뒤 진행합니다.",
+    notes: [VAT, "* 첫 시술 EVENT는 1인 1회 한정", EVENT_NOTE],
+    points: [
+      {
+        title: "눈가 전용 EYE 팁",
+        body: "얇은 눈가 피부에 맞춘 작은 팁으로 눈꺼풀·눈밑까지 시술합니다.",
+      },
+      {
+        title: "나눠 쓰는 600샷",
+        body: "600샷은 200샷 3회 또는 300샷 2회로 나누어 받으실 수 있습니다.",
+      },
+      {
+        title: "다크서클까지 함께",
+        body: "아이올리지오 300샷 + 아이PN 2cc + 다크서클 피코토닝 1000샷 구성으로 눈가 탄력과 다크서클을 함께 관리합니다.",
+      },
+      {
+        title: "정량 · 정품",
+        body: "정품 팁으로, 안내드린 샷 수 그대로 시술합니다.",
+      },
+    ],
+    steps: [
+      "클렌징으로 피부 준비",
+      "미라쥬3D 피부 분석",
+      "1:1 상담으로 고민과 시술 목표 확인",
+      "원장님이 눈가 디자인 후 시술",
+      "재생 크림으로 진정 마무리",
+    ],
     info: info(
       "15~30분 이내",
       "필요 시 꼼꼼한 마취크림",
       "바로 일상생활 가능",
-      "상담 후 안내",
+      "보통 6개월 전후",
     ),
     recommend: [
       "눈꺼풀이 처져 눈이 작아 보이는 분",
-      "눈가 잔주름이 신경 쓰이는 분",
+      "눈가·눈밑 잔주름이 신경 쓰이는 분",
+      "다크서클과 눈가 탄력을 함께 관리하고 싶으신 분",
       "얼굴 리프팅과 함께 눈가도 관리하고 싶으신 분",
     ],
     qna: [
       {
-        q: "얼굴 리프팅이랑 같이 받아도 되나요?",
-        a: "네. 슈링크·올리지오 등 얼굴 리프팅과 같은 날 함께 받으시는 경우가 많습니다.",
+        q: "눈가 시술은 많이 뜨겁나요?",
+        a: "따뜻한 열감이 느껴지며, 시술 중 쿨링이 함께 작동해 불편감을 줄입니다. 필요하면 마취크림을 꼼꼼히 바르고 진행합니다.",
+      },
+      {
+        q: "얼굴 올리지오와 같이 받아도 되나요?",
+        a: "네. 얼굴은 페이스 팁, 눈가는 EYE 팁으로 같은 날 함께 받으실 수 있습니다.",
+      },
+      {
+        q: "600샷은 어떻게 나눠 쓰나요?",
+        a: "200샷씩 3회 또는 300샷씩 2회로 나누어 받으실 수 있습니다.",
       },
     ],
     cautions: [
-      "시술 후 눈가에 부기·붉은기가 생길 수 있으며 보통 며칠 안에 가라앉습니다.",
+      "시술 후 눈가에 부기·붉은기·열감이 생길 수 있으며 보통 며칠 안에 가라앉습니다.",
+      "피부가 얇은 부위는 일시적으로 팁 자국이 남을 수 있으며 1~2주 안에 옅어집니다.",
       "시술 당일은 눈가를 비비지 말아 주세요.",
     ],
   },
@@ -406,7 +445,7 @@ export const LIFTING_DETAIL: Record<string, ProcedureDetail> = {
       },
       {
         title: "단독 또는 마무리 관리",
-        body: "24분 물방울리프팅으로 단독 관리하거나, 다른 시술 후 12분 재생관리로 마무리합니다.",
+        body: "24분 물방울 리프팅으로 단독 관리하거나, 다른 시술 후 12분 물방울 재생관리로 마무리합니다. 재생관리는 10회권도 있습니다.",
       },
     ],
     steps: [
