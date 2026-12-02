@@ -187,6 +187,8 @@ const lifting: SkinCategory = {
         name: "슈링크 유니버스",
         img: "/equipments/clean/shurink.webp",
       },
+      cardImg: "/equipments/clean/shurink-banner.webp",
+      cardCover: true,
       cardFirst: "[첫 시술 EVENT] 슈링크 유니버스 100샷",
       first: [
         { name: "슈링크 유니버스 100샷", regular: "39,000", price: "19,000" },
