@@ -50,11 +50,22 @@ export const CategoryCardsPage = ({
     return (
       <Link
         key={p.slug}
-        to={`/skin/${cat.slug}/${p.linkTo ?? p.slug}`}
+        to={
+          p.linkTo?.startsWith("/")
+            ? p.linkTo
+            : `/skin/${cat.slug}/${p.linkTo ?? p.slug}`
+        }
         className={styles.card}
       >
         <div className={`${styles.thumb} ${p.cardCover ? styles.cover : ""}`}>
-          <img src={p.cardImg ?? p.equipment?.img} alt={p.name} />
+          {p.cardImg || p.equipment?.img ? (
+            <img src={p.cardImg ?? p.equipment?.img} alt={p.name} />
+          ) : (
+            <div className={styles.thumbText}>
+              <small>{p.eng}</small>
+              <strong>{p.name}</strong>
+            </div>
+          )}
         </div>
         <div className={styles.body}>
           <span className={styles.cat}>{cat.title}</span>

@@ -77,6 +77,7 @@ $pink: #b8405a;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  position: relative;
   img {
     width: 80%;
     height: 82%;
@@ -479,4 +480,28 @@ $pink: #b8405a;
   margin: 0 0 1rem;
   border-radius: 14px;
   background: #fff;
+}
+
+.thumbText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, #b8405a, #d77a8c);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  small {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  strong {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
 }

@@ -10,6 +10,13 @@ import { HairRemovalPage } from "../../components/hairRemoval/HairRemovalPage";
 import { CategoryCardsPage } from "../../components/procedure/CategoryCardsPage";
 import { ProcedureDetailPage } from "../../components/procedure/ProcedureDetailPage";
 import { LIFTING_DETAIL } from "../../data/lifting-detail";
+import {
+  ACNE_DETAIL,
+  BOOSTER_DETAIL,
+  BOTOX_DETAIL,
+  CARE_DETAIL,
+  TATTOO_DETAIL,
+} from "../../data/other-detail";
 import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
 import { ToningIntro } from "../../components/procedure/ToningIntro";
 
@@ -17,6 +24,11 @@ import { ToningIntro } from "../../components/procedure/ToningIntro";
 const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
   lifting: LIFTING_DETAIL,
   toning: TONING_DETAIL,
+  acne: ACNE_DETAIL,
+  booster: BOOSTER_DETAIL,
+  botox: BOTOX_DETAIL,
+  tattoo: TATTOO_DETAIL,
+  care: CARE_DETAIL,
 };
 
 /** /skin/:category/:slug → 시술 상세 페이지 */
@@ -96,7 +108,16 @@ const ClinicRoute = () => {
       );
     const proc = cat?.procedures.find((p) => p.slug === cm[2]);
     if (proc?.linkTo)
-      return <Navigate to={`/skin/${cm[1]}/${proc.linkTo}`} replace />;
+      return (
+        <Navigate
+          to={
+            proc.linkTo.startsWith("/")
+              ? proc.linkTo
+              : `/skin/${cm[1]}/${proc.linkTo}`
+          }
+          replace
+        />
+      );
     const detail = cm[2] ? CARD_CATEGORIES[cm[1]][cm[2]] : undefined;
     if (cat && proc && detail)
       return (

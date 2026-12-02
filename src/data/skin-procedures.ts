@@ -756,9 +756,9 @@ const toning: SkinCategory = {
 /* ---------------- 홍조·여드름·모공·흉터 ---------------- */
 const acne: SkinCategory = {
   slug: "acne",
-  title: "홍조·여드름·모공·흉터",
-  eng: "Redness · Acne · Pore · Scar",
-  lead: "붉은기, 반복되는 여드름, 넓어진 모공과 흉터를 관리합니다.",
+  title: "여드름·모공·흉터",
+  eng: "Acne · Pore · Scar",
+  lead: "여드름 염증부터 모공 · 흉터 · 피부결까지, 단계에 맞춰 시술을 고릅니다.",
   procedures: [
     {
       slug: "potenza",
@@ -770,6 +770,7 @@ const acne: SkinCategory = {
         "펌핑팁을 사용하면 쥬베룩·엑소좀·리쥬필업·PDRN·PN 등 스킨부스터를 함께 주입할 수 있습니다.",
         "모든 구성에 크라이오 + LED + 시트팩 관리가 포함됩니다.",
       ],
+      cardFirst: "[첫 시술 EVENT] 포텐자 350샷 + 모델링팩",
       equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
       first: [
         {
@@ -850,27 +851,6 @@ const acne: SkinCategory = {
       ],
     },
     {
-      slug: "clarity2",
-      name: "클라리티2",
-      eng: "Clarity II",
-      summary: "홍조 · 여드름 레이저",
-      desc: [
-        "1064nm 파장으로 붉은기와 염증성 여드름 관리에 사용하는 레이저입니다.",
-      ],
-      equipment: {
-        name: "클라리티2",
-        img: "/equipments/clean/clarity2.webp",
-      },
-      eventHeaders: ["1회", "3회", "5회"],
-      events: [
-        {
-          name: "클라리티2 레이저",
-          regular: "100,000",
-          prices: ["60,000", "150,000", "230,000"],
-        },
-      ],
-    },
-    {
       slug: "gold-ptt",
       name: "골드PTT",
       eng: "Gold PTT",
@@ -901,10 +881,7 @@ const acne: SkinCategory = {
         "피코초 레이저를 프락셔널 렌즈(MLA)로 조사하는 시술입니다.",
         "모공·흉터·피부결 관리에 사용합니다.",
       ],
-      equipment: {
-        name: "피코플러스",
-        img: "/equipments/clean/picoplus.webp",
-      },
+      equipment: { name: "피코플러스", img: "/equipments/clean/picoplus.webp" },
       eventHeaders: ["1회", "5회", "10회"],
       events: [
         {
@@ -914,32 +891,76 @@ const acne: SkinCategory = {
         },
         {
           name: "피코프락셀(MLA) + 재생스케일링",
+          sub: "제스너필링 + 인소닉 12분",
           prices: ["199,000", "799,000", "1,499,000"],
-        },
-        {
-          name: "재생스케일링 (제스너필링 + 인소닉 12분)",
-          prices: ["70,000", "-", "-"],
         },
       ],
     },
+    {
+      slug: "peel",
+      name: "여드름 필링 · 관리",
+      eng: "Acne Peel & Care",
+      summary: "트라바필 · 제스너필링 · 재생스케일링",
+      desc: ["염증 여드름과 각질 · 피지를 정리하는 필링과 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["가격"],
+      events: [
+        { group: "1회", name: "트라바필", prices: ["120,000"] },
+        { name: "제스너필링", prices: ["60,000"] },
+        {
+          name: "재생스케일링",
+          sub: "제스너필링 + 인소닉 12분",
+          prices: ["70,000"],
+        },
+        { group: "패키지", name: "트러블 기본관리 5회", prices: ["200,000"] },
+        { name: "제스너필링 5회", prices: ["250,000"] },
+        { name: "불끄기A 6회", prices: ["500,000"] },
+        { name: "올인원A 8회", best: true, prices: ["900,000"] },
+      ],
+    },
+    {
+      slug: "clarity",
+      name: "클라리티2 레이저",
+      eng: "Clarity II",
+      summary: "홍조 · 염증성 여드름 · 모공",
+      desc: ["1064nm 롱펄스로 붉은기와 염증을 가라앉히는 레이저입니다."],
+      equipment: { name: "클라리티2", img: "/equipments/clean/clarity2.webp" },
+      cardImg: "/equipments/clean/clarity-card.webp",
+      cardCover: true,
+      linkTo: "/skin/toning/clarity",
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        {
+          name: "클라리티2 레이저",
+          sub: "3000샷 이상",
+          regular: "100,000",
+          prices: ["60,000", "230,000", "430,000"],
+        },
+      ],
+    },
+    {
+      slug: "clarity2",
+      name: "클라리티2",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "/skin/toning/clarity",
+    },
   ],
 };
-
-/* ---------------- 스킨부스터 ---------------- */
 const booster: SkinCategory = {
   slug: "booster",
   title: "스킨부스터",
   eng: "Skin Booster",
-  lead: "쥬베룩 · PN · PDRN과 메디컬 스킨케어. 자동 주입기로 고르게 주입합니다.",
+  lead: "쥬베룩 · PN · PDRN. 자동 주입기로 정해진 양과 깊이로 고르게 주입합니다.",
   procedures: [
     {
-      slug: "booster",
-      name: "스킨부스터",
-      eng: "Juvelook · PN · PDRN",
-      summary: "쥬베룩 · PN · PDRN",
-      desc: [
-        "피부 상태에 맞는 약물을 골라 자동 주입기(더마샤인프로)로 정해진 양과 깊이로 주입합니다.",
-      ],
+      slug: "juvelook",
+      name: "쥬베룩 스킨",
+      eng: "Juvelook Skin",
+      summary: "콜라겐 재생 · 잔주름 · 피부결",
+      desc: ["PDLLA 성분으로 피부 속 콜라겐 생성을 돕는 스킨부스터입니다."],
       equipment: {
         name: "더마샤인프로",
         img: "/equipments/dermatology/dermashinepro.png",
@@ -955,69 +976,129 @@ const booster: SkinCategory = {
           name: "쥬베룩스킨 4cc + 인소닉 재생관리",
           prices: ["179,000", "499,000"],
         },
-        { name: "PDRN 2cc", sub: "1앰플", prices: ["90,000", "239,000"] },
-        { name: "PDRN 2cc + 인소닉 재생관리", prices: ["149,000", "409,000"] },
-        { name: "PN 2cc", sub: "1앰플", prices: ["120,000", "329,000"] },
-        { name: "PN 2cc + 인소닉 재생관리", prices: ["179,000", "499,000"] },
       ],
+    },
+    {
+      slug: "pn",
+      name: "PN 스킨부스터",
+      eng: "Polynucleotide",
+      summary: "피부 재생 · 장벽 · 탄력",
+      desc: [
+        "연어 유래 PN 성분으로 손상된 피부의 재생을 돕는 스킨부스터입니다.",
+      ],
+      equipment: {
+        name: "더마샤인프로",
+        img: "/equipments/dermatology/dermashinepro.png",
+      },
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { name: "PN 2cc", sub: "1앰플", prices: ["90,000", "239,000"] },
+        { name: "PN 2cc + 인소닉 재생관리", prices: ["149,000", "409,000"] },
+        { name: "PN 4cc", sub: "2앰플", prices: ["130,000", "359,000"] },
+        { name: "PN 4cc + 인소닉 재생관리", prices: ["189,000", "529,000"] },
+      ],
+    },
+    {
+      slug: "pdrn",
+      name: "PDRN 스킨부스터",
+      eng: "PDRN",
+      summary: "진정 · 회복 · 피부 컨디션",
+      desc: [
+        "PDRN 성분으로 예민해진 피부의 진정과 회복을 돕는 스킨부스터입니다.",
+      ],
+      equipment: {
+        name: "더마샤인프로",
+        img: "/equipments/dermatology/dermashinepro.png",
+      },
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { name: "PDRN 4cc", sub: "2앰플", prices: ["90,000", "239,000"] },
+        { name: "PDRN 4cc + 인소닉 재생관리", prices: ["149,000", "409,000"] },
+      ],
+    },
+    {
+      slug: "booster",
+      name: "스킨부스터",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "juvelook",
     },
     {
       slug: "skincare",
       name: "메디컬 스킨케어",
-      eng: "Medical Skincare",
-      summary: "스케일링 · 아쿠아필 · 인소닉 · 필링",
-      desc: ["시술 전후 또는 단독으로 받을 수 있는 피부 관리 프로그램입니다."],
-      equipment: {
-        name: "인소닉 물방울리프팅",
-        img: "/equipments/clean/insonic.webp",
-      },
-      eventHeaders: ["1회", "3회", "5회", "10회"],
-      events: [
-        { name: "스케일링 관리", prices: ["33,000", "-", "-", "-"] },
-        { name: "아쿠아필 관리", prices: ["30,000", "-", "-", "-"] },
-        { name: "인소닉 재생관리 12분", prices: ["70,000", "-", "-", "-"] },
-        {
-          name: "인소닉 물방울리프팅 24분",
-          prices: ["100,000", "-", "-", "-"],
-        },
-        {
-          name: "비타민 / 미백이온자임 / 크라이오 관리",
-          prices: ["35,000", "-", "150,000", "280,000"],
-        },
-        { name: "라라필 관리", prices: ["80,000", "150,000", "280,000", "-"] },
-        { name: "제스너필", prices: ["60,000", "-", "-", "-"] },
-        { name: "트라바필", prices: ["120,000", "-", "-", "-"] },
-      ],
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "/skin/care",
     },
   ],
 };
-
-/* ---------------- 보톡스 ---------------- */
 const botox: SkinCategory = {
   slug: "botox",
   title: "보톡스",
   eng: "Botulinum Toxin",
-  lead: "이마·미간·눈가 주름, 사각턱, 침샘, 측두근. MD 원장님이 직접 진료하고 시술합니다.",
+  lead: "국산 프리미엄 코어톡스. MD 원장님이 직접 진료하고 시술합니다.",
   procedures: [
     {
-      slug: "coretox",
-      name: "코어톡스",
-      eng: "Coretox",
-      summary: "주름 · 사각턱 · 침샘 · 측두근",
+      slug: "wrinkle",
+      name: "주름 보톡스",
+      eng: "Wrinkle",
+      summary: "이마 · 미간 · 눈가 · 콧잔등 · 자갈턱",
       md: true,
       desc: ["MD 원장님이 직접 진료하고 시술합니다."],
       eventHeaders: ["코어톡스"],
       events: [
-        { name: "이마 / 미간 / 눈가 / 콧잔등 / 자갈턱", prices: ["35,000"] },
+        { group: "1부위", name: "이마", prices: ["35,000"] },
+        { name: "미간", prices: ["35,000"] },
+        { name: "눈가", prices: ["35,000"] },
+        { name: "콧잔등", prices: ["35,000"] },
+        { name: "자갈턱", prices: ["35,000"] },
+        { group: "패키지", name: "3부위 패키지", prices: ["99,000"] },
+        { name: "5부위 패키지", best: true, prices: ["159,000"] },
+      ],
+    },
+    {
+      slug: "contour",
+      name: "윤곽 보톡스",
+      eng: "Contour",
+      summary: "사각턱 · 침샘 · 측두근",
+      md: true,
+      desc: ["MD 원장님이 직접 진료하고 시술합니다."],
+      eventHeaders: ["코어톡스"],
+      events: [
         { name: "사각턱", prices: ["59,000"] },
-        { name: "침샘 (귀밑 / 턱라인)", prices: ["69,000"] },
+        { name: "침샘", sub: "귀밑 · 턱라인", prices: ["69,000"] },
         { name: "측두근", prices: ["79,000"] },
       ],
     },
+    {
+      slug: "body",
+      name: "바디 보톡스",
+      eng: "Body",
+      summary: "승모근 · 다한증 · 바디",
+      md: true,
+      desc: ["MD 원장님이 직접 진료하고 시술합니다."],
+      eventHeaders: ["코어톡스"],
+      events: [
+        { name: "승모근", sub: "200U", prices: ["180,000"] },
+        { name: "다한증 (겨드랑이)", sub: "50U", prices: ["190,000"] },
+        { name: "바디 50U 추가", prices: ["69,000"] },
+      ],
+    },
+    {
+      slug: "coretox",
+      name: "코어톡스",
+      eng: "",
+      summary: "",
+      desc: [],
+      hidden: true,
+      linkTo: "wrinkle",
+    },
   ],
 };
-
-/* ---------------- 문신제거 ---------------- */
 const tattoo: SkinCategory = {
   slug: "tattoo",
   title: "문신제거",
@@ -1065,6 +1146,81 @@ const tattoo: SkinCategory = {
 };
 
 // 메뉴 순서: 제모 → 리프팅 → 미백·기미·홍조·잡티 → 홍조·여드름·모공·흉터 → 스킨부스터 → 보톡스 → 문신제거
+const care: SkinCategory = {
+  slug: "care",
+  title: "피부관리",
+  eng: "Skin Care",
+  lead: "시술 전후, 또는 단독으로 받는 메디컬 스킨케어.",
+  procedures: [
+    {
+      slug: "insonic",
+      name: "인소닉 물방울리프팅",
+      eng: "Insonic",
+      summary: "재생관리 12분 · 물방울 리프팅 24분",
+      desc: ["초음파 물방울 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      linkTo: "/skin/lifting/insonic",
+      eventHeaders: ["1회", "10회"],
+      events: [
+        { name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] },
+        { name: "물방울 리프팅 24분", prices: ["100,000", "-"] },
+      ],
+    },
+    {
+      slug: "lalapeel",
+      name: "라라필",
+      eng: "LaLa Peel",
+      summary: "각질 · 피지 · 피부결 필링",
+      desc: ["자극을 줄인 필링으로 묵은 각질과 피지를 정리합니다."],
+      equipment: { name: "라라필", img: "/equipments/clean/care7.webp" },
+      eventHeaders: ["1회", "3회", "5회"],
+      events: [
+        { name: "라라필 관리", prices: ["80,000", "150,000", "280,000"] },
+      ],
+    },
+    {
+      slug: "basic",
+      name: "스케일링 · 아쿠아필",
+      eng: "Scaling · Aqua Peel",
+      summary: "모공 속 노폐물 · 각질 정리",
+      desc: ["모공 속 노폐물과 각질을 정리하는 기본 관리입니다."],
+      equipment: { name: "아쿠아필", img: "/equipments/clean/aquapeel.webp" },
+      eventHeaders: ["1회"],
+      events: [
+        { name: "스케일링 관리", prices: ["33,000"] },
+        { name: "아쿠아필 관리", prices: ["30,000"] },
+      ],
+    },
+    {
+      slug: "whitening",
+      name: "비타민 · 미백 · 크라이오 관리",
+      eng: "Vitamin · Whitening · Cryo",
+      summary: "미백 · 진정 · 수분",
+      desc: ["토닝 후나 단독으로 받는 미백 · 진정 관리입니다."],
+      equipment: { name: "크라이오", img: "/equipments/clean/cryomaster.webp" },
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        { name: "비타민 관리", prices: ["35,000", "150,000", "280,000"] },
+        { name: "미백이온자임 관리", prices: ["35,000", "150,000", "280,000"] },
+        { name: "크라이오 관리", prices: ["35,000", "150,000", "280,000"] },
+      ],
+    },
+    {
+      slug: "package",
+      name: "실속 스킨케어 패키지",
+      eng: "Skin Care Package",
+      summary: "10회 · 회차별 다른 관리",
+      desc: [
+        "인소닉 · 라라필 · PN 스킨부스터와 관리를 회차별로 구성한 10회 패키지입니다.",
+      ],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["10회"],
+      events: [
+        { name: "실속 스킨케어 패키지 10회", best: true, prices: ["600,000"] },
+      ],
+    },
+  ],
+};
 export const SKIN_CATEGORIES: SkinCategory[] = [
   hair,
   lifting,
@@ -1073,6 +1229,7 @@ export const SKIN_CATEGORIES: SkinCategory[] = [
   booster,
   botox,
   tattoo,
+  care,
 ];
 
 const num = (s: string) => Number(s.replace(/[^\d]/g, "")) || Infinity;
