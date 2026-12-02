@@ -73,9 +73,24 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/lifting",
     group: "beauty",
     children: [
-      { label: "인모드", key: "/skin/lifting/inmode", type: "link" },
       { label: "슈링크 유니버스", key: "/skin/lifting/shurink", type: "link" },
       { label: "올리지오", key: "/skin/lifting/oligio", type: "link" },
+      { label: "인모드 FX · 포마", key: "/skin/lifting/inmode", type: "link" },
+      {
+        label: "포텐자 다이아리프팅",
+        key: "/skin/lifting/potenza-dia",
+        type: "link",
+      },
+      {
+        label: "아이슈링크 + 아이올리지오",
+        key: "/skin/lifting/eye",
+        type: "link",
+      },
+      {
+        label: "인소닉 물방울리프팅",
+        key: "/skin/lifting/insonic",
+        type: "link",
+      },
     ],
   },
   {

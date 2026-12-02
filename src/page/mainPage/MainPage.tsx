@@ -34,7 +34,12 @@ function MainPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const HEADER_HEIGHT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) * 16 || 72;
+      const HEADER_HEIGHT =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--header-height",
+          ),
+        ) * 16 || 72;
       const scrollPosition = window.scrollY + HEADER_HEIGHT;
 
       const sections = Object.entries(sectionRefs);
@@ -75,7 +80,12 @@ function MainPage() {
 
   const handleScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
     if (ref.current) {
-      const HEADER_HEIGHT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) * 16 || 72;
+      const HEADER_HEIGHT =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--header-height",
+          ),
+        ) * 16 || 72;
       const offset = ref.current.offsetTop - HEADER_HEIGHT;
       window.scrollTo({
         top: offset,
@@ -96,7 +106,7 @@ function MainPage() {
       <IntroducePage ref={introduceRef} />
       <PromisePage />
       {/*<DoctorInfoPage ref={doctorRef} />*/}
-    
+
       <EquipmentInfo ref={equipmentRef} />
       <HospitalPicturePage ref={hospitalRef} />
       <RouteToComePage ref={routeRef} />

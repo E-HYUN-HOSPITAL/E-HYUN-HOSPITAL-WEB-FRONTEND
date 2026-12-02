@@ -12,6 +12,8 @@ export type FirstEvent = {
 };
 
 export type EventRow = {
+  /** 표 안에서 구분 제목 (이 줄 위에 한 줄 띄워 표시) */
+  group?: string;
   name: string;
   sub?: string;
   best?: boolean;
@@ -31,6 +33,18 @@ export type SkinProcedure = {
   events?: EventRow[];
   notices?: string[];
   md?: boolean;
+  /** 카드형 목록에 쓰는 이미지 (없으면 equipment.img) */
+  cardImg?: string;
+  /** 카드에 보이는 첫 시술 안내 한 줄 */
+  cardFirst?: string;
+  /** 가격 대신 '상담 후 안내' 표시 */
+  priceByConsult?: boolean;
+  /** 카드를 누르면 이 시술 페이지로 (예: 인모드 FX·포마 → inmode) */
+  linkTo?: string;
+  /** 카드 사진을 꽉 채워서 보여줌 (배너형 이미지) */
+  cardCover?: boolean;
+  /** 카드 목록에는 안 보이고 상세 페이지만 있는 시술 */
+  hidden?: boolean;
 };
 
 export type SkinCategory = {
@@ -159,75 +173,30 @@ const lifting: SkinCategory = {
   slug: "lifting",
   title: "리프팅",
   eng: "Lifting",
-  lead: "인모드 · 슈링크 유니버스 · 올리지오. 처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
+  lead: "처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
   procedures: [
-    {
-      slug: "inmode",
-      name: "인모드",
-      eng: "InMode FX · Forma",
-      summary: "FX · 포마 두 가지 핸드피스",
-      desc: [
-        "포마(Forma)는 고주파 열 에너지를, FX는 고주파와 고전압 펄스를 이용하는 핸드피스입니다.",
-        "부위와 목적에 따라 FX 또는 포마를 단독으로, 또는 함께 사용합니다.",
-      ],
-      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
-      first: [
-        { name: "FX 또는 포마 1부위", regular: "28,000", price: "9,000" },
-        { name: "FX 또는 포마 얼굴 전체", regular: "68,000", price: "34,000" },
-        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
-      ],
-      eventHeaders: ["1회", "3회"],
-      events: [
-        { name: "FX 1부위", prices: ["28,000", "-"] },
-        { name: "포마 1부위", sub: "2K", prices: ["28,000", "-"] },
-        {
-          name: "FX 얼굴 전체",
-          sub: "고주파 주입 6분 · 실제 시술시간 10분 이상",
-          prices: ["68,000", "179,000"],
-        },
-        { name: "포마 얼굴 전체", sub: "4~6K", prices: ["68,000", "179,000"] },
-        { name: "FX + 포마 얼굴 전체", prices: ["99,000", "259,000"] },
-        {
-          name: "[파워] FX 얼굴 전체",
-          sub: "고주파 주입 8분 · 실제 시술시간 15분 이상",
-          prices: ["90,000", "239,000"],
-        },
-        {
-          name: "[파워] 포마 얼굴 전체",
-          sub: "8K 이상",
-          prices: ["90,000", "239,000"],
-        },
-        {
-          name: "[파워] FX + 포마 얼굴 전체",
-          sub: "고주파 주입 8분 + 포마 8K",
-          prices: ["170,000", "469,000"],
-        },
-        {
-          name: "FX 또는 포마 1년권",
-          sub: "월 1회 · 총 12회",
-          prices: ["599,000", "-"],
-        },
-      ],
-    },
     {
       slug: "shurink",
       name: "슈링크 유니버스",
       eng: "Shurink Universe",
       summary: "집속 초음파(HIFU) 리프팅",
       desc: [
-        "집속 초음파 에너지를 피부 아래 층에 점 형태로 전달하는 리프팅 장비입니다.",
-        "부위와 피부 두께에 따라 샷 수를 정합니다.",
+        "집속 초음파 에너지를 피부 속 원하는 깊이에 모아 작은 열 응고점을 만드는 리프팅입니다.",
       ],
       equipment: {
         name: "슈링크 유니버스",
-        img: "/equipments/dermatology/shrink_universe.webp",
+        img: "/equipments/clean/shurink.webp",
       },
+      cardImg: "/equipments/clean/shurink-banner.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 슈링크 유니버스 100샷",
       first: [
-        { name: "슈링크 유니버스 100샷", price: "19,000" },
+        { name: "슈링크 유니버스 100샷", regular: "39,000", price: "19,000" },
         { name: "슈링크 유니버스 300샷", regular: "99,000", price: "57,000" },
       ],
       eventHeaders: ["1회", "3회 PKG"],
       events: [
+        { name: "100샷", prices: ["39,000", "-"] },
         { name: "300샷", prices: ["99,000", "239,000"] },
         { name: "600샷", prices: ["179,000", "439,000"] },
         { name: "900샷", prices: ["268,000", "679,000"] },
@@ -238,18 +207,265 @@ const lifting: SkinCategory = {
       name: "올리지오",
       eng: "Oligio",
       summary: "고주파(RF) 리프팅",
-      desc: [
-        "고주파(RF) 에너지를 피부 진피층에 전달하는 리프팅 장비입니다.",
-        "시술 중 냉각이 함께 작동합니다.",
+      desc: ["고주파(RF) 열 에너지를 진피층에 전달하는 리프팅입니다."],
+      equipment: { name: "올리지오", img: "/equipments/clean/oligio.webp" },
+      cardImg: "/equipments/clean/oligio-banner.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 정품팁 올리지오 100샷",
+      first: [
+        { name: "정품팁 올리지오 100샷", price: "120,000" },
+        { name: "정품팁 올리지오 300샷", regular: "440,000", price: "360,000" },
+        { name: "정품팁 올리지오 600샷", regular: "810,000", price: "660,000" },
       ],
-      equipment: {
-        name: "올리지오",
-        img: "/equipments/dermatology/올리지오.webp",
-      },
       eventHeaders: ["1회"],
       events: [
         { name: "300샷", prices: ["440,000"] },
         { name: "600샷", prices: ["810,000"] },
+      ],
+    },
+    {
+      slug: "inmode-fx",
+      name: "인모드 FX",
+      eng: "InMode FX",
+      summary: "턱밑·볼 라인 고주파 윤곽",
+      desc: ["고주파와 고전압 펄스를 함께 쓰는 인모드 FX 핸드피스 시술입니다."],
+      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      cardImg: "/equipments/clean/inmode-fx-card.webp",
+      cardCover: true,
+      linkTo: "inmode",
+      cardFirst: "[첫 시술 EVENT] 인모드 FX 1부위",
+      first: [
+        { name: "FX 1부위", regular: "28,000", price: "9,000" },
+        { name: "FX 얼굴 전체", regular: "68,000", price: "34,000" },
+        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { name: "FX 1부위", prices: ["28,000", "-"] },
+        {
+          name: "FX 얼굴 전체",
+          sub: "고주파 주입 6분 · 실제 시술 10분 이상",
+          prices: ["68,000", "179,000"],
+        },
+        {
+          name: "[파워] FX 얼굴 전체",
+          sub: "고주파 주입 8분 · 실제 시술 15분 이상",
+          prices: ["90,000", "239,000"],
+        },
+        { name: "FX + 포마 얼굴 전체", prices: ["99,000", "259,000"] },
+        {
+          name: "[파워] FX + 포마 얼굴 전체",
+          sub: "고주파 주입 8분 + 포마 8K",
+          prices: ["170,000", "469,000"],
+        },
+        {
+          name: "FX 또는 포마 1년권",
+          sub: "얼굴 전체 · 월 1회 · 총 12회",
+          prices: ["599,000", "-"],
+        },
+      ],
+    },
+    {
+      slug: "inmode-forma",
+      name: "인모드 포마",
+      eng: "InMode Forma",
+      summary: "온도를 지키는 고주파 탄력",
+      desc: [
+        "피부 온도를 실시간으로 확인하며 고주파 열을 전달하는 인모드 포마 핸드피스 시술입니다.",
+      ],
+      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      cardImg: "/equipments/clean/inmode-forma-card.webp",
+      cardCover: true,
+      linkTo: "inmode",
+      cardFirst: "[첫 시술 EVENT] 인모드 포마 1부위",
+      first: [
+        { name: "포마 1부위", regular: "28,000", price: "9,000" },
+        { name: "포마 얼굴 전체", regular: "68,000", price: "34,000" },
+        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        { name: "포마 1부위", sub: "2K", prices: ["28,000", "-"] },
+        { name: "포마 얼굴 전체", sub: "4~6K", prices: ["68,000", "179,000"] },
+        {
+          name: "[파워] 포마 얼굴 전체",
+          sub: "8K 이상",
+          prices: ["90,000", "239,000"],
+        },
+        { name: "FX + 포마 얼굴 전체", prices: ["99,000", "259,000"] },
+        {
+          name: "[파워] FX + 포마 얼굴 전체",
+          sub: "고주파 주입 8분 + 포마 8K",
+          prices: ["170,000", "469,000"],
+        },
+        {
+          name: "FX 또는 포마 1년권",
+          sub: "얼굴 전체 · 월 1회 · 총 12회",
+          prices: ["599,000", "-"],
+        },
+      ],
+    },
+    {
+      slug: "inmode",
+      name: "인모드 FX · 포마",
+      eng: "InMode FX · Forma",
+      summary: "FX로 라인, 포마로 탄력",
+      desc: ["인모드 FX와 포마 두 가지 핸드피스로 진행하는 고주파 시술입니다."],
+      equipment: { name: "인모드", img: "/equipments/clean/inmode.webp" },
+      hidden: true,
+      first: [
+        {
+          name: "FX 1부위",
+          sub: "고주파 주입 2분 · 실제 시술 4분 이상",
+          regular: "28,000",
+          price: "9,000",
+        },
+        { name: "포마 1부위", sub: "2K", regular: "28,000", price: "9,000" },
+        {
+          name: "FX 얼굴 전체",
+          sub: "고주파 주입 6분 · 실제 시술 10분 이상",
+          regular: "68,000",
+          price: "34,000",
+        },
+        {
+          name: "포마 얼굴 전체",
+          sub: "4~5K",
+          regular: "68,000",
+          price: "34,000",
+        },
+        { name: "FX + 포마 얼굴 전체", regular: "99,000", price: "59,000" },
+      ],
+      eventHeaders: ["1회", "3회"],
+      events: [
+        {
+          group: "인모드 FX",
+          name: "FX 1부위",
+          sub: "고주파 주입 2분 · 실제 시술 4분 이상",
+          prices: ["28,000", "-"],
+        },
+        {
+          name: "FX 얼굴 전체",
+          sub: "고주파 주입 6분 · 실제 시술 10분 이상",
+          prices: ["68,000", "179,000"],
+        },
+        {
+          name: "[파워] FX 얼굴 전체",
+          sub: "고주파 주입 8분 · 실제 시술 15분 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          group: "인모드 포마",
+          name: "포마 1부위",
+          sub: "2K",
+          prices: ["28,000", "-"],
+        },
+        { name: "포마 얼굴 전체", sub: "4~6K", prices: ["68,000", "179,000"] },
+        {
+          name: "[파워] 포마 얼굴 전체",
+          sub: "8K 이상",
+          prices: ["90,000", "239,000"],
+        },
+        {
+          group: "FX + 포마",
+          name: "FX + 포마 얼굴 전체",
+          prices: ["99,000", "259,000"],
+        },
+        {
+          name: "[파워] FX + 포마 얼굴 전체",
+          sub: "FX 고주파 주입 8분 + 포마 8K 이상",
+          prices: ["170,000", "469,000"],
+        },
+        {
+          group: "1년권",
+          name: "FX 또는 포마 1년권",
+          sub: "얼굴 전체 중 택1 · 월 1회 · 총 12회",
+          prices: ["599,000", "-"],
+        },
+      ],
+    },
+    {
+      slug: "potenza-dia",
+      name: "포텐자 다이아리프팅",
+      eng: "Potenza Diamond",
+      summary: "바늘 없는 다이아 팁 고주파",
+      desc: [
+        "바늘 없이 피부 표면에 닿는 다이아 팁으로 고주파를 전달하는 리프팅입니다.",
+      ],
+      equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
+      cardImg: "/equipments/clean/potenza-dia-banner.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 포텐자 다이아리프팅 100샷",
+      first: [
+        { name: "다이아 100샷", regular: "99,000", price: "89,000" },
+        { name: "다이아 500샷", regular: "295,000", price: "270,000" },
+      ],
+      eventHeaders: ["1회"],
+      events: [
+        { name: "다이아 100샷", prices: ["99,000"] },
+        { name: "다이아 300샷", prices: ["189,000"] },
+        { name: "다이아 500샷", prices: ["295,000"] },
+        { name: "다이아 1000샷", prices: ["529,000"] },
+      ],
+    },
+    {
+      slug: "eye",
+      name: "아이올리지오",
+      eng: "Eye Oligio",
+      summary: "눈가 전용 팁 고주파 리프팅",
+      desc: ["눈가 전용 EYE 팁으로 진행하는 올리지오 시술입니다."],
+      equipment: { name: "올리지오", img: "/equipments/clean/oligio.webp" },
+      cardImg: "/equipments/clean/oligio-eye-banner.webp",
+      cardCover: true,
+      cardFirst: "[첫 시술 EVENT] 정품팁 EYE 올리지오 100샷",
+      first: [
+        {
+          name: "정품팁 EYE 올리지오 100샷",
+          regular: "120,000",
+          price: "89,000",
+        },
+        {
+          name: "정품팁 EYE 올리지오 300샷",
+          regular: "310,000",
+          price: "265,000",
+        },
+        {
+          name: "정품팁 EYE 올리지오 600샷",
+          sub: "200샷 3회 또는 300샷 2회로 나누어 사용 가능",
+          regular: "539,000",
+          price: "499,000",
+        },
+        {
+          name: "아이올리지오 300샷 + 아이PN 2cc + 다크서클 피코토닝 1000샷",
+          regular: "389,000",
+          price: "339,000",
+        },
+      ],
+      eventHeaders: ["1회"],
+      events: [
+        { name: "정품팁 EYE 올리지오 100샷", prices: ["120,000"] },
+        { name: "정품팁 EYE 올리지오 300샷", prices: ["310,000"] },
+        {
+          name: "정품팁 EYE 올리지오 600샷",
+          sub: "200샷 3회 또는 300샷 2회로 나누어 사용 가능",
+          prices: ["539,000"],
+        },
+        {
+          name: "아이올리지오 300샷 + 아이PN 2cc + 다크서클 피코토닝 1000샷",
+          prices: ["389,000"],
+        },
+      ],
+    },
+    {
+      slug: "insonic",
+      name: "인소닉 물방울리프팅",
+      eng: "Insonic",
+      summary: "통증 부담 적은 초음파 관리",
+      desc: ["초음파 진동을 이용해 피부를 관리하는 시술입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["1회", "10회"],
+      events: [
+        { name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] },
+        { name: "물방울 리프팅 24분", prices: ["100,000", "-"] },
       ],
     },
   ],

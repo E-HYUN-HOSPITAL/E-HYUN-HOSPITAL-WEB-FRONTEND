@@ -102,20 +102,28 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
         activeSection=""
         handleScroll={() => {}}
       />
-      {/* 1. 대표 배너 */}
-      <section className={styles.hero}>
-        <div className={styles.inner}>
-          <span className={styles.eyebrow}>LASER HAIR REMOVAL</span>
-          <h1>레이저 제모</h1>
-          <p className={styles.heroSub}>클라리티2 · 755nm / 1064nm 듀얼 파장</p>
-          <p className={styles.heroCopy}>
-            부위마다, 털마다
-            <br />
-            다르게 맞춥니다.
-          </p>
-          <div className={styles.heroPrice}>
-            <span>첫 시술 EVENT</span>
-            <strong>4,900원~</strong>
+      {/* 1. 대표 배너: 사진이 먼저 */}
+      <section className={styles.heroPhoto}>
+        <div className={styles.heroPhotoInner}>
+          <div className={styles.heroImg}>
+            <img src="/equipments/clean/clarity2.webp" alt="클라리티2" />
+          </div>
+          <div className={styles.heroText}>
+            <span className={styles.eyebrow}>LASER HAIR REMOVAL</span>
+            <h1>레이저 제모</h1>
+            <p className={styles.heroSub}>
+              클라리티2 · 755nm / 1064nm 듀얼 파장
+            </p>
+            <ul className={styles.hooks}>
+              <li className={styles.hookMain}>[제모 3대장 클라리티2]</li>
+              <li>냉각가스는 아끼지 않고 매번 최대로</li>
+              <li>부위마다, 털마다 다르게 맞춥니다</li>
+              <li>고객이 OK할 때까지 꼼꼼하게</li>
+            </ul>
+            <div className={styles.heroPrice}>
+              <span>첫 시술 EVENT</span>
+              <strong>4,900원~</strong>
+            </div>
           </div>
         </div>
       </section>

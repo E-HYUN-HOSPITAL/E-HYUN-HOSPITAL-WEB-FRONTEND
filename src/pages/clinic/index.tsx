@@ -7,6 +7,14 @@ import {
 } from "../../data/clinic-pages";
 import { SKIN_CATEGORIES } from "../../data/skin-procedures";
 import { HairRemovalPage } from "../../components/hairRemoval/HairRemovalPage";
+import { CategoryCardsPage } from "../../components/procedure/CategoryCardsPage";
+import { ProcedureDetailPage } from "../../components/procedure/ProcedureDetailPage";
+import { LIFTING_DETAIL } from "../../data/lifting-detail";
+
+// 카드형 목록 + 전용 상세 페이지를 쓰는 카테고리
+const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
+  lifting: LIFTING_DETAIL,
+};
 
 /** /skin/:category/:slug → 시술 상세 페이지 */
 const procedurePage = (path: string): ClinicPage | null => {
@@ -69,6 +77,26 @@ const ClinicRoute = () => {
   if (path === "/skin/hair-removal" || path.startsWith("/skin/hair-removal/")) {
     const g = path.endsWith("/men") ? "men" : "women";
     return <HairRemovalPage key={g} initial={g} />;
+  }
+
+  // 카드형 카테고리 (리프팅 …)
+  const cm = path.match(/^\/skin\/([^/]+)(?:\/([^/]+))?$/);
+  if (cm && CARD_CATEGORIES[cm[1]]) {
+    const cat = SKIN_CATEGORIES.find((c) => c.slug === cm[1]);
+    if (cat && !cm[2]) return <CategoryCardsPage cat={cat} />;
+    const proc = cat?.procedures.find((p) => p.slug === cm[2]);
+    if (proc?.linkTo)
+      return <Navigate to={`/skin/${cm[1]}/${proc.linkTo}`} replace />;
+    const detail = cm[2] ? CARD_CATEGORIES[cm[1]][cm[2]] : undefined;
+    if (cat && proc && detail)
+      return (
+        <ProcedureDetailPage
+          key={proc.slug}
+          cat={cat}
+          proc={proc}
+          detail={detail}
+        />
+      );
   }
 
   const page = CLINIC_PAGES.find((p) => p.path === path) ?? procedurePage(path);
