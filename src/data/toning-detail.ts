@@ -86,7 +86,7 @@ export const TONING_CONCERNS: {
     depth: "혈관",
     body: "늘어난 혈관과 염증이 원인입니다. 색소 토닝이 아니라 붉은기를 가라앉히는 레이저가 필요합니다.",
     picks: [
-      { label: "홍조 레이저", slug: "clarity" },
+      { label: "클라리티2 레이저", slug: "clarity" },
       { label: "제네시스토닝", slug: "laser" },
     ],
   },
@@ -169,7 +169,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
         body: "할리우드토닝으로 색소를 부수고, 제네시스로 붉은기와 재발을 관리합니다. 색소와 붉은기가 함께 있거나 기미가 자꾸 올라오는 피부에 권합니다. 4000샷 이상 진행합니다.",
       },
     ],
-    introTitle: "[레이저토닝] 피부에 맞춰 고르는 세 가지 토닝",
+    introTitle: "[레이저 미백토닝] 피부에 맞춰 고르는 세 가지 토닝",
     intro:
       "톤을 맑게 하는 할리우드토닝, 붉은기와 결을 정돈하는 제네시스토닝, 둘을 합친 듀얼토닝. 미라쥬3D 분석으로 색소와 붉은기를 확인한 뒤 맞는 토닝을 고릅니다. 피코토닝 가격도 함께 비교해 보세요.",
     notes: [VAT, FIRST],
