@@ -100,10 +100,9 @@ export const HEADER_MENU: MainMenuItem[] = [
     group: "beauty",
     children: [
       { label: "피코토닝", key: "/skin/toning/pico", type: "link" },
-      { label: "듀얼토닝", key: "/skin/toning/dual", type: "link" },
       {
-        label: "레이저토닝 (할리우드)",
-        key: "/skin/toning/hollywood",
+        label: "레이저토닝 (헐리우드 · 듀얼 · 제네시스)",
+        key: "/skin/toning/laser",
         type: "link",
       },
       {
@@ -111,7 +110,6 @@ export const HEADER_MENU: MainMenuItem[] = [
         key: "/skin/toning/spot",
         type: "link",
       },
-      { label: "제네시스토닝", key: "/skin/toning/genesis", type: "link" },
       { label: "홍조 레이저", key: "/skin/toning/clarity", type: "link" },
       {
         label: "인소닉 물방울 재생관리",

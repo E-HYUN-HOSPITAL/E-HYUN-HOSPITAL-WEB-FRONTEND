@@ -57,7 +57,7 @@ export const TONING_CONCERNS: {
     body: "자극에 예민해서 강한 레이저는 오히려 진해질 수 있습니다. 낮은 출력으로 꾸준히 옅게 만듭니다.",
     picks: [
       { label: "피코토닝", slug: "pico" },
-      { label: "듀얼토닝", slug: "dual" },
+      { label: "레이저토닝", slug: "laser" },
     ],
   },
   {
@@ -66,8 +66,8 @@ export const TONING_CONCERNS: {
     depth: "표피",
     body: "얕은 곳에 있어 반응이 빠른 색소입니다. 기미와 섞여 있으면 출력을 나눠 접근합니다.",
     picks: [
+      { label: "딱지 레이저", slug: "spot" },
       { label: "피코토닝", slug: "pico" },
-      { label: "색소 패키지", slug: "whitening" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const TONING_CONCERNS: {
     body: "늘어난 혈관과 염증이 원인입니다. 색소 토닝이 아니라 붉은기를 가라앉히는 레이저가 필요합니다.",
     picks: [
       { label: "홍조 레이저", slug: "clarity" },
-      { label: "제네시스토닝", slug: "genesis" },
+      { label: "제네시스토닝", slug: "laser" },
     ],
   },
   {
@@ -96,7 +96,7 @@ export const TONING_CONCERNS: {
     depth: "표피 · 일부 진피",
     body: "여드름 · 염증 뒤 남은 갈색 자국, 마찰 · 화장품으로 생긴 착색(리엘흑피증), 카페오레반점까지. 원인을 먼저 끊고 저자극으로 옅게 만듭니다.",
     picks: [
-      { label: "레이저토닝", slug: "hollywood" },
+      { label: "레이저토닝", slug: "laser" },
       { label: "피코토닝", slug: "pico" },
     ],
   },
@@ -106,8 +106,8 @@ export const TONING_CONCERNS: {
     depth: "피부 전체",
     body: "고르게 쌓인 멜라닌으로 칙칙해 보이는 상태. 저자극 토닝으로 전체 톤을 맑게 정리합니다.",
     picks: [
-      { label: "레이저토닝", slug: "hollywood" },
-      { label: "듀얼토닝", slug: "dual" },
+      { label: "레이저토닝", slug: "laser" },
+      { label: "색소 패키지", slug: "whitening" },
     ],
   },
 ];
@@ -141,6 +141,78 @@ export const TONING_GROUPS = [
 ];
 
 export const TONING_DETAIL: Record<string, ProcedureDetail> = {
+  laser: {
+    eyebrow: "LASER TONING",
+    heroImg: "/equipments/clean/laser-toning-card.webp",
+    heroSub: "헐리우드 스펙트라 · 클라리티2 제네시스",
+    heroCopy: ["한 번 잡으면", "오래 갑니다."],
+    hooks: [
+      "[헐리우드 토닝 · 듀얼 · 제네시스]",
+      "토닝 · PTP · Q4 모드를 피부에 맞춰",
+      "색소는 지우고, 붉은기는 가라앉히고",
+      "3000샷 이상 꼼꼼하게",
+    ],
+    highlights: [
+      {
+        tag: "HOLLYWOOD",
+        title: "할리우드토닝 — 토닝 · PTP · Q4",
+        body: "헐리우드 스펙트라의 나노초 Nd:YAG 레이저로 멜라닌을 부드럽게 분해합니다. 넓고 고르게 쏘는 토닝, 두 번 연속 조사로 자극을 줄이는 PTP, 진한 색소를 겨냥하는 Q4 모드를 피부 상태와 색소 깊이에 맞춰 골라 씁니다.",
+      },
+      {
+        tag: "GENESIS",
+        title: "제네시스토닝 — 붉은기 · 모공 · 피부결",
+        body: "1064nm 롱펄스로 진피에 부드러운 열을 쌓아 붉은기를 가라앉히고 피부결 · 모공을 정돈합니다. 헐리우드 스펙트라 또는 클라리티2로 진행합니다.",
+      },
+      {
+        tag: "DUAL",
+        title: "듀얼토닝 — 둘을 한 번에",
+        body: "할리우드토닝으로 색소를 부수고, 제네시스로 붉은기와 재발을 관리합니다. 색소와 붉은기가 함께 있거나 기미가 자꾸 올라오는 피부에 권합니다. 4000샷 이상 진행합니다.",
+      },
+    ],
+    introTitle: "[레이저토닝] 피부에 맞춰 고르는 세 가지 토닝",
+    intro:
+      "톤을 맑게 하는 할리우드토닝, 붉은기와 결을 정돈하는 제네시스토닝, 둘을 합친 듀얼토닝. 미라쥬3D 분석으로 색소와 붉은기를 확인한 뒤 맞는 토닝을 고릅니다. 피코토닝 가격도 함께 비교해 보세요.",
+    notes: [VAT, FIRST],
+    pointsTitle: "레이저토닝 포인트",
+    points: [
+      {
+        title: "토닝 · PTP · Q4",
+        body: "헐리우드 스펙트라의 세 가지 모드를 색소 깊이와 피부 민감도에 따라 바꿔 씁니다.",
+      },
+      {
+        title: "제네시스 동시 관리",
+        body: "붉은기 · 모공 · 피부결이 함께 고민이면 제네시스를 더해 듀얼로 진행합니다.",
+      },
+      {
+        title: "저자극",
+        body: "낮은 출력으로 넓게 조사해 시술 후 바로 일상생활이 가능합니다.",
+      },
+      {
+        title: "정량 샷",
+        body: "토닝 3000샷 · 듀얼 4000샷 이상, 얼굴 전체를 빈 곳 없이 시술합니다.",
+      },
+    ],
+    steps: STEPS,
+    info: info("15~30분 이내", "일상생활 바로 가능", "1~2주 간격 · 10회 권장"),
+    recommend: [
+      "칙칙한 피부톤이 고민인 분",
+      "색소와 붉은기가 함께 있는 분",
+      "기미가 자주 올라오는 분",
+      "토닝을 처음 받아 보시는 분",
+    ],
+    qna: [
+      {
+        q: "할리우드 · 듀얼 · 제네시스 중 뭘 받아야 하나요?",
+        a: "색소 위주면 할리우드토닝, 붉은기 · 모공 위주면 제네시스, 둘 다면 듀얼토닝을 권합니다. 미라쥬3D 분석 결과를 보고 함께 정합니다.",
+      },
+      {
+        q: "피코토닝과는 뭐가 다른가요?",
+        a: "레이저토닝은 나노초, 피코토닝은 피코초 레이저입니다. 피코가 색소를 더 잘게 부수고 열 자극이 적어 진한 색소 · ABNOM에 유리합니다.",
+      },
+      ...QNA_COMMON,
+    ],
+    cautions: CAUTIONS,
+  },
   pico: {
     eyebrow: "PICO TONING",
     heroSub: "피코플러스 · 피코초 레이저",
@@ -158,6 +230,7 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
         body: "기미 · 잡티 · ABNOM은 있는 깊이도, 레이저에 반응하는 방식도 다릅니다. 기미처럼 예민한 색소는 부드럽게, 진피에 있는 ABNOM은 더 집중해서. 여러 색소가 섞여 있으면 부위마다 출력과 조사 방식을 나눠 시술합니다.",
       },
     ],
+    heroImg: "/equipments/clean/pico-toning-card.webp",
     introTitle: "[피코토닝] 색소 입자를 더 잘게 부수는 토닝",
     intro:
       "1조분의 1초(피코초) 단위의 짧은 레이저로 멜라닌을 잘게 분해합니다. 나노초 토닝보다 열이 덜 퍼져 주변 피부 부담이 적고, 기미 · 잡티 · ABNOM 등 다양한 색소에 씁니다.",
@@ -198,137 +271,10 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     cautions: CAUTIONS,
   },
-  dual: {
-    eyebrow: "DUAL TONING",
-    heroSub: "레이저토닝 + 제네시스토닝",
-    heroCopy: ["색소는 지우고,", "붉은기는 가라앉히고."],
-    hooks: [
-      "[듀얼토닝]",
-      "레이저토닝 + 제네시스 한 번에",
-      "색소 제거 + 붉은기 · 재발 관리",
-      "4000샷 이상",
-    ],
-    highlights: [
-      {
-        tag: "DUAL",
-        title: "두 레이저가 맡는 일이 다릅니다",
-        body: "레이저토닝은 멜라닌 색소를 잘게 부수고, 제네시스는 진피에 부드러운 열을 전달해 붉은기를 가라앉히고 피부결을 정돈합니다. 색소와 붉은기가 함께 있는 피부, 기미가 자꾸 올라오는 피부에 권해 드립니다.",
-      },
-    ],
-    introTitle: "[듀얼토닝] 색소와 붉은기를 함께 관리하는 복합 토닝",
-    intro:
-      "헐리우드 스펙트라 레이저토닝과 제네시스를 한 번에 진행합니다. 색소 · 잡티와 함께 붉은기 · 모공 · 피부결까지 정돈합니다.",
-    notes: [VAT, FIRST],
-    pointsTitle: "듀얼토닝 포인트",
-    points: [
-      {
-        title: "레이저토닝",
-        body: "나노초 Nd:YAG 레이저로 멜라닌을 부드럽게 분해합니다.",
-      },
-      {
-        title: "제네시스",
-        body: "진피에 열을 전달해 붉은기 진정 · 피부결 · 모공을 함께 관리합니다.",
-      },
-      {
-        title: "4000샷 이상",
-        body: "두 레이저를 합쳐 4000샷 이상 시술합니다.",
-      },
-    ],
-    steps: STEPS,
-    info: info("20~30분 이내", "일상생활 바로 가능", "1~2주 간격 · 10회 권장"),
-    recommend: [
-      "색소와 붉은기가 함께 있는 분",
-      "기미가 자주 올라오는 분",
-      "톤과 피부결을 함께 정돈하고 싶은 분",
-    ],
-    qna: QNA_COMMON,
-    cautions: CAUTIONS,
-  },
-  hollywood: {
-    eyebrow: "LASER TONING",
-    heroSub: "헐리우드 스펙트라 · Nd:YAG 레이저토닝",
-    heroCopy: ["자극은 줄이고,", "톤은 맑게."],
-    hooks: [
-      "[헐리우드 스펙트라]",
-      "피부톤을 맑고 균일하게",
-      "저자극 레이저토닝",
-      "3000샷 이상",
-    ],
-    introTitle: "[할리우드토닝] 맑고 균일한 톤을 위한 저자극 토닝",
-    intro:
-      "나노초 Nd:YAG 레이저로 멜라닌을 부드럽게 분해해 피부톤을 맑고 고르게 정리합니다. 자극이 적어 처음 토닝을 받는 분, 정기적인 톤 관리에 잘 맞습니다.",
-    notes: [VAT, FIRST],
-    pointsTitle: "레이저토닝 포인트",
-    points: [
-      {
-        title: "저자극",
-        body: "낮은 출력으로 넓게 조사해 피부 부담 없이 톤을 정리합니다.",
-      },
-      {
-        title: "토닝 · PTP · Q4 모드",
-        body: "헐리우드 스펙트라의 토닝 · PTP · Q4 모드를 피부 상태와 색소 깊이에 맞춰 골라 씁니다.",
-      },
-      {
-        title: "톤 · 미백",
-        body: "칙칙한 피부톤과 옅은 색소를 고르게 밝힙니다.",
-      },
-      {
-        title: "3000샷 이상",
-        body: "얼굴 전체를 정해진 샷 수 이상 꼼꼼하게 시술합니다.",
-      },
-    ],
-    steps: STEPS,
-    info: info("15~20분 이내", "일상생활 바로 가능", "1~2주 간격 · 10회 권장"),
-    recommend: [
-      "칙칙한 피부톤이 고민인 분",
-      "토닝을 처음 받아 보시는 분",
-      "정기적으로 톤 관리를 받고 싶은 분",
-    ],
-    qna: QNA_COMMON,
-    cautions: CAUTIONS,
-  },
-  genesis: {
-    eyebrow: "GENESIS TONING",
-    heroSub: "헐리우드 스펙트라 · 클라리티2",
-    heroCopy: ["붉은기 · 모공 · 피부결,", "부드러운 열로 정돈."],
-    hooks: [
-      "[제네시스토닝]",
-      "진피층까지 부드러운 열",
-      "붉은기 · 모공 · 피부결",
-      "3000샷 이상",
-    ],
-    introTitle: "[제네시스토닝] 진피에 열을 전달하는 토닝",
-    intro:
-      "진피층에 미세한 열을 고르게 전달해 콜라겐 재생을 돕고, 붉은기 · 모공 · 잔주름 등 피부 컨디션을 전반적으로 정돈합니다.",
-    notes: [VAT, FIRST],
-    pointsTitle: "제네시스토닝 포인트",
-    points: [
-      {
-        title: "진피 열 전달",
-        body: "피부 속에 부드러운 열을 쌓아 탄력과 결을 정돈합니다.",
-      },
-      {
-        title: "붉은기 진정",
-        body: "늘어난 혈관과 염증으로 생긴 붉은기를 가라앉힙니다.",
-      },
-      {
-        title: "3000샷 이상",
-        body: "얼굴 전체를 정해진 샷 수 이상 꼼꼼하게 시술합니다.",
-      },
-    ],
-    steps: STEPS,
-    info: info("15~20분 이내", "일상생활 바로 가능", "1~2주 간격 · 10회 권장"),
-    recommend: [
-      "붉은기와 넓은 모공이 함께 고민인 분",
-      "피부결 · 피부 컨디션을 정돈하고 싶은 분",
-      "색소 토닝과 함께 받고 싶은 분",
-    ],
-    qna: QNA_COMMON,
-    cautions: CAUTIONS,
-  },
   clarity: {
     eyebrow: "REDNESS",
     heroSub: "클라리티2 · 1064nm 롱펄스",
+    heroImg: "/equipments/clean/clarity-card.webp",
     heroCopy: ["붉은기는", "색소 토닝으로 안 됩니다."],
     hooks: [
       "[홍조 레이저 · 클라리티2]",
@@ -484,7 +430,8 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
   },
   spot: {
     eyebrow: "SPOT LASER",
-    heroSub: "헐리우드 스펙트라 532nm · 피코플러스",
+    heroSub: "피코플러스 · 헐리우드 스펙트라 · 클라리티2",
+    heroImg: "/equipments/clean/spot-card.webp",
     heroCopy: ["눈에 띄는 잡티,", "콕 집어 떼어냅니다."],
     hooks: [
       "[잡티 · 주근깨 딱지 레이저]",
@@ -501,8 +448,12 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
     ],
     introTitle: "[딱지 레이저] 또렷한 잡티를 하나씩 떼어내는 시술",
     intro:
-      "532nm 파장은 표피에 있는 갈색 색소에 잘 흡수됩니다. 잡티 · 일광흑자 · 주근깨처럼 경계가 또렷한 색소를 골라 조준하고, 필요하면 피코 레이저로 더 잘게 부숩니다.",
-    notes: [VAT, "* 잡티 개수와 범위에 따라 상담 후 가격을 안내해 드립니다."],
+      "피코플러스로 잡티 · 흑자 · 주근깨처럼 경계가 또렷한 색소를 골라 조준해 잘게 부수고, 색소와 피부 상태에 따라 헐리우드 스펙트라 532nm · 클라리티2 롱펄스를 함께 씁니다.",
+    notes: [
+      VAT,
+      "* 리터치 포함: 시술 후 2~3개월 이내 리터치 포함",
+      "* 색소와 피부 상태에 따라 롱펄스 레이저를 함께 사용할 수 있습니다.",
+    ],
     pointsTitle: "딱지 레이저 포인트",
     points: [
       {

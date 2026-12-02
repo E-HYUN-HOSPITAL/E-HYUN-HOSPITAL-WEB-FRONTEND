@@ -65,7 +65,7 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
       <section className={styles.heroPhoto}>
         <div className={styles.heroPhotoInner}>
           <div
-            className={`${styles.heroImg} ${(d.heroImg ?? "").includes("banner") ? styles.heroImgCover : ""}`}
+            className={`${styles.heroImg} ${(d.heroImg ?? "").match(/banner|-card/) ? styles.heroImgCover : ""}`}
           >
             <img
               src={d.heroImg ?? proc.cardImg ?? proc.equipment?.img}
@@ -89,11 +89,10 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
               <div className={styles.heroPrice}>
                 <span>첫 시술 EVENT</span>
                 <strong>
-                  {
+                  {proc.cardPrice ??
                     [...proc.first].sort(
                       (a, b) => num(a.price) - num(b.price),
-                    )[0].price
-                  }
+                    )[0].price}
                   원~
                 </strong>
               </div>
@@ -188,11 +187,11 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
                 <tbody>
                   {rows.map((r) => [
                     r.group ? (
-                      <tr key={r.group} className={styles.groupRow}>
+                      <tr key={"g-" + r.group} className={styles.groupRow}>
                         <th colSpan={headers.length + 1}>{r.group}</th>
                       </tr>
                     ) : null,
-                    <tr key={r.name}>
+                    <tr key={r.name + (r.sub ?? "")}>
                       <th>
                         {r.name}
                         {r.sub && <small>{r.sub}</small>}
