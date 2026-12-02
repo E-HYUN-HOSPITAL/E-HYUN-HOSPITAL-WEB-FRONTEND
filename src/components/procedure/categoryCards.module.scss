@@ -447,3 +447,27 @@ $pink: #b8405a;
   font-weight: 800;
   font-size: 1.2rem;
 }
+
+@media (max-width: 600px) {
+  .concern {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 0.9rem;
+    align-items: start;
+    padding: 0.9rem;
+    > * {
+      grid-column: 2;
+    }
+    p {
+      margin: 0.4rem 0 0.6rem;
+    }
+  }
+  .concernImg,
+  .concernImgEmpty {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 92px;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}

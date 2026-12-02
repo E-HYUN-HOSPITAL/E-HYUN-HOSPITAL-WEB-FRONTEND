@@ -102,6 +102,7 @@ export const TONING_CONCERNS: {
   },
   {
     name: "미백 · 톤업",
+    img: "/skin/concern/pih.webp",
     depth: "피부 전체",
     body: "고르게 쌓인 멜라닌으로 칙칙해 보이는 상태. 저자극 토닝으로 전체 톤을 맑게 정리합니다.",
     picks: [
