@@ -37,7 +37,8 @@ export const ToningIntro = () => (
       <span className={styles.eyebrowDark}>SIGNATURE TONING</span>
       <h2 className={styles.concernTitle}>이현 시그니처 토닝</h2>
       <p className={styles.concernLead}>
-        색소부터 붉은기까지, 피부에 필요한 레이저를 골라 조합합니다.
+        한 번 잡으면 오래 갑니다. 색소부터 붉은기까지, 피부에 필요한 레이저를
+        골라 조합합니다.
       </p>
       <div className={styles.spectrum}>
         <Link to="/skin/toning/pico" className={styles.specBox}>
@@ -49,9 +50,11 @@ export const ToningIntro = () => (
           <span className={styles.specTag}>집중 케어</span>
           <strong>레이저토닝</strong>
           <div className={styles.specChips}>
-            <Link to="/skin/toning/hollywood">할리우드</Link>
-            <Link to="/skin/toning/dual">듀얼</Link>
+            <Link to="/skin/toning/hollywood">토닝</Link>
+            <Link to="/skin/toning/hollywood">PTP</Link>
+            <Link to="/skin/toning/hollywood">Q4</Link>
           </div>
+          <small>헐리우드 스펙트라</small>
         </div>
         <Link to="/skin/toning/genesis" className={styles.specBox}>
           <span className={styles.specTag}>유지 관리</span>

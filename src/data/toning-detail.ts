@@ -265,6 +265,10 @@ export const TONING_DETAIL: Record<string, ProcedureDetail> = {
         body: "낮은 출력으로 넓게 조사해 피부 부담 없이 톤을 정리합니다.",
       },
       {
+        title: "토닝 · PTP · Q4 모드",
+        body: "헐리우드 스펙트라의 토닝 · PTP · Q4 모드를 피부 상태와 색소 깊이에 맞춰 골라 씁니다.",
+      },
+      {
         title: "톤 · 미백",
         body: "칙칙한 피부톤과 옅은 색소를 고르게 밝힙니다.",
       },
