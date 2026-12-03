@@ -761,10 +761,10 @@ const carm: ClinicPage = {
   ],
 };
 
-/* ---------------- 마운자로 (면세 진료) ---------------- */
+/* ---------------- 마운자로 ---------------- */
 
 const mounjaro: ClinicPage = {
-  path: "/pain/mounjaro",
+  path: "/mounjaro",
   title: "마운자로",
   eng: "Mounjaro (Tirzepatide)",
   lead: "의사 진료 후 처방하는 GLP-1 / GIP 이중 작용 주사제입니다. 용량별 가격을 공개합니다.",
@@ -779,7 +779,7 @@ const mounjaro: ClinicPage = {
     },
     {
       type: "info",
-      title: "마운자로 가격 (면세)",
+      title: "마운자로 가격",
       items: [
         { label: "2.5mg", value: "319,000원" },
         { label: "5mg", value: "409,000원" },
@@ -1097,9 +1097,9 @@ const cancer: ClinicPage = {
 export const CLINIC_PAGES: ClinicPage[] = [
   pain,
   carm,
-  mounjaro,
   rehab,
   cancer,
+  mounjaro,
   hairRemoval,
   lifting,
   toning,
@@ -1111,6 +1111,7 @@ export const CLINIC_PAGES: ClinicPage[] = [
 
 // 예전 주소 → 새 주소 (네이버 광고·블로그 링크 유지용)
 export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
+  { from: "/pain/mounjaro", to: "/mounjaro" },
   { from: "/care/botox", to: "/skin/botox" },
   { from: "/care/skinbooster", to: "/skin/booster" },
   { from: "/care/scaling", to: "/skin/booster" },

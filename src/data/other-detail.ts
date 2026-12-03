@@ -26,7 +26,6 @@ const CARE_BASE = [
 export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
   potenza: {
     eyebrow: "POTENZA",
-    heroImg: "/equipments/clean/potenza-card.webp",
     heroSub: "포텐자 · 마이크로니들 고주파",
     heroCopy: ["모공 · 흉터 ·", "피부결을 한 번에."],
     hooks: [
@@ -388,7 +387,7 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
 /* ---------------- 보톡스 ---------------- */
 const BOTOX_NOTES = [
   VAT,
-  "* 국산 프리미엄 코어톡스 사용",
+  "* 내성 없는 프리미엄 보톡스 코어톡스 사용",
   "* MD 원장님이 직접 진료하고 시술합니다.",
 ];
 const BOTOX_STEPS = [
@@ -410,24 +409,25 @@ const BOTOX_QNA = [
   },
   {
     q: "코어톡스는 어떤 제품인가요?",
-    a: "내성 유발 단백질을 줄인 국산 프리미엄 보툴리눔 톡신입니다.",
+    a: "내성의 원인이 되는 불필요한 단백질을 없앤 프리미엄 보툴리눔 톡신입니다.",
   },
 ];
 export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
   coretox: {
     eyebrow: "CORETOX",
     heroImg: "/equipments/clean/botox-card.webp",
-    heroSub: "국산 프리미엄 코어톡스",
+    heroSub: "내성 없는 프리미엄 보톡스 · 코어톡스",
     heroCopy: ["정품 · 정량으로", "자연스럽게."],
     hooks: [
       "[코어톡스 보톡스]",
+      "내성 없는 프리미엄 보톡스",
       "MD 원장님 직접 진료 · 시술",
       "주름 · 윤곽 · 스킨보톡스 · 바디",
       "정품 · 정량 사용",
     ],
     introTitle: "[코어톡스] 주름 · 윤곽 · 스킨보톡스 · 바디",
     intro:
-      "내성 유발 단백질을 줄인 국산 프리미엄 톡신 코어톡스를 정품 · 정량으로 사용합니다. 표정 주름부터 사각턱 · 침샘 · 측두근, 피부결을 정돈하는 스킨보톡스, 승모근 · 다한증까지 한 번에 확인하세요.",
+      "내성의 원인이 되는 불필요한 단백질을 없앤 프리미엄 톡신 코어톡스를 정품 · 정량으로 사용합니다. 표정 주름부터 사각턱 · 침샘 · 측두근, 피부결을 정돈하는 스킨보톡스, 승모근 · 다한증까지 한 번에 확인하세요.",
     notes: BOTOX_NOTES,
     pointsTitle: "보톡스 포인트",
     points: [

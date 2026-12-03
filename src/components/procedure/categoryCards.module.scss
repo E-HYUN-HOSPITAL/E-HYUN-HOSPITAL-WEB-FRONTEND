@@ -506,19 +506,32 @@ $pink: #b8405a;
   }
 }
 
+.hero {
+  position: relative;
+  overflow: hidden;
+}
 .heroRow {
+  position: relative;
+  min-height: 300px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  > div {
+    position: relative;
+    z-index: 1;
+    max-width: 58%;
+  }
 }
 .heroDoc {
-  width: 220px;
-  height: 220px;
+  position: absolute;
+  top: -3rem;
+  bottom: -2.6rem;
+  right: -2rem;
+  width: 52%;
+  height: calc(100% + 5.6rem);
   object-fit: cover;
-  border-radius: 20px;
-  flex-shrink: 0;
-  box-shadow: 0 10px 30px rgba(184, 64, 90, 0.18);
+  object-position: 50% 30%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 35%);
 }
 .hero p.heroBadge {
   display: inline-block;
@@ -532,11 +545,20 @@ $pink: #b8405a;
 }
 @media (max-width: 600px) {
   .heroRow {
-    gap: 1rem;
+    min-height: 360px;
+    align-items: flex-end;
+    > div {
+      max-width: 100%;
+    }
   }
   .heroDoc {
-    width: 96px;
-    height: 96px;
-    border-radius: 14px;
+    width: 100%;
+    right: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+    opacity: 0.9;
+  }
+  .heroRow > div {
+    padding-top: 150px;
   }
 }

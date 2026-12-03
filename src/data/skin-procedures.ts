@@ -763,8 +763,6 @@ const acne: SkinCategory = {
     {
       slug: "potenza",
       name: "고민부위 집중관리 포텐자 니들 RF",
-      cardImg: "/equipments/clean/potenza-card.webp",
-      cardCover: true,
       eng: "Potenza",
       summary: "고주파 마이크로니들 · 스킨부스터 함께",
       desc: [
@@ -968,8 +966,6 @@ const booster: SkinCategory = {
       summary: "니들 RF로 길을 내고 스킨부스터를 함께",
       desc: ["포텐자 펌핑팁으로 고주파와 스킨부스터를 동시에 전달합니다."],
       equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
-      cardImg: "/equipments/clean/potenza-card.webp",
-      cardCover: true,
       linkTo: "/skin/acne/potenza",
       cardPrice: "169,000",
     },
@@ -1078,7 +1074,7 @@ const botox: SkinCategory = {
   slug: "botox",
   title: "보톡스",
   eng: "Botulinum Toxin",
-  lead: "국산 프리미엄 코어톡스. MD 원장님이 직접 진료하고 시술합니다.",
+  lead: "내성 없는 프리미엄 보톡스, 코어톡스. MD 원장님이 직접 진료하고 시술합니다.",
   procedures: [
     {
       slug: "coretox",
