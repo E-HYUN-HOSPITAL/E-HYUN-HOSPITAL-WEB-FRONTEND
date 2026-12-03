@@ -98,6 +98,21 @@ const ClinicRoute = () => {
   const cm = path.match(/^\/skin\/([^/]+)(?:\/([^/]+))?$/);
   if (cm && CARD_CATEGORIES[cm[1]]) {
     const cat = SKIN_CATEGORIES.find((c) => c.slug === cm[1]);
+    const only = cat?.procedures.filter((p) => !p.hidden) ?? [];
+    if (
+      cat &&
+      !cm[2] &&
+      only.length === 1 &&
+      CARD_CATEGORIES[cm[1]][only[0].slug]
+    )
+      return (
+        <ProcedureDetailPage
+          key={only[0].slug}
+          cat={cat}
+          proc={only[0]}
+          detail={CARD_CATEGORIES[cm[1]][only[0].slug]}
+        />
+      );
     if (cat && !cm[2])
       return (
         <CategoryCardsPage

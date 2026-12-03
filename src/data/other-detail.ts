@@ -26,19 +26,20 @@ const CARE_BASE = [
 export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
   potenza: {
     eyebrow: "POTENZA",
+    heroImg: "/equipments/clean/potenza-card.webp",
     heroSub: "포텐자 · 마이크로니들 고주파",
     heroCopy: ["모공 · 흉터 ·", "피부결을 한 번에."],
     hooks: [
       "[포텐자 + 스킨부스터]",
       "니들 고주파로 진피까지",
-      "쥬베룩 · 엑소좀 · 리쥬필업 · PN · PDRN 함께",
+      "쥬베룩 · 엑소좀 · 리쥬필업 · 리쥬PN 힐러 · PDRN 함께",
       "350샷 이상 꼼꼼하게",
     ],
     highlights: [
       {
         tag: "BOOSTER",
         title: "고주파로 길을 내고, 스킨부스터로 채웁니다",
-        body: "미세한 니들로 진피에 고주파 열을 전달해 모공 · 흉터 · 피부결을 정돈하고, 그 길을 따라 스킨부스터를 함께 넣어 재생을 돕습니다. 피부 고민에 따라 쥬베룩 · 엑소좀 · 리쥬필업 · PN · PDRN 중에서 고릅니다.",
+        body: "미세한 니들로 진피에 고주파 열을 전달해 모공 · 흉터 · 피부결을 정돈하고, 그 길을 따라 스킨부스터를 함께 넣어 재생을 돕습니다. 피부 고민에 따라 쥬베룩 · 엑소좀 · 리쥬필업 · 리쥬PN 힐러 · PDRN 중에서 고릅니다.",
       },
     ],
     introTitle: "[포텐자] 모공 · 여드름 흉터 · 피부결 관리",
@@ -48,7 +49,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
       VAT,
       FIRST,
       "* 전용 팁 비용 별도: N-25 44,000원 · CP-25(부스터) 66,000원",
-      "* 팁은 5개월까지 보관 가능합니다.",
+      "* 팁은 1인 1회용 새 팁으로 시술합니다.",
     ],
     pointsTitle: "포텐자 포인트",
     points: [
@@ -99,7 +100,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
       },
       {
         q: "스킨부스터는 뭘 골라야 하나요?",
-        a: "흉터 · 탄력은 쥬베룩, 재생 · 진정은 PN · PDRN, 피부결 · 광채는 엑소좀 · 리쥬필업을 주로 권합니다. 상담 때 함께 정합니다.",
+        a: "흉터 · 탄력은 쥬베룩, 재생 · 진정은 리쥬PN 힐러 · PDRN, 피부결 · 광채는 엑소좀 · 리쥬필업을 주로 권합니다. 상담 때 함께 정합니다.",
       },
     ],
     cautions: [
@@ -110,6 +111,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
   },
   "gold-ptt": {
     eyebrow: "GOLD PTT",
+    heroImg: "/equipments/clean/goldptt-card.webp",
     heroSub: "금나노 앰플 + 레이저 · 여드름 피지샘 관리",
     heroCopy: ["올라오는 여드름,", "피지샘부터 잡습니다."],
     hooks: [
@@ -176,6 +178,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
   },
   "pico-fraxel": {
     eyebrow: "PICO FRAXEL",
+    heroImg: "/equipments/clean/picofraxel-card.webp",
     heroSub: "피코플러스 · MLA 프락셔널 렌즈",
     heroCopy: ["다운타임은 짧게,", "흉터 · 모공은 깊게."],
     hooks: [
@@ -315,69 +318,47 @@ const BOOSTER_QNA = [
   },
 ];
 export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
-  juvelook: {
-    eyebrow: "JUVELOOK SKIN",
-    heroSub: "쥬베룩 스킨 · 콜라겐 부스터",
-    heroCopy: ["채우는 대신,", "스스로 차오르게."],
+  injection: {
+    eyebrow: "SKIN BOOSTER",
+    heroImg: "/equipments/clean/booster-card.webp",
+    heroSub: "쥬베룩 · 리쥬PN 힐러 · PDRN",
+    heroCopy: ["같은 약물,", "넣는 방법이 결과를 바꿉니다."],
     hooks: [
-      "[쥬베룩 스킨]",
-      "콜라겐 생성을 돕는 PDLLA",
-      "잔주름 · 흉터 · 피부결",
-      "자동 주입기로 고르게",
+      "[스킨부스터]",
+      "쥬베룩 · 리쥬PN 힐러 · PDRN",
+      "손주사 · 더마샤인 · 포텐자 펌핑팁 · MTS",
+      "피부 고민에 맞춰 약물과 방법을 함께 고릅니다",
     ],
-    introTitle: "[쥬베룩 스킨] 콜라겐 재생 스킨부스터",
+    highlights: [
+      {
+        tag: "DELIVERY",
+        title: "약물보다 중요한 건 '어떻게 넣느냐'",
+        body: "같은 스킨부스터라도 전달 방법에 따라 들어가는 깊이와 범위가 달라집니다.\n· 손주사: 원하는 부위 · 깊이에 원장이 직접 정확하게\n· 더마샤인프로: 자동 주입기로 정해진 양을 얼굴 전체에 고르게\n· 포텐자 펌핑팁: 니들 RF로 길을 내면서 동시에 밀어 넣어 흉터 · 모공까지\n· MTS: 미세 채널로 흡수시켜 부담 없이 관리",
+      },
+      {
+        tag: "DRUG",
+        title: "약물은 피부 고민에 맞춰",
+        body: "· 쥬베룩 스킨: 콜라겐 재생 · 잔주름 · 얕은 흉터\n· 리쥬PN 힐러: 재생 · 피부 장벽 · 얇고 예민한 피부\n· PDRN: 진정 · 회복 · 시술 후 피부 컨디션",
+      },
+    ],
+    introTitle: "[스킨부스터] 피부 속부터 차오르는 영양 공급",
     intro:
-      "PDLLA 성분이 피부 속에서 천천히 분해되며 콜라겐 생성을 돕습니다. 잔주름 · 얕은 흉터 · 탄력 저하에 권합니다.",
+      "피부 상태에 맞는 약물을 고르고, 손주사 또는 더마샤인프로로 주입합니다. 흉터 · 모공까지 함께 관리하고 싶다면 포텐자 펌핑팁 스킨부스터를 권해 드립니다.",
     notes: BOOSTER_NOTES,
-    pointsTitle: "쥬베룩 포인트",
+    pointsTitle: "스킨부스터 포인트",
     points: [
       {
-        title: "콜라겐 재생",
-        body: "시간을 두고 피부 속 콜라겐이 차오르도록 돕습니다.",
+        title: "약물 선택",
+        body: "쥬베룩 · 리쥬PN 힐러 · PDRN 중 피부 고민에 맞춰 고릅니다.",
       },
       {
-        title: "균일 주입",
-        body: "더마샤인프로로 정해진 양과 깊이를 고르게 주입합니다.",
+        title: "주입 방법 선택",
+        body: "손주사 · 더마샤인 · 포텐자 펌핑팁 · MTS 중 목적에 맞게.",
       },
-      { title: "인소닉 선택", body: "인소닉 재생관리를 더해 회복을 돕습니다." },
-    ],
-    steps: BOOSTER_STEPS,
-    info: info(
-      "20~30분 (마취 제외)",
-      "마취크림",
-      "엠보싱 1~2일",
-      "4주 간격 3회",
-    ),
-    recommend: [
-      "잔주름 · 탄력이 고민인 분",
-      "얕은 흉터 · 거친 피부결이 고민인 분",
-      "자연스러운 변화를 원하는 분",
-    ],
-    qna: BOOSTER_QNA,
-    cautions: BOOSTER_CAUTIONS,
-  },
-  pn: {
-    eyebrow: "PN BOOSTER",
-    heroSub: "PN (폴리뉴클레오티드) 스킨부스터",
-    heroCopy: ["지친 피부에", "재생의 힘을."],
-    hooks: [
-      "[PN 스킨부스터]",
-      "연어 유래 재생 성분",
-      "피부 장벽 · 탄력 · 회복",
-      "2cc · 4cc 선택",
-    ],
-    introTitle: "[PN] 피부 재생 · 장벽 회복 스킨부스터",
-    intro:
-      "연어 유래 PN 성분이 손상된 피부 조직의 재생을 돕습니다. 얇고 예민한 피부, 레이저 후 회복, 잔주름 관리에 권합니다.",
-    notes: BOOSTER_NOTES,
-    pointsTitle: "PN 포인트",
-    points: [
-      { title: "재생 · 회복", body: "손상된 피부 조직의 회복을 돕습니다." },
       {
-        title: "용량 선택",
-        body: "피부 상태에 따라 2cc 또는 4cc로 진행합니다.",
+        title: "인소닉 재생관리",
+        body: "주입 후 인소닉으로 진정 · 회복을 돕습니다.",
       },
-      { title: "균일 주입", body: "자동 주입기로 고르게 주입합니다." },
     ],
     steps: BOOSTER_STEPS,
     info: info(
@@ -387,46 +368,18 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
       "2~4주 간격 3회",
     ),
     recommend: [
-      "피부가 얇고 예민한 분",
+      "피부가 푸석하고 탄력이 떨어진 분",
+      "잔주름 · 얕은 흉터가 고민인 분",
+      "얇고 예민한 피부를 회복시키고 싶은 분",
       "레이저 후 회복을 돕고 싶은 분",
-      "잔주름 · 탄력 저하가 고민인 분",
     ],
-    qna: BOOSTER_QNA,
-    cautions: BOOSTER_CAUTIONS,
-  },
-  pdrn: {
-    eyebrow: "PDRN BOOSTER",
-    heroSub: "PDRN 스킨부스터",
-    heroCopy: ["예민한 피부,", "진정부터."],
-    hooks: [
-      "[PDRN 스킨부스터]",
-      "진정 · 회복 · 피부 컨디션",
-      "4cc (2앰플)",
-      "인소닉과 함께",
+    qna: [
+      {
+        q: "포텐자 스킨부스터와 뭐가 다른가요?",
+        a: "포텐자 펌핑팁은 니들 고주파와 함께 약물을 밀어 넣어 흉터 · 모공까지 같이 관리합니다. 손주사 · 더마샤인은 약물 자체의 재생 효과에 집중합니다.",
+      },
+      ...BOOSTER_QNA,
     ],
-    introTitle: "[PDRN] 진정 · 회복 스킨부스터",
-    intro:
-      "PDRN 성분으로 예민해진 피부를 진정시키고 컨디션 회복을 돕습니다. 붉은기 · 민감성 피부나 시술 후 회복 관리로 좋습니다.",
-    notes: BOOSTER_NOTES,
-    pointsTitle: "PDRN 포인트",
-    points: [
-      { title: "진정", body: "예민하고 붉어진 피부를 가라앉힙니다." },
-      { title: "회복", body: "시술 후 피부 회복을 돕습니다." },
-      { title: "균일 주입", body: "자동 주입기로 고르게 주입합니다." },
-    ],
-    steps: BOOSTER_STEPS,
-    info: info(
-      "20~30분 (마취 제외)",
-      "마취크림",
-      "엠보싱 1~2일",
-      "2~4주 간격 3회",
-    ),
-    recommend: [
-      "피부가 예민하고 쉽게 붉어지는 분",
-      "시술 후 회복이 필요한 분",
-      "피부 컨디션이 떨어진 분",
-    ],
-    qna: BOOSTER_QNA,
     cautions: BOOSTER_CAUTIONS,
   },
 };
@@ -460,111 +413,52 @@ const BOTOX_QNA = [
   },
 ];
 export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
-  wrinkle: {
-    eyebrow: "WRINKLE BOTOX",
-    heroSub: "코어톡스 · 표정 주름",
-    heroCopy: ["표정은 자연스럽게,", "주름은 부드럽게."],
+  coretox: {
+    eyebrow: "CORETOX",
+    heroImg: "/equipments/clean/botox-card.webp",
+    heroSub: "국산 프리미엄 코어톡스",
+    heroCopy: ["정품 · 정량으로", "자연스럽게."],
     hooks: [
-      "[주름 보톡스]",
-      "MD 원장님 직접 시술",
-      "국산 프리미엄 코어톡스",
-      "3부위 · 5부위 패키지",
+      "[코어톡스 보톡스]",
+      "MD 원장님 직접 진료 · 시술",
+      "주름 · 윤곽 · 스킨보톡스 · 바디",
+      "정품 · 정량 사용",
     ],
-    introTitle: "[주름 보톡스] 이마 · 미간 · 눈가 · 콧잔등 · 자갈턱",
+    introTitle: "[코어톡스] 주름 · 윤곽 · 스킨보톡스 · 바디",
     intro:
-      "표정 근육의 움직임을 부드럽게 해 반복되는 표정 주름을 완화합니다. 여러 부위를 함께 받으면 패키지로 더 합리적입니다.",
+      "내성 유발 단백질을 줄인 국산 프리미엄 톡신 코어톡스를 정품 · 정량으로 사용합니다. 표정 주름부터 사각턱 · 침샘 · 측두근, 피부결을 정돈하는 스킨보톡스, 승모근 · 다한증까지 한 번에 확인하세요.",
     notes: BOTOX_NOTES,
-    pointsTitle: "주름 보톡스 포인트",
+    pointsTitle: "보톡스 포인트",
     points: [
       {
         title: "MD 직접 시술",
         body: "의과 원장님이 직접 진료하고 시술합니다.",
       },
+      { title: "주름 패키지", body: "주름 3부위 99,000원 · 5부위 159,000원" },
+      {
+        title: "스킨보톡스",
+        body: "얕게 넓게 주입해 피부결 · 모공 · 유분을 정돈합니다.",
+      },
       {
         title: "자연스러운 용량",
         body: "표정이 굳지 않도록 부위별 용량을 조절합니다.",
       },
-      { title: "패키지", body: "3부위 99,000원 · 5부위 159,000원" },
     ],
     steps: BOTOX_STEPS,
-    info: info("10분 내외", "필요 시 냉각", "바로 일상생활", "3~6개월"),
+    info: info("10~20분", "필요 시 냉각", "바로 일상생활", "3~6개월"),
     recommend: [
-      "이마 · 미간 주름이 신경 쓰이는 분",
-      "눈가 잔주름이 고민인 분",
-      "턱 끝 자갈 주름이 생기는 분",
+      "이마 · 미간 · 눈가 주름이 신경 쓰이는 분",
+      "사각턱 · 침샘으로 얼굴이 넓어 보이는 분",
+      "모공 · 피부결 · 유분이 고민인 분 (스킨보톡스)",
+      "승모근 · 겨드랑이 땀이 고민인 분",
     ],
-    qna: BOTOX_QNA,
-    cautions: BOTOX_CAUTIONS,
-  },
-  contour: {
-    eyebrow: "CONTOUR BOTOX",
-    heroSub: "코어톡스 · 사각턱 · 침샘 · 측두근",
-    heroCopy: ["갸름한 라인,", "주사 한 번으로."],
-    hooks: [
-      "[윤곽 보톡스]",
-      "MD 원장님 직접 시술",
-      "사각턱 · 침샘 · 측두근",
-      "국산 프리미엄 코어톡스",
-    ],
-    introTitle: "[윤곽 보톡스] 사각턱 · 침샘 · 측두근",
-    intro:
-      "발달한 저작근 · 침샘 · 측두근의 부피를 줄여 얼굴 라인을 갸름하게 정리합니다.",
-    notes: BOTOX_NOTES,
-    pointsTitle: "윤곽 보톡스 포인트",
-    points: [
-      { title: "사각턱", body: "발달한 저작근을 줄여 턱 라인을 정리합니다." },
+    qna: [
+      ...BOTOX_QNA,
       {
-        title: "침샘",
-        body: "귀밑 · 턱라인 침샘으로 넓어 보이는 얼굴선을 정리합니다.",
-      },
-      {
-        title: "측두근",
-        body: "관자놀이 근육으로 넓어 보이는 윗얼굴을 정리합니다.",
+        q: "스킨보톡스는 일반 보톡스와 뭐가 다른가요?",
+        a: "근육이 아닌 피부 얕은 층에 소량씩 넓게 주입해 모공 · 피부결 · 유분을 정돈합니다. 이마 스킨보톡스는 눈이 무겁게 느껴지는 분께 권합니다.",
       },
     ],
-    steps: BOTOX_STEPS,
-    info: info("10분 내외", "필요 시 냉각", "바로 일상생활", "4~6개월"),
-    recommend: [
-      "사각턱이 고민인 분",
-      "귀밑 · 턱선이 넓어 보이는 분",
-      "이를 자주 악무는 분",
-    ],
-    qna: BOTOX_QNA,
-    cautions: BOTOX_CAUTIONS,
-  },
-  body: {
-    eyebrow: "BODY BOTOX",
-    heroSub: "코어톡스 · 승모근 · 다한증 · 바디",
-    heroCopy: ["어깨 라인과", "땀 고민까지."],
-    hooks: [
-      "[바디 보톡스]",
-      "MD 원장님 직접 시술",
-      "승모근 200U · 다한증 50U",
-      "바디 50U 추가 가능",
-    ],
-    introTitle: "[바디 보톡스] 승모근 · 겨드랑이 다한증 · 바디",
-    intro:
-      "발달한 승모근을 줄여 어깨 · 목 라인을 정리하고, 겨드랑이 땀샘 활동을 줄여 다한증을 관리합니다.",
-    notes: BOTOX_NOTES,
-    pointsTitle: "바디 보톡스 포인트",
-    points: [
-      {
-        title: "승모근 200U",
-        body: "어깨 · 목 라인을 길고 매끈하게 정리합니다.",
-      },
-      { title: "다한증 50U", body: "겨드랑이 땀 분비를 줄입니다." },
-      {
-        title: "추가 용량",
-        body: "부위에 따라 50U 단위로 추가할 수 있습니다.",
-      },
-    ],
-    steps: BOTOX_STEPS,
-    info: info("10~20분", "필요 시 냉각", "바로 일상생활", "4~6개월"),
-    recommend: [
-      "승모근이 발달해 어깨가 넓어 보이는 분",
-      "겨드랑이 땀이 많은 분",
-    ],
-    qna: BOTOX_QNA,
     cautions: BOTOX_CAUTIONS,
   },
 };
@@ -573,6 +467,7 @@ export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
 export const TATTOO_DETAIL: Record<string, ProcedureDetail> = {
   pico: {
     eyebrow: "TATTOO REMOVAL",
+    heroImg: "/equipments/clean/tattoo-card.webp",
     heroSub: "피코플러스 · 피코초 레이저",
     heroCopy: ["지우고 싶은 흔적,", "크기별로 공개합니다."],
     hooks: [
@@ -637,6 +532,7 @@ const CARE_STEPS = ["세안 · 피부 상태 확인", "관리 진행", "진정 �
 export const CARE_DETAIL: Record<string, ProcedureDetail> = {
   lalapeel: {
     eyebrow: "LALA PEEL",
+    heroImg: "/equipments/clean/lalapeel-card.webp",
     heroSub: "라라필 · 저자극 필링",
     heroCopy: ["벗겨내지 않고,", "매끈하게."],
     hooks: [
@@ -666,7 +562,8 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
     cautions: CARE_BASE,
   },
   basic: {
-    eyebrow: "BASIC CARE",
+    eyebrow: "AQUA PEEL",
+    heroImg: "/equipments/clean/aquapeel-card.webp",
     heroSub: "스케일링 · 아쿠아필",
     heroCopy: ["모공 속까지", "깨끗하게."],
     hooks: [
@@ -745,19 +642,19 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
     hooks: [
       "[실속 스킨케어 패키지]",
       "10회 · 회차별 다른 관리",
-      "인소닉 · 라라필 · PN 포함",
+      "인소닉 · 라라필 · 리쥬PN 힐러 포함",
       "600,000원",
     ],
     highlights: [
       {
         tag: "10회 구성",
         title: "회차별 관리 순서",
-        body: "① 인소닉 12분\n② 라라필\n③ PN 스킨부스터\n④ 크라이오\n⑤ 비타민\n⑥ 인소닉 12분\n⑦ 아쿠아필\n⑧ PN 스킨부스터\n⑨ 크라이오\n⑩ 미백이온자임",
+        body: "① 인소닉 12분\n② 라라필\n③ 리쥬PN 힐러\n④ 크라이오\n⑤ 비타민\n⑥ 인소닉 12분\n⑦ 아쿠아필\n⑧ 리쥬PN 힐러\n⑨ 크라이오\n⑩ 미백이온자임",
       },
     ],
     introTitle: "[실속 스킨케어] 회차마다 다른 관리 10회",
     intro:
-      "인소닉 2회 · 라라필 1회 · PN 스킨부스터 2회와 아쿠아필 · 비타민 · 미백이온자임 · 크라이오 관리를 회차별로 구성한 10회 패키지입니다.",
+      "인소닉 2회 · 라라필 1회 · 리쥬PN 힐러 2회와 아쿠아필 · 비타민 · 미백이온자임 · 크라이오 관리를 회차별로 구성한 10회 패키지입니다.",
     notes: [VAT, "* 회차별 구성은 피부 상태에 따라 조정될 수 있습니다."],
     pointsTitle: "패키지 포인트",
     points: [
@@ -765,7 +662,7 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
         title: "회차별 구성",
         body: "매번 다른 관리로 피부 컨디션을 고르게 끌어올립니다.",
       },
-      { title: "스킨부스터 포함", body: "PN 스킨부스터 2회가 포함됩니다." },
+      { title: "스킨부스터 포함", body: "리쥬PN 힐러 2회가 포함됩니다." },
     ],
     steps: CARE_STEPS,
     info: info(

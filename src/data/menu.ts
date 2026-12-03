@@ -125,9 +125,9 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/acne",
     group: "beauty",
     children: [
-      { label: "포텐자", key: "/skin/acne/potenza", type: "link" },
-      { label: "골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
-      { label: "피코프락셀", key: "/skin/acne/pico-fraxel", type: "link" },
+      { label: "포텐자 니들 RF", key: "/skin/acne/potenza", type: "link" },
+      { label: "여드름치료 골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
+      { label: "피코프락셀 MLA", key: "/skin/acne/pico-fraxel", type: "link" },
       { label: "여드름 필링 · 관리", key: "/skin/acne/peel", type: "link" },
       { label: "클라리티2 레이저", key: "/skin/toning/clarity", type: "link" },
     ],
@@ -138,9 +138,16 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/booster",
     group: "beauty",
     children: [
-      { label: "쥬베룩 스킨", key: "/skin/booster/juvelook", type: "link" },
-      { label: "PN 스킨부스터", key: "/skin/booster/pn", type: "link" },
-      { label: "PDRN 스킨부스터", key: "/skin/booster/pdrn", type: "link" },
+      {
+        label: "포텐자 펌핑팁 스킨부스터",
+        key: "/skin/acne/potenza",
+        type: "link",
+      },
+      {
+        label: "손주사 · 더마샤인 스킨부스터",
+        key: "/skin/booster/injection",
+        type: "link",
+      },
     ],
   },
   {
@@ -148,11 +155,7 @@ export const HEADER_MENU: MainMenuItem[] = [
     key: "botox",
     href: "/skin/botox",
     group: "beauty",
-    children: [
-      { label: "주름 보톡스", key: "/skin/botox/wrinkle", type: "link" },
-      { label: "윤곽 보톡스", key: "/skin/botox/contour", type: "link" },
-      { label: "바디 보톡스", key: "/skin/botox/body", type: "link" },
-    ],
+    children: [{ label: "코어톡스 보톡스", key: "/skin/botox", type: "link" }],
   },
   {
     label: "문신제거",
@@ -160,7 +163,7 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/tattoo",
     group: "beauty",
     children: [
-      { label: "피코 문신제거", key: "/skin/tattoo/pico", type: "link" },
+      { label: "피코플러스 문신제거", key: "/skin/tattoo", type: "link" },
     ],
   },
   {
@@ -170,12 +173,12 @@ export const HEADER_MENU: MainMenuItem[] = [
     group: "beauty",
     children: [
       {
-        label: "인소닉 물방울리프팅",
+        label: "인소닉 물방울관리",
         key: "/skin/lifting/insonic",
         type: "link",
       },
-      { label: "라라필", key: "/skin/care/lalapeel", type: "link" },
-      { label: "스케일링 · 아쿠아필", key: "/skin/care/basic", type: "link" },
+      { label: "라라필 4세대 필링", key: "/skin/care/lalapeel", type: "link" },
+      { label: "아쿠아필 · 스케일링", key: "/skin/care/basic", type: "link" },
       {
         label: "비타민 · 미백 · 크라이오",
         key: "/skin/care/whitening",
