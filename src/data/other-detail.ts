@@ -30,16 +30,17 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
     heroSub: "포텐자 · 마이크로니들 고주파",
     heroCopy: ["모공 · 흉터 ·", "피부결을 한 번에."],
     hooks: [
-      "[포텐자 + 스킨부스터]",
+      "[정품팁 포텐자]",
+      "정품 팁 · 1인 1회 새 팁 개봉",
       "니들 고주파로 진피까지",
-      "쥬베룩 · 엑소좀 · 리쥬필업 · 리쥬PN 힐러 · PDRN 함께",
+      "쥬베룩 · 엑소좀 · 리쥬필업 · PN 힐러 · PDRN 함께",
       "350샷 이상 꼼꼼하게",
     ],
     highlights: [
       {
         tag: "BOOSTER",
         title: "고주파로 길을 내고, 스킨부스터로 채웁니다",
-        body: "미세한 니들로 진피에 고주파 열을 전달해 모공 · 흉터 · 피부결을 정돈하고, 그 길을 따라 스킨부스터를 함께 넣어 재생을 돕습니다. 피부 고민에 따라 쥬베룩 · 엑소좀 · 리쥬필업 · 리쥬PN 힐러 · PDRN 중에서 고릅니다.",
+        body: "미세한 니들로 진피에 고주파 열을 전달해 모공 · 흉터 · 피부결을 정돈하고, 그 길을 따라 스킨부스터를 함께 넣어 재생을 돕습니다. 피부 고민에 따라 쥬베룩 · 엑소좀 · 리쥬필업 · PN 힐러 · PDRN 중에서 고릅니다.",
       },
     ],
     introTitle: "[포텐자] 모공 · 여드름 흉터 · 피부결 관리",
@@ -49,7 +50,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
       VAT,
       FIRST,
       "* 전용 팁 비용 별도: N-25 44,000원 · CP-25(부스터) 66,000원",
-      "* 팁은 1인 1회용 새 팁으로 시술합니다.",
+      "* 정품 팁 · 1인 1회용 새 팁으로 시술합니다.",
     ],
     pointsTitle: "포텐자 포인트",
     points: [
@@ -100,7 +101,7 @@ export const ACNE_DETAIL: Record<string, ProcedureDetail> = {
       },
       {
         q: "스킨부스터는 뭘 골라야 하나요?",
-        a: "흉터 · 탄력은 쥬베룩, 재생 · 진정은 리쥬PN 힐러 · PDRN, 피부결 · 광채는 엑소좀 · 리쥬필업을 주로 권합니다. 상담 때 함께 정합니다.",
+        a: "흉터 · 탄력은 쥬베룩, 재생 · 진정은 PN 힐러 · PDRN, 피부결 · 광채는 엑소좀 · 리쥬필업을 주로 권합니다. 상담 때 함께 정합니다.",
       },
     ],
     cautions: [
@@ -321,11 +322,11 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
   injection: {
     eyebrow: "SKIN BOOSTER",
     heroImg: "/equipments/clean/booster-card.webp",
-    heroSub: "쥬베룩 · 리쥬PN 힐러 · PDRN",
+    heroSub: "쥬베룩 · PN 힐러 · PDRN",
     heroCopy: ["같은 약물,", "넣는 방법이 결과를 바꿉니다."],
     hooks: [
       "[스킨부스터]",
-      "쥬베룩 · 리쥬PN 힐러 · PDRN",
+      "쥬베룩 · PN 힐러 · PDRN",
       "손주사 · 더마샤인 · 포텐자 펌핑팁 · MTS",
       "피부 고민에 맞춰 약물과 방법을 함께 고릅니다",
     ],
@@ -338,7 +339,7 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
       {
         tag: "DRUG",
         title: "약물은 피부 고민에 맞춰",
-        body: "· 쥬베룩 스킨: 콜라겐 재생 · 잔주름 · 얕은 흉터\n· 리쥬PN 힐러: 재생 · 피부 장벽 · 얇고 예민한 피부\n· PDRN: 진정 · 회복 · 시술 후 피부 컨디션",
+        body: "· 쥬베룩 스킨: 콜라겐 재생 · 잔주름 · 얕은 흉터\n· PN 힐러: 재생 · 피부 장벽 · 얇고 예민한 피부\n· PDRN: 진정 · 회복 · 시술 후 피부 컨디션",
       },
     ],
     introTitle: "[스킨부스터] 피부 속부터 차오르는 영양 공급",
@@ -349,7 +350,7 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
     points: [
       {
         title: "약물 선택",
-        body: "쥬베룩 · 리쥬PN 힐러 · PDRN 중 피부 고민에 맞춰 고릅니다.",
+        body: "쥬베룩 · PN 힐러 · PDRN 중 피부 고민에 맞춰 고릅니다.",
       },
       {
         title: "주입 방법 선택",
@@ -475,6 +476,14 @@ export const TATTOO_DETAIL: Record<string, ProcedureDetail> = {
       "피코초 레이저로 잉크를 잘게",
       "크기별 가격 공개",
       "5회 · 10회 패키지",
+    ],
+    highlights: [
+      {
+        tag: "REAL CASE",
+        title: "피코플러스 문신제거 3회 후",
+        body: "본원에서 피코플러스로 3회 시술한 실제 사례입니다. 사진 게재에 동의를 받았으며, 보정하지 않은 원본입니다. 문신의 색 · 깊이 · 피부 상태에 따라 결과와 필요 횟수는 사람마다 다르고, 시술 후 붉은기 · 붓기 · 딱지 · 일시적 색소 변화가 생길 수 있습니다.",
+        imgs: ["/equipments/clean/tattoo-before-after.webp"],
+      },
     ],
     introTitle: "[피코 문신제거] 잉크 입자를 잘게 부숴 몸이 배출하게",
     intro:
@@ -642,19 +651,19 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
     hooks: [
       "[실속 스킨케어 패키지]",
       "10회 · 회차별 다른 관리",
-      "인소닉 · 라라필 · 리쥬PN 힐러 포함",
+      "인소닉 · 라라필 · PN 힐러 포함",
       "600,000원",
     ],
     highlights: [
       {
         tag: "10회 구성",
         title: "회차별 관리 순서",
-        body: "① 인소닉 12분\n② 라라필\n③ 리쥬PN 힐러\n④ 크라이오\n⑤ 비타민\n⑥ 인소닉 12분\n⑦ 아쿠아필\n⑧ 리쥬PN 힐러\n⑨ 크라이오\n⑩ 미백이온자임",
+        body: "① 인소닉 12분\n② 라라필\n③ PN 힐러\n④ 크라이오\n⑤ 비타민\n⑥ 인소닉 12분\n⑦ 아쿠아필\n⑧ PN 힐러\n⑨ 크라이오\n⑩ 미백이온자임",
       },
     ],
     introTitle: "[실속 스킨케어] 회차마다 다른 관리 10회",
     intro:
-      "인소닉 2회 · 라라필 1회 · 리쥬PN 힐러 2회와 아쿠아필 · 비타민 · 미백이온자임 · 크라이오 관리를 회차별로 구성한 10회 패키지입니다.",
+      "인소닉 2회 · 라라필 1회 · PN 힐러 2회와 아쿠아필 · 비타민 · 미백이온자임 · 크라이오 관리를 회차별로 구성한 10회 패키지입니다.",
     notes: [VAT, "* 회차별 구성은 피부 상태에 따라 조정될 수 있습니다."],
     pointsTitle: "패키지 포인트",
     points: [
@@ -662,7 +671,7 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
         title: "회차별 구성",
         body: "매번 다른 관리로 피부 컨디션을 고르게 끌어올립니다.",
       },
-      { title: "스킨부스터 포함", body: "리쥬PN 힐러 2회가 포함됩니다." },
+      { title: "스킨부스터 포함", body: "PN 힐러 2회가 포함됩니다." },
     ],
     steps: CARE_STEPS,
     info: info(

@@ -94,10 +94,20 @@ export const CategoryCardsPage = ({
         handleScroll={() => {}}
       />
       <section className={styles.hero}>
-        <div className={styles.inner}>
-          <span className={styles.eyebrow}>{cat.eng.toUpperCase()}</span>
-          <h1>{cat.title}</h1>
-          <p>{cat.lead}</p>
+        <div className={`${styles.inner} ${styles.heroRow}`}>
+          <div>
+            <span className={styles.eyebrow}>{cat.eng.toUpperCase()}</span>
+            <h1>{cat.title}</h1>
+            <p>{cat.lead}</p>
+            <p className={styles.heroBadge}>
+              모든 시술 가격 공개
+            </p>
+          </div>
+          <img
+            className={styles.heroDoc}
+            src="/equipments/clean/doctor-laser.webp"
+            alt="이현한방병원 원장 레이저 시술"
+          />
         </div>
       </section>
 

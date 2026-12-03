@@ -35,6 +35,7 @@ export const HEADER_MENU: MainMenuItem[] = [
     children: [
       { label: "초음파 통증 진료", key: "/pain", type: "link" },
       { label: "C-arm 신경차단술", key: "/pain/c-arm", type: "link" },
+      { label: "마운자로 (면세)", key: "/pain/mounjaro", type: "link" },
     ],
   },
   {
@@ -200,6 +201,7 @@ export const MOBILE_MENU: { title: string; items: SubMenuItem[] }[] = [
     items: [
       { label: "초음파 통증 진료", key: "/pain", type: "link" },
       { label: "C-arm 신경차단술", key: "/pain/c-arm", type: "link" },
+      { label: "마운자로 (면세)", key: "/pain/mounjaro", type: "link" },
       { label: "입원재활", key: "/rehab", type: "link" },
       { label: "암 면역 클리닉", key: "/cancer", type: "link" },
     ],

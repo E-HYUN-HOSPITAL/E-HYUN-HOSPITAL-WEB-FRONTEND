@@ -769,10 +769,10 @@ const acne: SkinCategory = {
       summary: "고주파 마이크로니들 · 스킨부스터 함께",
       desc: [
         "미세한 바늘(마이크로니들)로 피부 속에 고주파 에너지를 전달하는 장비입니다.",
-        "펌핑팁을 사용하면 쥬베룩·엑소좀·리쥬필업·PDRN·리쥬PN 힐러 등 스킨부스터를 함께 주입할 수 있습니다.",
+        "펌핑팁을 사용하면 쥬베룩·엑소좀·리쥬필업·PDRN·PN 힐러 등 스킨부스터를 함께 주입할 수 있습니다.",
         "모든 구성에 크라이오 + LED + 시트팩 관리가 포함됩니다.",
       ],
-      cardFirst: "[첫 시술 EVENT] 포텐자 350샷 + 모델링팩",
+      cardFirst: "[정품팁] 첫 시술 EVENT 포텐자 350샷",
       equipment: { name: "포텐자", img: "/equipments/clean/potenza.webp" },
       first: [
         {
@@ -806,7 +806,7 @@ const acne: SkinCategory = {
           price: "169,000",
         },
         {
-          name: "포텐자 350샷 + 리쥬PN 힐러 2cc",
+          name: "포텐자 350샷 + PN 힐러 2cc",
           sub: "펌핑팁",
           regular: "219,000",
           price: "179,000",
@@ -843,7 +843,7 @@ const acne: SkinCategory = {
           prices: ["209,000", "559,000"],
         },
         {
-          name: "포텐자 350샷 이상 + 리쥬PN 힐러 2cc",
+          name: "포텐자 350샷 이상 + PN 힐러 2cc",
           sub: "펌핑팁 + 크라이오 · LED · 시트팩",
           prices: ["219,000", "589,000"],
         },
@@ -976,8 +976,8 @@ const booster: SkinCategory = {
     {
       slug: "injection",
       name: "손주사 · 더마샤인 스킨부스터",
-      eng: "Juvelook · Rejuran PN · PDRN",
-      summary: "쥬베룩 · 리쥬PN 힐러 · PDRN",
+      eng: "Juvelook · PN Healer · PDRN",
+      summary: "쥬베룩 · PN 힐러 · PDRN",
       desc: [
         "원하는 깊이에 손주사로, 또는 더마샤인프로로 정해진 양을 고르게 주입합니다.",
       ],
@@ -1000,22 +1000,22 @@ const booster: SkinCategory = {
           prices: ["179,000", "499,000"],
         },
         {
-          group: "리쥬PN 힐러",
-          name: "리쥬PN 힐러 2cc",
+          group: "PN 힐러",
+          name: "PN 힐러 2cc",
           sub: "1앰플",
           prices: ["90,000", "239,000"],
         },
         {
-          name: "리쥬PN 힐러 2cc + 인소닉 재생관리",
+          name: "PN 힐러 2cc + 인소닉 재생관리",
           prices: ["149,000", "409,000"],
         },
         {
-          name: "리쥬PN 힐러 4cc",
+          name: "PN 힐러 4cc",
           sub: "2앰플",
           prices: ["130,000", "359,000"],
         },
         {
-          name: "리쥬PN 힐러 4cc + 인소닉 재생관리",
+          name: "PN 힐러 4cc + 인소닉 재생관리",
           prices: ["189,000", "529,000"],
         },
         {
@@ -1269,7 +1269,7 @@ const care: SkinCategory = {
       eng: "Skin Care Package",
       summary: "10회 · 회차별 다른 관리",
       desc: [
-        "인소닉 · 라라필 · 리쥬PN 힐러와 관리를 회차별로 구성한 10회 패키지입니다.",
+        "인소닉 · 라라필 · PN 힐러와 관리를 회차별로 구성한 10회 패키지입니다.",
       ],
       equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
       eventHeaders: ["10회"],

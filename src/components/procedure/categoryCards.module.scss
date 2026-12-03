@@ -505,3 +505,38 @@ $pink: #b8405a;
     font-weight: 800;
   }
 }
+
+.heroRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.heroDoc {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 30px rgba(184, 64, 90, 0.18);
+}
+.hero p.heroBadge {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #fff;
+  color: #b8405a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+@media (max-width: 600px) {
+  .heroRow {
+    gap: 1rem;
+  }
+  .heroDoc {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+  }
+}
