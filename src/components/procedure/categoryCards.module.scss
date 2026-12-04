@@ -562,3 +562,27 @@ $pink: #b8405a;
     padding-top: 150px;
   }
 }
+
+.heroFullRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.heroFullImg {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+}
+@media (max-width: 760px) {
+  .heroFullRow {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .heroFullImg {
+    order: -1;
+    border-radius: 0;
+    width: calc(100% + 2.5rem);
+    margin: -2rem -1.25rem 0;
+  }
+}

@@ -94,14 +94,20 @@ export const CategoryCardsPage = ({
         handleScroll={() => {}}
       />
       <section className={styles.hero}>
-        <div className={`${styles.inner} ${cat.heroImg ? styles.heroRow : ""}`}>
+        <div
+          className={`${styles.inner} ${cat.heroImg ? (cat.heroFull ? styles.heroFullRow : styles.heroRow) : ""}`}
+        >
           <div>
             <span className={styles.eyebrow}>{cat.eng.toUpperCase()}</span>
             <h1>{cat.title}</h1>
             <p>{cat.lead}</p>
           </div>
           {cat.heroImg && (
-            <img className={styles.heroDoc} src={cat.heroImg} alt={cat.title} />
+            <img
+              className={cat.heroFull ? styles.heroFullImg : styles.heroDoc}
+              src={cat.heroImg}
+              alt={cat.title}
+            />
           )}
         </div>
       </section>

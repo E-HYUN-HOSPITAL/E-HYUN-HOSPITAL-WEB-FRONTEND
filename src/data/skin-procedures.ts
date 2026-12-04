@@ -58,6 +58,8 @@ export type SkinCategory = {
   lead: string;
   /** 카테고리 첫 화면 오른쪽 큰 사진 */
   heroImg?: string;
+  /** 상단 사진을 자르지 않고 통째로 보여줌 */
+  heroFull?: boolean;
   procedures: SkinProcedure[];
 };
 
@@ -178,6 +180,7 @@ const hair: SkinCategory = {
 const lifting: SkinCategory = {
   slug: "lifting",
   heroImg: "/equipments/clean/lifting-hero.webp",
+  heroFull: true,
   title: "리프팅",
   eng: "Lifting",
   lead: "처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
@@ -930,7 +933,8 @@ const acne: SkinCategory = {
       eng: "Acne Peel & Care",
       summary: "트라바필 · 제스너필링 · 재생스케일링",
       desc: [],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      equipment: { name: "피부관리", img: "/equipments/clean/care-face.webp" },
+      cardCover: true,
       linkTo: "/skin/care/peel",
       cardPrice: "60,000",
     },
