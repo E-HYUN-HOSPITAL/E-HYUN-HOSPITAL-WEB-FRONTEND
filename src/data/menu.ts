@@ -58,6 +58,13 @@ export const HEADER_MENU: MainMenuItem[] = [
     children: [{ label: "암 면역 클리닉", key: "/cancer", type: "link" }],
   },
   {
+    label: "마운자로",
+    key: "mounjaro",
+    href: "/mounjaro",
+    group: "clinic",
+    children: [{ label: "마운자로", key: "/mounjaro", type: "link" }],
+  },
+  {
     label: "제모",
     key: "hair",
     href: "/skin/hair-removal",
@@ -125,14 +132,11 @@ export const HEADER_MENU: MainMenuItem[] = [
     href: "/skin/acne",
     group: "beauty",
     children: [
-      { label: "포텐자", key: "/skin/acne/potenza", type: "link" },
-      {
-        label: "클라리티2 (홍조·여드름)",
-        key: "/skin/acne/clarity2",
-        type: "link",
-      },
-      { label: "골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
-      { label: "피코프락셀", key: "/skin/acne/pico-fraxel", type: "link" },
+      { label: "포텐자 니들 RF", key: "/skin/acne/potenza", type: "link" },
+      { label: "여드름치료 골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
+      { label: "피코프락셀 MLA", key: "/skin/acne/pico-fraxel", type: "link" },
+      { label: "클라리티2 레이저", key: "/skin/toning/clarity", type: "link" },
+      { label: "여드름 필링 · 관리", key: "/skin/care/peel", type: "link" },
     ],
   },
   {
@@ -142,11 +146,15 @@ export const HEADER_MENU: MainMenuItem[] = [
     group: "beauty",
     children: [
       {
-        label: "쥬베룩 · PN · PDRN",
-        key: "/skin/booster/booster",
+        label: "포텐자 펌핑팁 스킨부스터",
+        key: "/skin/acne/potenza",
         type: "link",
       },
-      { label: "메디컬 스킨케어", key: "/skin/booster/skincare", type: "link" },
+      {
+        label: "손주사 · 더마샤인 스킨부스터",
+        key: "/skin/booster/injection",
+        type: "link",
+      },
     ],
   },
   {
@@ -154,14 +162,42 @@ export const HEADER_MENU: MainMenuItem[] = [
     key: "botox",
     href: "/skin/botox",
     group: "beauty",
-    children: [{ label: "보톡스", key: "/skin/botox", type: "link" }],
+    children: [{ label: "코어톡스 보톡스", key: "/skin/botox", type: "link" }],
   },
   {
     label: "문신제거",
     key: "tattoo",
     href: "/skin/tattoo",
     group: "beauty",
-    children: [{ label: "문신제거", key: "/skin/tattoo", type: "link" }],
+    children: [
+      { label: "피코플러스 문신제거", key: "/skin/tattoo", type: "link" },
+    ],
+  },
+  {
+    label: "피부관리",
+    key: "care",
+    href: "/skin/care",
+    group: "beauty",
+    children: [
+      { label: "아쿠아필 · 스케일링", key: "/skin/care/basic", type: "link" },
+      { label: "라라필 4세대 필링", key: "/skin/care/lalapeel", type: "link" },
+      { label: "여드름 필링 · 관리", key: "/skin/care/peel", type: "link" },
+      {
+        label: "인소닉 물방울관리",
+        key: "/skin/lifting/insonic",
+        type: "link",
+      },
+      {
+        label: "실속 스킨케어 패키지",
+        key: "/skin/care/package",
+        type: "link",
+      },
+      {
+        label: "비타민 · 미백 · 크라이오",
+        key: "/skin/care/whitening",
+        type: "link",
+      },
+    ],
   },
 ];
 
@@ -174,6 +210,7 @@ export const MOBILE_MENU: { title: string; items: SubMenuItem[] }[] = [
       { label: "C-arm 신경차단술", key: "/pain/c-arm", type: "link" },
       { label: "입원재활", key: "/rehab", type: "link" },
       { label: "암 면역 클리닉", key: "/cancer", type: "link" },
+      { label: "마운자로", key: "/mounjaro", type: "link" },
     ],
   },
   {
@@ -182,10 +219,11 @@ export const MOBILE_MENU: { title: string; items: SubMenuItem[] }[] = [
       { label: "제모", key: "/skin/hair-removal", type: "link" },
       { label: "리프팅", key: "/skin/lifting", type: "link" },
       { label: "미백·기미·홍조·잡티", key: "/skin/toning", type: "link" },
-      { label: "홍조·여드름·모공·흉터", key: "/skin/acne", type: "link" },
+      { label: "여드름·모공·흉터", key: "/skin/acne", type: "link" },
       { label: "스킨부스터", key: "/skin/booster", type: "link" },
       { label: "보톡스", key: "/skin/botox", type: "link" },
       { label: "문신제거", key: "/skin/tattoo", type: "link" },
+      { label: "피부관리", key: "/skin/care", type: "link" },
     ],
   },
   {

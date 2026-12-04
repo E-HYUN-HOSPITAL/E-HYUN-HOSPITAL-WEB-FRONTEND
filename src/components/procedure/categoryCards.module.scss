@@ -77,6 +77,7 @@ $pink: #b8405a;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  position: relative;
   img {
     width: 80%;
     height: 82%;
@@ -479,4 +480,109 @@ $pink: #b8405a;
   margin: 0 0 1rem;
   border-radius: 14px;
   background: #fff;
+}
+
+.thumbText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, #b8405a, #d77a8c);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  small {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  strong {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.heroRow {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  > div {
+    position: relative;
+    z-index: 1;
+    max-width: 58%;
+  }
+}
+.heroDoc {
+  position: absolute;
+  top: -3rem;
+  bottom: -2.6rem;
+  right: -2rem;
+  width: 52%;
+  height: calc(100% + 5.6rem);
+  object-fit: cover;
+  object-position: 50% 30%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+}
+.hero p.heroBadge {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #fff;
+  color: #b8405a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+@media (max-width: 600px) {
+  .heroRow {
+    min-height: 360px;
+    align-items: flex-end;
+    > div {
+      max-width: 100%;
+    }
+  }
+  .heroDoc {
+    width: 100%;
+    right: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+    opacity: 0.9;
+  }
+  .heroRow > div {
+    padding-top: 150px;
+  }
+}
+
+.heroFullRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.heroFullImg {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+}
+@media (max-width: 760px) {
+  .heroFullRow {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .heroFullImg {
+    order: -1;
+    border-radius: 0;
+    width: calc(100% + 2.5rem);
+    margin: -2rem -1.25rem 0;
+  }
 }

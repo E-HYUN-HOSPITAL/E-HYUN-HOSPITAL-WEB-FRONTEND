@@ -761,6 +761,76 @@ const carm: ClinicPage = {
   ],
 };
 
+/* ---------------- 마운자로 ---------------- */
+
+const mounjaro: ClinicPage = {
+  path: "/mounjaro",
+  title: "마운자로",
+  eng: "Mounjaro (Tirzepatide)",
+  lead: "의사 진료 후 처방하는 GLP-1 / GIP 이중 작용 주사제입니다. 용량별 가격을 공개합니다.",
+  mdNote: "[MD 원장님이 진료 후 처방합니다]",
+  heroImage: "/clinic/lobby.webp",
+  blocks: [
+    {
+      type: "image",
+      title: "용량별 가격",
+      src: "/clinic/mounjaro.webp",
+      alt: "마운자로 용량별 가격",
+    },
+    {
+      type: "info",
+      title: "마운자로 가격",
+      items: [
+        { label: "2.5mg", value: "319,000원" },
+        { label: "5mg", value: "409,000원" },
+        { label: "7.5mg", value: "559,000원" },
+        { label: "10mg", value: "559,000원" },
+      ],
+    },
+    {
+      type: "feature",
+      eyebrow: "IV PACKAGE",
+      title: "대사활동을 높여주는 수액 패키지",
+      body: [
+        "L-아르기닌 · L-카르니틴 · 비타민B군 · 비타민C · 전해질로 구성한 수액입니다.",
+        "1회 8만원 · 1회 x 4주 30만원",
+        "개인의 상태에 따라 구성 및 용량은 조정될 수 있습니다.",
+      ],
+      img: "/clinic/mounjaro-iv.webp",
+      imgAlt: "수액 패키지",
+    },
+    {
+      type: "steps",
+      title: "진료 과정",
+      items: [
+        {
+          title: "진료 · 상담",
+          desc: "키 · 체중 · 복용 중인 약 · 병력을 확인하고 처방 가능 여부를 판단합니다.",
+        },
+        {
+          title: "처방 · 사용법 안내",
+          desc: "용량과 주사 방법, 주의사항을 자세히 안내합니다.",
+        },
+        {
+          title: "경과 확인",
+          desc: "증량 시점과 부작용 여부를 진료로 확인합니다.",
+        },
+      ],
+    },
+    {
+      type: "list",
+      title: "주의사항 · 부작용",
+      items: [
+        "전문의약품으로, 의사 진료 후 처방이 가능한 경우에만 사용할 수 있습니다.",
+        "메스꺼움 · 구토 · 설사 · 변비 · 복부 불편감 등이 생길 수 있으며 대부분 용량을 올리는 초기에 나타납니다.",
+        "갑상선 수질암 · 다발성 내분비 종양 병력(본인 · 가족), 췌장염 병력, 임신 · 수유 중에는 사용할 수 없습니다.",
+        "복용 중인 약(특히 당뇨약 · 경구 피임약)이 있으면 진료 시 꼭 알려 주세요.",
+        "효과와 반응은 개인에 따라 다를 수 있습니다.",
+      ],
+    },
+  ],
+};
+
 /* ---------------- 입원재활 ---------------- */
 
 const rehab: ClinicPage = {
@@ -1029,6 +1099,7 @@ export const CLINIC_PAGES: ClinicPage[] = [
   carm,
   rehab,
   cancer,
+  mounjaro,
   hairRemoval,
   lifting,
   toning,
@@ -1040,6 +1111,7 @@ export const CLINIC_PAGES: ClinicPage[] = [
 
 // 예전 주소 → 새 주소 (네이버 광고·블로그 링크 유지용)
 export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
+  { from: "/pain/mounjaro", to: "/mounjaro" },
   { from: "/care/botox", to: "/skin/botox" },
   { from: "/care/skinbooster", to: "/skin/booster" },
   { from: "/care/scaling", to: "/skin/booster" },

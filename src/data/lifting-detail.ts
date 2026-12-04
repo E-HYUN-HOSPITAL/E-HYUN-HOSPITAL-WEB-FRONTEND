@@ -7,7 +7,18 @@ export type ProcedureDetail = {
   /** 배너 아래 후킹 문구 */
   hooks?: string[];
   /** 사진이 들어가는 강조 블록 */
-  highlights?: { tag?: string; title: string; body: string; imgs?: string[] }[];
+  highlights?: {
+    tag?: string;
+    title: string;
+    body: string;
+    imgs?: string[];
+    /** 사진 바로 밑 작은 글씨 */
+    caption?: string;
+    /** 가격표보다 먼저 보여줄지 */
+    beforePrice?: boolean;
+    /** 주의사항 바로 위에 보여줄지 */
+    beforeCautions?: boolean;
+  }[];
   eyebrow: string;
   heroSub: string;
   heroCopy: string[]; // 줄 단위

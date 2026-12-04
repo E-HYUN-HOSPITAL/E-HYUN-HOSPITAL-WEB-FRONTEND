@@ -50,11 +50,22 @@ export const CategoryCardsPage = ({
     return (
       <Link
         key={p.slug}
-        to={`/skin/${cat.slug}/${p.linkTo ?? p.slug}`}
+        to={
+          p.linkTo?.startsWith("/")
+            ? p.linkTo
+            : `/skin/${cat.slug}/${p.linkTo ?? p.slug}`
+        }
         className={styles.card}
       >
         <div className={`${styles.thumb} ${p.cardCover ? styles.cover : ""}`}>
-          <img src={p.cardImg ?? p.equipment?.img} alt={p.name} />
+          {p.cardImg || p.equipment?.img ? (
+            <img src={p.cardImg ?? p.equipment?.img} alt={p.name} />
+          ) : (
+            <div className={styles.thumbText}>
+              <small>{p.eng}</small>
+              <strong>{p.name}</strong>
+            </div>
+          )}
         </div>
         <div className={styles.body}>
           <span className={styles.cat}>{cat.title}</span>
@@ -83,10 +94,21 @@ export const CategoryCardsPage = ({
         handleScroll={() => {}}
       />
       <section className={styles.hero}>
-        <div className={styles.inner}>
-          <span className={styles.eyebrow}>{cat.eng.toUpperCase()}</span>
-          <h1>{cat.title}</h1>
-          <p>{cat.lead}</p>
+        <div
+          className={`${styles.inner} ${cat.heroImg ? (cat.heroFull ? styles.heroFullRow : styles.heroRow) : ""}`}
+        >
+          <div>
+            <span className={styles.eyebrow}>{cat.eng.toUpperCase()}</span>
+            <h1>{cat.title}</h1>
+            <p>{cat.lead}</p>
+          </div>
+          {cat.heroImg && (
+            <img
+              className={cat.heroFull ? styles.heroFullImg : styles.heroDoc}
+              src={cat.heroImg}
+              alt={cat.title}
+            />
+          )}
         </div>
       </section>
 

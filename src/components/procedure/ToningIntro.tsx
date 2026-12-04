@@ -22,9 +22,9 @@ export const ToningIntro = () => (
           </h2>
           <p className={styles.concernLead}>
             미라쥬3D로 얼굴 전체를 촬영해 <b>색소 분포</b>, 아직 겉으로 올라오지
-            않은 <b>잠재 색소(UV)</b>, <b>붉은기 · 혈관(증강 레드)</b>을 따로 나눠
-            봅니다. 색소가 어느 깊이에, 어디에 몰려 있는지 확인한 뒤 레이저와
-            출력을 정합니다.
+            않은 <b>잠재 색소(UV)</b>, <b>붉은기 · 혈관(증강 레드)</b>을 따로
+            나눠 봅니다. 색소가 어느 깊이에, 어디에 몰려 있는지 확인한 뒤
+            레이저와 출력을 정합니다.
           </p>
           <ul className={styles.analysisList}>
             <li>색소 분석: 기미 · 잡티 · ABNOM 분포</li>

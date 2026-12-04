@@ -106,7 +106,7 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
       <section className={styles.heroPhoto}>
         <div className={styles.heroPhotoInner}>
           <div className={styles.heroImg}>
-            <img src="/equipments/clean/clarity2.webp" alt="클라리티2" />
+            <img src="/equipments/clean/hair-hero.webp" alt="클라리티2 레이저 제모" className={styles.heroCover} />
           </div>
           <div className={styles.heroText}>
             <span className={styles.eyebrow}>LASER HAIR REMOVAL</span>
