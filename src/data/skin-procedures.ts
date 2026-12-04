@@ -56,6 +56,8 @@ export type SkinCategory = {
   title: string;
   eng: string;
   lead: string;
+  /** 카테고리 첫 화면 오른쪽 큰 사진 */
+  heroImg?: string;
   procedures: SkinProcedure[];
 };
 
@@ -175,6 +177,7 @@ const hair: SkinCategory = {
 /* ---------------- 리프팅 ---------------- */
 const lifting: SkinCategory = {
   slug: "lifting",
+  heroImg: "/equipments/clean/lifting-hero.webp",
   title: "리프팅",
   eng: "Lifting",
   lead: "처짐의 위치와 피부 두께에 맞춰 장비를 고릅니다.",
@@ -482,6 +485,7 @@ const toningDesc = (d: string): string[] => [
 ];
 const toning: SkinCategory = {
   slug: "toning",
+  heroImg: "/equipments/clean/doctor-laser.webp",
   title: "미백·기미·홍조·잡티",
   eng: "Pigment · Toning",
   lead: "색소는 깊이에 따라 치료가 달라집니다. 분석 후 맞춤 토닝을 고릅니다.",
@@ -905,22 +909,10 @@ const acne: SkinCategory = {
       name: "여드름 필링 · 관리",
       eng: "Acne Peel & Care",
       summary: "트라바필 · 제스너필링 · 재생스케일링",
-      desc: ["염증 여드름과 각질 · 피지를 정리하는 필링과 관리입니다."],
+      desc: [],
       equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
-      eventHeaders: ["가격"],
-      events: [
-        { group: "1회", name: "트라바필", prices: ["120,000"] },
-        { name: "제스너필링", prices: ["60,000"] },
-        {
-          name: "재생스케일링",
-          sub: "제스너필링 + 인소닉 12분",
-          prices: ["70,000"],
-        },
-        { group: "패키지", name: "트러블 기본관리 5회", prices: ["200,000"] },
-        { name: "제스너필링 5회", prices: ["250,000"] },
-        { name: "불끄기A 6회", prices: ["500,000"] },
-        { name: "올인원A 8회", best: true, prices: ["900,000"] },
-      ],
+      linkTo: "/skin/care/peel",
+      cardPrice: "60,000",
     },
     {
       slug: "clarity",
@@ -955,6 +947,7 @@ const acne: SkinCategory = {
 };
 const booster: SkinCategory = {
   slug: "booster",
+  heroImg: "/equipments/clean/booster-hero.webp",
   title: "스킨부스터",
   eng: "Skin Booster",
   lead: "같은 약물이라도 넣는 방법이 다릅니다. 포텐자 펌핑팁, 손주사, 더마샤인 중 피부에 맞게 고릅니다.",
@@ -1203,17 +1196,18 @@ const care: SkinCategory = {
   lead: "시술 전후, 또는 단독으로 받는 메디컬 스킨케어.",
   procedures: [
     {
-      slug: "insonic",
-      name: "고밀도 초음파관리 12분 꽉 채운 인소닉 물방울관리",
-      eng: "Insonic",
-      summary: "재생관리 12분 · 물방울 리프팅 24분",
-      desc: ["초음파 물방울 관리입니다."],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
-      linkTo: "/skin/lifting/insonic",
-      eventHeaders: ["1회", "10회"],
+      slug: "basic",
+      name: "희석 없는 정량 사용 5단계 피지케어 아쿠아필",
+      cardImg: "/equipments/clean/aquapeel-card.webp",
+      cardCover: true,
+      eng: "Scaling · Aqua Peel",
+      summary: "모공 속 노폐물 · 각질 정리",
+      desc: ["모공 속 노폐물과 각질을 정리하는 기본 관리입니다."],
+      equipment: { name: "아쿠아필", img: "/equipments/clean/aquapeel.webp" },
+      eventHeaders: ["1회"],
       events: [
-        { name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] },
-        { name: "물방울 리프팅 24분", prices: ["100,000", "-"] },
+        { name: "스케일링 관리", prices: ["33,000"] },
+        { name: "아쿠아필 관리", prices: ["30,000"] },
       ],
     },
     {
@@ -1231,32 +1225,39 @@ const care: SkinCategory = {
       ],
     },
     {
-      slug: "basic",
-      name: "희석 없는 정량 사용 5단계 피지케어 아쿠아필",
-      cardImg: "/equipments/clean/aquapeel-card.webp",
-      cardCover: true,
-      eng: "Scaling · Aqua Peel",
-      summary: "모공 속 노폐물 · 각질 정리",
-      desc: ["모공 속 노폐물과 각질을 정리하는 기본 관리입니다."],
-      equipment: { name: "아쿠아필", img: "/equipments/clean/aquapeel.webp" },
-      eventHeaders: ["1회"],
+      slug: "peel",
+      name: "여드름 필링 · 관리",
+      eng: "Acne Peel & Care",
+      summary: "트라바필 · 제스너필링 · 재생스케일링",
+      desc: ["염증 여드름과 각질 · 피지를 정리하는 필링과 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      eventHeaders: ["가격"],
       events: [
-        { name: "스케일링 관리", prices: ["33,000"] },
-        { name: "아쿠아필 관리", prices: ["30,000"] },
+        { group: "1회", name: "트라바필", prices: ["120,000"] },
+        { name: "제스너필링", prices: ["60,000"] },
+        {
+          name: "재생스케일링",
+          sub: "제스너필링 + 인소닉 12분",
+          prices: ["70,000"],
+        },
+        { group: "패키지", name: "트러블 기본관리 5회", prices: ["200,000"] },
+        { name: "제스너필링 5회", prices: ["250,000"] },
+        { name: "불끄기A 6회", prices: ["500,000"] },
+        { name: "올인원A 8회", best: true, prices: ["900,000"] },
       ],
     },
     {
-      slug: "whitening",
-      name: "비타민 · 미백 · 크라이오 관리",
-      eng: "Vitamin · Whitening · Cryo",
-      summary: "미백 · 진정 · 수분",
-      desc: ["토닝 후나 단독으로 받는 미백 · 진정 관리입니다."],
-      equipment: { name: "크라이오", img: "/equipments/clean/cryomaster.webp" },
-      eventHeaders: ["1회", "5회", "10회"],
+      slug: "insonic",
+      name: "고밀도 초음파관리 12분 꽉 채운 인소닉 물방울관리",
+      eng: "Insonic",
+      summary: "재생관리 12분 · 물방울 리프팅 24분",
+      desc: ["초음파 물방울 관리입니다."],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      linkTo: "/skin/lifting/insonic",
+      eventHeaders: ["1회", "10회"],
       events: [
-        { name: "비타민 관리", prices: ["35,000", "150,000", "280,000"] },
-        { name: "미백이온자임 관리", prices: ["35,000", "150,000", "280,000"] },
-        { name: "크라이오 관리", prices: ["35,000", "150,000", "280,000"] },
+        { name: "물방울 재생관리 12분", prices: ["70,000", "600,000"] },
+        { name: "물방울 리프팅 24분", prices: ["100,000", "-"] },
       ],
     },
     {
@@ -1271,6 +1272,20 @@ const care: SkinCategory = {
       eventHeaders: ["10회"],
       events: [
         { name: "실속 스킨케어 패키지 10회", best: true, prices: ["600,000"] },
+      ],
+    },
+    {
+      slug: "whitening",
+      name: "비타민 · 미백 · 크라이오 관리",
+      eng: "Vitamin · Whitening · Cryo",
+      summary: "미백 · 진정 · 수분",
+      desc: ["토닝 후나 단독으로 받는 미백 · 진정 관리입니다."],
+      equipment: { name: "크라이오", img: "/equipments/clean/care7-zoom.webp" },
+      eventHeaders: ["1회", "5회", "10회"],
+      events: [
+        { name: "비타민 관리", prices: ["35,000", "150,000", "280,000"] },
+        { name: "미백이온자임 관리", prices: ["35,000", "150,000", "280,000"] },
+        { name: "크라이오 관리", prices: ["35,000", "150,000", "280,000"] },
       ],
     },
   ],
