@@ -16,6 +16,8 @@ export type ProcedureDetail = {
     caption?: string;
     /** 가격표보다 먼저 보여줄지 */
     beforePrice?: boolean;
+    /** 주의사항 바로 위에 보여줄지 */
+    beforeCautions?: boolean;
   }[];
   eyebrow: string;
   heroSub: string;

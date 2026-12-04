@@ -257,7 +257,9 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
         )}
       </section>
 
-      {d.highlights?.filter((h) => !h.beforePrice).map(renderHL)}
+      {d.highlights
+        ?.filter((h) => !h.beforePrice && !h.beforeCautions)
+        .map(renderHL)}
 
       {/* 시술 특징 */}
       <section id="detail" className={`${styles.section} ${styles.soft}`}>
@@ -340,6 +342,8 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
       </section>
 
       {/* 주의사항 */}
+      {d.highlights?.filter((h) => h.beforeCautions).map(renderHL)}
+
       <section id="care" className={`${styles.section} ${styles.inner}`}>
         <div className={styles.head}>
           <span className={styles.tag}>AFTERCARE</span>
