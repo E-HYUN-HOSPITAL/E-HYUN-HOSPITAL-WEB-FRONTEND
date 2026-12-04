@@ -53,6 +53,36 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
     (p) => !p.linkTo && p.slug !== proc.slug,
   );
 
+  const renderHL = (
+    h: NonNullable<ProcedureDetail["highlights"]>[number],
+    i: number,
+  ) => (
+    <section
+      key={h.title}
+      className={`${styles.section} ${i % 2 ? "" : styles.tint}`}
+    >
+      <div
+        className={`${styles.inner} ${styles.highlight} ${h.imgs?.length ? "" : styles.hlTextOnly}`}
+      >
+        {!!h.imgs?.length && (
+          <div>
+            <div className={styles.hlImgs}>
+              {h.imgs.map((src) => (
+                <img key={src} src={src} alt={h.title} />
+              ))}
+            </div>
+            {h.caption && <p className={styles.hlCaption}>{h.caption}</p>}
+          </div>
+        )}
+        <div>
+          {h.tag && <span className={styles.tag}>{h.tag}</span>}
+          <h2>{h.title}</h2>
+          <p>{h.body}</p>
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <div className={styles.page}>
       <Header
@@ -127,6 +157,8 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
       </nav>
 
       {/* 가격 */}
+      {d.highlights?.filter((h) => h.beforePrice).map(renderHL)}
+
       <section id="price" className={`${styles.section} ${styles.inner}`}>
         <div className={styles.head}>
           <span className={styles.tag}>PRICE</span>
@@ -225,30 +257,7 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
         )}
       </section>
 
-      {/* 사진 강조 블록 */}
-      {d.highlights?.map((h, i) => (
-        <section
-          key={h.title}
-          className={`${styles.section} ${i % 2 ? "" : styles.tint}`}
-        >
-          <div
-            className={`${styles.inner} ${styles.highlight} ${h.imgs?.length ? "" : styles.hlTextOnly}`}
-          >
-            {!!h.imgs?.length && (
-              <div className={styles.hlImgs}>
-                {h.imgs.map((src) => (
-                  <img key={src} src={src} alt={h.title} />
-                ))}
-              </div>
-            )}
-            <div>
-              {h.tag && <span className={styles.tag}>{h.tag}</span>}
-              <h2>{h.title}</h2>
-              <p>{h.body}</p>
-            </div>
-          </div>
-        </section>
-      ))}
+      {d.highlights?.filter((h) => !h.beforePrice).map(renderHL)}
 
       {/* 시술 특징 */}
       <section id="detail" className={`${styles.section} ${styles.soft}`}>

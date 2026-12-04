@@ -135,8 +135,8 @@ export const HEADER_MENU: MainMenuItem[] = [
       { label: "포텐자 니들 RF", key: "/skin/acne/potenza", type: "link" },
       { label: "여드름치료 골드PTT", key: "/skin/acne/gold-ptt", type: "link" },
       { label: "피코프락셀 MLA", key: "/skin/acne/pico-fraxel", type: "link" },
-      { label: "여드름 필링 · 관리", key: "/skin/care/peel", type: "link" },
       { label: "클라리티2 레이저", key: "/skin/toning/clarity", type: "link" },
+      { label: "여드름 필링 · 관리", key: "/skin/care/peel", type: "link" },
     ],
   },
   {

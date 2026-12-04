@@ -905,16 +905,6 @@ const acne: SkinCategory = {
       ],
     },
     {
-      slug: "peel",
-      name: "여드름 필링 · 관리",
-      eng: "Acne Peel & Care",
-      summary: "트라바필 · 제스너필링 · 재생스케일링",
-      desc: [],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
-      linkTo: "/skin/care/peel",
-      cardPrice: "60,000",
-    },
-    {
       slug: "clarity",
       name: "클라리티2 레이저",
       eng: "Clarity II",
@@ -933,6 +923,16 @@ const acne: SkinCategory = {
           prices: ["60,000", "230,000", "430,000"],
         },
       ],
+    },
+    {
+      slug: "peel",
+      name: "여드름 필링 · 관리",
+      eng: "Acne Peel & Care",
+      summary: "트라바필 · 제스너필링 · 재생스케일링",
+      desc: [],
+      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      linkTo: "/skin/care/peel",
+      cardPrice: "60,000",
     },
     {
       slug: "clarity2",

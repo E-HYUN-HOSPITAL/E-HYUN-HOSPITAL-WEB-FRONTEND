@@ -973,3 +973,14 @@ $max: 1080px;
   max-width: none;
   max-height: none;
 }
+
+.hlCaption {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: #888;
+  text-align: center;
+}
+
+.highlight p {
+  white-space: pre-line;
+}
