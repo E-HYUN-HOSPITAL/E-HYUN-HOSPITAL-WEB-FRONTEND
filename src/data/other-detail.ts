@@ -469,8 +469,8 @@ export const TATTOO_DETAIL: Record<string, ProcedureDetail> = {
     ],
     info: info("10~20분 (마취 제외)", "마취크림", "딱지 1~2주", "6~8주 간격"),
     recommend: [
-      "눈썹 · 아이라인 반영구가 번진 분",
       "작은 레터링 · 타투를 지우고 싶은 분",
+      "커버업 전에 기존 문신을 옅게 만들고 싶은 분",
     ],
     qna: [
       {
@@ -497,6 +497,7 @@ const CARE_STEPS = ["세안 · 피부 상태 확인", "관리 진행", "진정 �
 export const CARE_DETAIL: Record<string, ProcedureDetail> = {
   peel: {
     eyebrow: "ACNE CARE",
+    heroImg: "/equipments/clean/care-face.webp",
     heroSub: "트라바필 · 제스너필링 · 재생스케일링",
     heroCopy: ["염증은 가라앉히고,", "모공은 깨끗하게."],
     hooks: [
@@ -658,6 +659,7 @@ export const CARE_DETAIL: Record<string, ProcedureDetail> = {
   },
   package: {
     eyebrow: "CARE PACKAGE",
+    heroImg: "/equipments/clean/care-face.webp",
     heroSub: "실속 스킨케어 10회",
     heroCopy: ["10번의 관리,", "매번 다르게."],
     hooks: [

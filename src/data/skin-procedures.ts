@@ -1148,7 +1148,7 @@ const tattoo: SkinCategory = {
   procedures: [
     {
       slug: "pico",
-      name: "지우고 싶은 흔적, 피코로 깨끗하게 피코플러스 문신제거",
+      name: "지우고 싶은 흔적, 피코로 깨끗하게",
       cardImg: "/equipments/clean/tattoo-card.webp",
       cardCover: true,
       eng: "Pico Tattoo Removal",
@@ -1230,7 +1230,8 @@ const care: SkinCategory = {
       eng: "Acne Peel & Care",
       summary: "트라바필 · 제스너필링 · 재생스케일링",
       desc: ["염증 여드름과 각질 · 피지를 정리하는 필링과 관리입니다."],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      equipment: { name: "피부관리", img: "/equipments/clean/care-face.webp" },
+      cardCover: true,
       eventHeaders: ["가격"],
       events: [
         { group: "1회", name: "트라바필", prices: ["120,000"] },
@@ -1268,7 +1269,8 @@ const care: SkinCategory = {
       desc: [
         "인소닉 · 라라필 · PN 힐러와 관리를 회차별로 구성한 10회 패키지입니다.",
       ],
-      equipment: { name: "인소닉", img: "/equipments/clean/insonic.webp" },
+      equipment: { name: "피부관리", img: "/equipments/clean/care-face.webp" },
+      cardCover: true,
       eventHeaders: ["10회"],
       events: [
         { name: "실속 스킨케어 패키지 10회", best: true, prices: ["600,000"] },
