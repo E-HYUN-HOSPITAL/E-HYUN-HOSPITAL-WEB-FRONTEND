@@ -365,7 +365,7 @@ export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
     hooks: [
       "[코어톡스 보톡스]",
       "내성 없는 프리미엄 보톡스",
-      "MD 원장님 직접 진료 · 시술",
+      "MD 원장님 직접 진료 · 시술 (평일 09:30~18:30)",
       "주름 · 윤곽 · 스킨보톡스 · 바디",
       "정품 · 정량 사용",
     ],
