@@ -90,11 +90,18 @@ export type ClinicPage = {
   eng: string;
   lead: string;
   mdNote?: string;
+  /** 상담·예약 영역에 기본 진료시간 대신 보여 줄 안내 (의사 진료 시간에만 가능한 시술) */
+  hoursNote?: string;
   heroImage?: string;
   blocks: Block[];
 };
 
-const MD_NOTE = "[MD 원장님 시술합니다]";
+/** 의사(MD) 진료 시간 — 마운자로·C-arm·보톡스는 이 시간에만 가능 */
+const MD_HOURS = "평일 09:30~18:30";
+
+const MD_NOTE = `[MD 원장님 시술합니다 · ${MD_HOURS}]`;
+const mdHoursNote = (what: string) =>
+  `${what} 의사 진료 시간인 ${MD_HOURS}에만 가능합니다 · 주말·공휴일 불가`;
 
 /* ---------------- 공통 ---------------- */
 
@@ -462,6 +469,7 @@ const botox: ClinicPage = {
   eng: "Botulinum Toxin",
   lead: "이마·미간·눈가 주름, 사각턱, 침샘, 측두근. MD 원장님이 직접 진료하고 시술합니다.",
   mdNote: MD_NOTE,
+  hoursNote: mdHoursNote("보톡스 시술은"),
   heroImage: "/clinic/skin-center.webp",
   blocks: [
     { type: "procedures", id: "price", title: "가격", category: "botox" },
@@ -711,6 +719,7 @@ const carm: ClinicPage = {
   eng: "C-arm Guided Nerve Block",
   lead: "C-arm 투시 영상으로 바늘 위치를 실시간 확인하며, 통증과 관련된 신경 주변에 약물을 주입하는 시술입니다.",
   mdNote: MD_NOTE,
+  hoursNote: mdHoursNote("C-arm 신경차단술은"),
   heroImage: "/clinic/lobby.webp",
   blocks: [
     {
@@ -768,7 +777,8 @@ const mounjaro: ClinicPage = {
   title: "마운자로",
   eng: "Mounjaro (Tirzepatide)",
   lead: "의사 진료 후 처방하는 GLP-1 / GIP 이중 작용 주사제입니다. 용량별 가격을 공개합니다.",
-  mdNote: "[MD 원장님이 진료 후 처방합니다]",
+  mdNote: `[MD 원장님이 진료 후 처방합니다 · ${MD_HOURS}]`,
+  hoursNote: mdHoursNote("마운자로 진료·처방은"),
   heroImage: "/clinic/lobby.webp",
   blocks: [
     {
