@@ -384,10 +384,7 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
 
         <section className={styles.cta}>
           <h2>상담 · 예약</h2>
-          <p>
-            {page.hoursNote ??
-              "평일 09:00~20:00 · 주말·공휴일 09:00~15:00 · 점심시간 없음"}
-          </p>
+          <p>평일 09:00~20:00 · 주말·공휴일 09:00~15:00 · 점심시간 없음</p>
           <div className={styles.ctaButtons}>
             <a
               href={CONTACT.naverBooking}
