@@ -94,7 +94,10 @@ export type ClinicPage = {
   blocks: Block[];
 };
 
-const MD_NOTE = "[MD 원장님 시술합니다]";
+/** 의사(MD) 진료 시간 — 마운자로·C-arm·보톡스는 이 시간에만 가능 */
+const MD_HOURS = "평일 09:30~18:30";
+
+const MD_NOTE = `[MD 원장님 시술합니다 · ${MD_HOURS}]`;
 
 /* ---------------- 공통 ---------------- */
 
@@ -768,7 +771,7 @@ const mounjaro: ClinicPage = {
   title: "마운자로",
   eng: "Mounjaro (Tirzepatide)",
   lead: "의사 진료 후 처방하는 GLP-1 / GIP 이중 작용 주사제입니다. 용량별 가격을 공개합니다.",
-  mdNote: "[MD 원장님이 진료 후 처방합니다]",
+  mdNote: `[MD 원장님이 진료 후 처방합니다 · ${MD_HOURS}]`,
   heroImage: "/clinic/lobby.webp",
   blocks: [
     {
