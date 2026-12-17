@@ -225,9 +225,9 @@ export const SKIN_CARE_DATA: TreatmentCategory[] = [
     note: "[MD 원장님 시술합니다]",
     headers: ["코어톡스"],
     items: [
-      { name: "이마/미간/눈가/콧잔등/자갈턱", prices: ["35,000"] },
-      { name: "사각턱", prices: ["59,000"] },
-      { name: "침샘(귀밑/턱라인)", prices: ["69,000"] },
+      { name: "이마/미간/눈가/콧잔등/자갈턱", prices: ["29,000"] },
+      { name: "사각턱", prices: ["39,000"] },
+      { name: "침샘(귀밑/턱라인)", prices: ["39,000"] },
       { name: "측두근", prices: ["79,000"] },
     ],
   },

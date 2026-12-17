@@ -379,7 +379,7 @@ export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
         title: "MD 직접 시술",
         body: "의과 원장님이 직접 진료하고 시술합니다.",
       },
-      { title: "주름 패키지", body: "주름 3부위 99,000원 · 5부위 159,000원" },
+      { title: "주름 패키지", body: "주름 5부위 139,000원" },
       {
         title: "스킨보톡스",
         body: "얕게 넓게 주입해 피부결 · 모공 · 유분을 정돈합니다.",
