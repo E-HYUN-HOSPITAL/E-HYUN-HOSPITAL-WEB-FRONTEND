@@ -1071,7 +1071,7 @@ const botox: SkinCategory = {
   slug: "botox",
   title: "보톡스",
   eng: "Botulinum Toxin",
-  lead: "내성 없는 프리미엄 보톡스, 코어톡스. MD 원장님이 직접 진료하고 시술합니다.",
+  lead: "내성 걱정을 줄인 프리미엄 보톡스, 코어톡스. MD 원장님이 직접 진료하고 시술합니다.",
   procedures: [
     {
       slug: "coretox",
