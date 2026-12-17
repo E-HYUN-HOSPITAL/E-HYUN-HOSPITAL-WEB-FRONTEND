@@ -331,7 +331,7 @@ export const BOOSTER_DETAIL: Record<string, ProcedureDetail> = {
 /* ---------------- 보톡스 ---------------- */
 const BOTOX_NOTES = [
   VAT,
-  "* 내성 없는 프리미엄 보톡스 코어톡스 사용",
+  "* 내성 걱정을 줄인 프리미엄 보톡스 코어톡스 사용",
   "* MD 원장님이 직접 진료하고 시술합니다.",
 ];
 const BOTOX_STEPS = [
@@ -360,11 +360,11 @@ export const BOTOX_DETAIL: Record<string, ProcedureDetail> = {
   coretox: {
     eyebrow: "CORETOX",
     heroImg: "/equipments/clean/botox-card.webp",
-    heroSub: "내성 없는 프리미엄 보톡스 · 코어톡스",
+    heroSub: "내성 걱정을 줄인 프리미엄 보톡스 · 코어톡스",
     heroCopy: ["정품 · 정량으로", "자연스럽게."],
     hooks: [
       "[코어톡스 보톡스]",
-      "내성 없는 프리미엄 보톡스",
+      "내성 걱정을 줄인 프리미엄 보톡스",
       "MD 원장님 직접 진료 · 시술 (평일 09:30~18:30)",
       "주름 · 윤곽 · 스킨보톡스 · 바디",
       "정품 · 정량 사용",
