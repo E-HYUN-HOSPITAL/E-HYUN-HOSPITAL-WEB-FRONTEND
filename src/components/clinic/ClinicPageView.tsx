@@ -11,6 +11,8 @@ import type { TreatmentCategory } from "../../data/treatment-data";
 import { PriceList, ProcedureCards } from "./SkinPrice";
 import { CONTACT } from "../../data/contact";
 import { setSeo } from "../../lib/seo";
+import { FAQ } from "../../data/faq";
+import { Faq } from "../common/faq/Faq";
 import {
   trackKakaoClick,
   trackNaverBookingClick,
@@ -394,9 +396,13 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
       </header>
 
       <main className={styles.main}>
-        {page.blocks.map((b, i) => (
-          <BlockView key={i} block={b} />
-        ))}
+        {/* 승인된 FAQ(src/data/faq.ts)가 있는 페이지는 그것을 쓰고, 예전 FAQ 블록은 숨긴다 */}
+        {page.blocks
+          .filter((b) => !(FAQ[page.path] && b.type === "faq"))
+          .map((b, i) => (
+            <BlockView key={i} block={b} />
+          ))}
+        <Faq items={FAQ[page.path]} />
 
         <section className={styles.cta}>
           <h2>상담 · 예약</h2>

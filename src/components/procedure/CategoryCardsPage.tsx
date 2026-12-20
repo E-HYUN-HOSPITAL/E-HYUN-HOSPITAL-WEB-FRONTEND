@@ -7,6 +7,8 @@ import {
 } from "../../data/skin-procedures";
 import { Header } from "../common/headers/Header";
 import { setSeo } from "../../lib/seo";
+import { FAQ } from "../../data/faq";
+import { Faq } from "../common/faq/Faq";
 import { ToolBar } from "../common/toolBar/ToolBar";
 import { Footer } from "../footer/Footer";
 import styles from "./categoryCards.module.scss";
@@ -176,6 +178,7 @@ export const CategoryCardsPage = ({
         )}
         <p className={styles.note}>모든 가격 VAT 별도</p>
       </section>
+      <Faq items={FAQ[`/skin/${cat.slug}`]} wide />
       <ToolBar />
       <Footer />
     </div>

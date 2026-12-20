@@ -13,6 +13,8 @@ import { RouteToComePage } from "../../components/route-to-come/page";
 import { PartsSection } from "../../components/parts/PartsSection";
 import styles from "./mainpage.module.scss";
 import { setSeo } from "../../lib/seo";
+import { FAQ } from "../../data/faq";
+import { Faq } from "../../components/common/faq/Faq";
 
 function MainPage() {
   const introduceRef = useRef<HTMLDivElement>(null);
@@ -117,6 +119,7 @@ function MainPage() {
       <HospitalPicturePage ref={hospitalRef} />
       <RouteToComePage ref={routeRef} />
       <NonCoveredPage ref={nonCoveredRef} />
+      <Faq items={FAQ["/"]} wide />
       <Footer />
     </div>
   );

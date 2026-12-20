@@ -19,6 +19,7 @@ import {
 } from "../../data/other-detail";
 import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
 import { ToningIntro } from "../../components/procedure/ToningIntro";
+import { FAQ } from "../../data/faq";
 
 // 카드형 목록 + 전용 상세 페이지를 쓰는 카테고리
 const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
@@ -111,6 +112,7 @@ const ClinicRoute = () => {
           cat={cat}
           proc={only[0]}
           detail={CARD_CATEGORIES[cm[1]][only[0].slug]}
+          extraFaq={FAQ[`/skin/${cm[1]}`]}
         />
       );
     if (cat && !cm[2])

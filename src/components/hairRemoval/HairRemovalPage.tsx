@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT } from "../../data/contact";
 import { setSeo } from "../../lib/seo";
+import { FaqSchema } from "../common/faq/Faq";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
 import {
   AREA_MAP,
@@ -443,6 +444,7 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
             <span className={styles.tag}>Q&amp;A</span>
             <h2>자주 묻는 질문</h2>
           </div>
+          <FaqSchema items={QNA} />
           <div className={styles.qna}>
             {QNA.map((q) => (
               <div key={q.q}>
