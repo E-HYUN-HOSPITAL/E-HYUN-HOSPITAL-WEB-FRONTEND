@@ -2,7 +2,8 @@ import "./App.css";
 
 import { RouterProvider } from "react-router-dom";
 import { useEffect } from "react";
-import { clearInitialHtml, router } from "./router";
+import { router } from "./router";
+import { clearInitialHtml } from "./lib/prerendered";
 import { trackPageView } from "./lib/track";
 import { MobileBottomBar } from "./components/common/mobileBottomBar/MobileBottomBar";
 
