@@ -15,6 +15,7 @@ import styles from "./mainpage.module.scss";
 import { setSeo } from "../../lib/seo";
 import { FAQ } from "../../data/faq";
 import { Faq } from "../../components/common/faq/Faq";
+import { RecentColumns } from "../../components/column/ColumnPages";
 
 function MainPage() {
   const introduceRef = useRef<HTMLDivElement>(null);
@@ -120,6 +121,7 @@ function MainPage() {
       <RouteToComePage ref={routeRef} />
       <NonCoveredPage ref={nonCoveredRef} />
       <Faq items={FAQ["/"]} wide />
+      <RecentColumns />
       <Footer />
     </div>
   );
