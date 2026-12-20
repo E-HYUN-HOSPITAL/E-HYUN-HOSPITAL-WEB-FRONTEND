@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.e-hyun-gumi.kr/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.e-hyun-gumi.kr/cancer</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.e-hyun-gumi.kr/column</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.e-hyun-gumi.kr/column/back-pain-not-disc</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.e-hyun-gumi.kr/column/disc-surgery</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.e-hyun-gumi.kr/column/knee-effusion</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.e-hyun-gumi.kr/column/rotator-cuff-tear</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.e-hyun-gumi.kr/mounjaro</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.e-hyun-gumi.kr/pain</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.e-hyun-gumi.kr/pain/c-arm</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
