@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vite build && node scripts/spa-fallback.mjs",
+    "build": "tsc -b && node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vite build && node scripts/spa-fallback.mjs && node scripts/prerender.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "lint": "eslint .",
@@ -33,6 +33,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "gh-pages": "6.3.0",
     "globals": "^16.3.0",
+    "puppeteer-core": "^26.3.0",
     "slick-carousel": "^1.8.1",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",

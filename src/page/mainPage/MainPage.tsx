@@ -12,6 +12,7 @@ import { NonCoveredPage } from "../../components/non-covered/page";
 import { RouteToComePage } from "../../components/route-to-come/page";
 import { PartsSection } from "../../components/parts/PartsSection";
 import styles from "./mainpage.module.scss";
+import { setSeo } from "../../lib/seo";
 
 function MainPage() {
   const introduceRef = useRef<HTMLDivElement>(null);
@@ -22,6 +23,11 @@ function MainPage() {
   const routeRef = useRef<HTMLDivElement>(null);
 
   const [activeSection, setActiveSection] = useState<string>("introduce");
+
+  // 진료 페이지에서 메인으로 돌아왔을 때 제목·설명을 메인 것으로 되돌림
+  useEffect(() => {
+    setSeo();
+  }, []);
 
   const sectionRefs = {
     introduce: introduceRef,

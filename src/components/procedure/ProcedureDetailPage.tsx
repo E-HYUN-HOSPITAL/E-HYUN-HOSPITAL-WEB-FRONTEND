@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT } from "../../data/contact";
+import { setSeo } from "../../lib/seo";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
 import type { ProcedureDetail } from "../../data/lifting-detail";
 import {
@@ -45,9 +46,9 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
   const rows = proc.events ?? [];
 
   useEffect(() => {
-    document.title = `${proc.name} | 이현한방병원`;
+    setSeo(proc.name, proc.summary);
     window.scrollTo(0, 0);
-  }, [proc.name]);
+  }, [proc.name, proc.summary]);
 
   const others = cat.procedures.filter(
     (p) => !p.linkTo && p.slug !== proc.slug,

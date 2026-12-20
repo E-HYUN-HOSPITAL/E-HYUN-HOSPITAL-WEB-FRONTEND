@@ -10,6 +10,7 @@ import type { Block, ClinicPage, Equipment } from "../../data/clinic-pages";
 import type { TreatmentCategory } from "../../data/treatment-data";
 import { PriceList, ProcedureCards } from "./SkinPrice";
 import { CONTACT } from "../../data/contact";
+import { setSeo } from "../../lib/seo";
 import {
   trackKakaoClick,
   trackNaverBookingClick,
@@ -293,6 +294,21 @@ const BlockView = ({ block }: { block: Block }) => {
       return (
         <section id={block.id} className={styles.section}>
           <h2 className={styles.h2}>{block.title ?? "자주 묻는 질문"}</h2>
+          {/* AI·검색엔진용 FAQ 표기 (화면에는 안 보임) */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: block.items.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
           <div className={styles.faq}>
             {block.items.map((f) => (
               <details key={f.q}>
@@ -326,8 +342,8 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = `${page.title} | 이현한방병원`;
-  }, [page.title]);
+    setSeo(page.title, page.lead);
+  }, [page.title, page.lead]);
 
   // /rehab#meal 처럼 들어오면 해당 섹션으로 이동
   useEffect(() => {

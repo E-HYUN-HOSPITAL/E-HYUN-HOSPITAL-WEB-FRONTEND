@@ -21,9 +21,21 @@ const retry = <T,>(load: () => Promise<T>) =>
 const MainPage = lazy(() => retry(() => import("./page/mainPage/MainPage")));
 const ClinicRoute = lazy(() => retry(() => import("./pages/clinic")));
 
-const Loading = () => (
-  <div style={{ paddingTop: "10rem", textAlign: "center" }}>Loading...</div>
-);
+// 미리 만들어 둔 화면(사전 렌더링)이 있으면, 스크립트가 준비되는 동안 그 화면을 그대로 보여 준다.
+// → 첫 접속 때 "Loading..." 으로 깜빡이지 않음. 이후 페이지 이동 때는 쓰지 않는다.
+const rootEl = document.getElementById("root");
+let initialHtml =
+  rootEl && rootEl.hasAttribute("data-prerendered") ? rootEl.innerHTML : "";
+export const clearInitialHtml = () => {
+  initialHtml = "";
+};
+
+const Loading = () =>
+  initialHtml ? (
+    <div dangerouslySetInnerHTML={{ __html: initialHtml }} />
+  ) : (
+    <div style={{ paddingTop: "10rem", textAlign: "center" }}>Loading...</div>
+  );
 
 export const router = createBrowserRouter(
   createRoutesFromElements(

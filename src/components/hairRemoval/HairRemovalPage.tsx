@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT } from "../../data/contact";
+import { setSeo } from "../../lib/seo";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
 import {
   AREA_MAP,
@@ -77,7 +78,10 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
     DEFAULT_VIEW[mapRegion];
 
   useEffect(() => {
-    document.title = "레이저 제모 | 이현한방병원";
+    setSeo(
+      "레이저 제모",
+      "여성·남성 부위별 레이저 제모. 클라리티2 냉각 기능과 함께 진행합니다.",
+    );
     window.scrollTo(0, 0);
   }, []);
 

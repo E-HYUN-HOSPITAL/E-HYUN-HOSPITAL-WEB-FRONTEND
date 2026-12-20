@@ -6,6 +6,7 @@ import {
   type SkinProcedure,
 } from "../../data/skin-procedures";
 import { Header } from "../common/headers/Header";
+import { setSeo } from "../../lib/seo";
 import { ToolBar } from "../common/toolBar/ToolBar";
 import { Footer } from "../footer/Footer";
 import styles from "./categoryCards.module.scss";
@@ -41,9 +42,9 @@ export const CategoryCardsPage = ({
 }) => {
   const visible = cat.procedures.filter((p) => !p.hidden);
   useEffect(() => {
-    document.title = `${cat.title} | 이현한방병원`;
+    setSeo(cat.title, cat.lead);
     window.scrollTo(0, 0);
-  }, [cat.title]);
+  }, [cat.title, cat.lead]);
 
   const renderCard = (p: SkinProcedure) => {
     const sp = startPrice(p);
