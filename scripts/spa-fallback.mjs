@@ -9,7 +9,8 @@ const indexHtml = join(dist, "index.html");
 
 const src =
   readFileSync("src/data/menu.ts", "utf8") +
-  readFileSync("src/data/clinic-pages.ts", "utf8");
+  readFileSync("src/data/clinic-pages.ts", "utf8") +
+  readFileSync("src/data/columns.ts", "utf8");
 // 메뉴 key, 페이지 path, 예전 주소(from) 모두 포함
 const routes = new Set(
   [...src.matchAll(/(?:key|path|from):\s*"(\/[^"#]*)/g)].map((m) => m[1]),

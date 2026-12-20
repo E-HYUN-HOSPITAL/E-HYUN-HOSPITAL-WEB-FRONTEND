@@ -20,6 +20,11 @@ import {
 import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
 import { ToningIntro } from "../../components/procedure/ToningIntro";
 import { FAQ } from "../../data/faq";
+import { COLUMNS } from "../../data/columns";
+import {
+  ColumnArticlePage,
+  ColumnListPage,
+} from "../../components/column/ColumnPages";
 
 // 카드형 목록 + 전용 상세 페이지를 쓰는 카테고리
 const CARD_CATEGORIES: Record<string, typeof LIFTING_DETAIL> = {
@@ -88,6 +93,17 @@ const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const ClinicRoute = () => {
   const { pathname } = useLocation();
   const path = normalize(pathname);
+
+  // 칼럼
+  if (path === "/column") return <ColumnListPage />;
+  if (path.startsWith("/column/")) {
+    const post = COLUMNS.find((c) => c.path === path);
+    return post ? (
+      <ColumnArticlePage key={post.slug} post={post} />
+    ) : (
+      <Navigate to="/column" replace />
+    );
+  }
 
   // 제모: 전용 페이지 (여성/남성 주소는 성별만 미리 선택)
   if (path === "/skin/hair-removal" || path.startsWith("/skin/hair-removal/")) {
