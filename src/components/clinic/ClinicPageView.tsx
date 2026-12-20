@@ -10,6 +10,9 @@ import type { Block, ClinicPage, Equipment } from "../../data/clinic-pages";
 import type { TreatmentCategory } from "../../data/treatment-data";
 import { PriceList, ProcedureCards } from "./SkinPrice";
 import { CONTACT } from "../../data/contact";
+import { setSeo } from "../../lib/seo";
+import { FAQ } from "../../data/faq";
+import { Faq } from "../common/faq/Faq";
 import {
   trackKakaoClick,
   trackNaverBookingClick,
@@ -293,6 +296,21 @@ const BlockView = ({ block }: { block: Block }) => {
       return (
         <section id={block.id} className={styles.section}>
           <h2 className={styles.h2}>{block.title ?? "자주 묻는 질문"}</h2>
+          {/* AI·검색엔진용 FAQ 표기 (화면에는 안 보임) */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: block.items.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
           <div className={styles.faq}>
             {block.items.map((f) => (
               <details key={f.q}>
@@ -326,8 +344,8 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = `${page.title} | 이현한방병원`;
-  }, [page.title]);
+    setSeo(page.title, page.lead);
+  }, [page.title, page.lead]);
 
   // /rehab#meal 처럼 들어오면 해당 섹션으로 이동
   useEffect(() => {
@@ -378,9 +396,13 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
       </header>
 
       <main className={styles.main}>
-        {page.blocks.map((b, i) => (
-          <BlockView key={i} block={b} />
-        ))}
+        {/* 승인된 FAQ(src/data/faq.ts)가 있는 페이지는 그것을 쓰고, 예전 FAQ 블록은 숨긴다 */}
+        {page.blocks
+          .filter((b) => !(FAQ[page.path] && b.type === "faq"))
+          .map((b, i) => (
+            <BlockView key={i} block={b} />
+          ))}
+        <Faq items={FAQ[page.path]} />
 
         <section className={styles.cta}>
           <h2>상담 · 예약</h2>

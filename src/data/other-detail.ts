@@ -459,7 +459,7 @@ export const TATTOO_DETAIL: Record<string, ProcedureDetail> = {
       },
       {
         title: "충분한 간격",
-        body: "6~8주 간격으로 피부 회복을 기다리며 진행합니다.",
+        body: "4~8주 간격으로 피부 회복을 기다리며 진행합니다.",
       },
     ],
     steps: [
@@ -468,7 +468,7 @@ export const TATTOO_DETAIL: Record<string, ProcedureDetail> = {
       "피코 레이저 시술",
       "재생크림 · 습윤밴드 후 귀가",
     ],
-    info: info("10~20분 (마취 제외)", "마취크림", "딱지 1~2주", "6~8주 간격"),
+    info: info("10~20분 (마취 제외)", "마취크림", "딱지 1~2주", "4~8주 간격"),
     recommend: [
       "작은 레터링 · 타투를 지우고 싶은 분",
       "커버업 전에 기존 문신을 옅게 만들고 싶은 분",

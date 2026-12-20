@@ -47,7 +47,7 @@ for (const route of routes) {
 }
 copyFileSync(indexHtml, join(dist, "404.html"));
 // sitemap.xml (네이버 서치어드바이저·구글 제출용)
-const SITE = "http://e-hyun-gumi.kr";
+const SITE = "https://www.e-hyun-gumi.kr";
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...pages]
   .sort()

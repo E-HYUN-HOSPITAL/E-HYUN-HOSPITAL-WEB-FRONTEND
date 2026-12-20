@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT } from "../../data/contact";
+import { setSeo } from "../../lib/seo";
+import type { FaqItem } from "../../data/faq";
+import { FaqSchema } from "../common/faq/Faq";
 import { SKIN_CAUTIONS_BASE } from "../../data/clinic-pages";
 import type { ProcedureDetail } from "../../data/lifting-detail";
 import {
@@ -37,17 +40,29 @@ type Props = {
   cat: SkinCategory;
   proc: SkinProcedure;
   detail: ProcedureDetail;
+  /** 카테고리 첫 화면으로 쓰일 때 함께 보여 줄 승인된 FAQ (src/data/faq.ts) */
+  extraFaq?: FaqItem[];
 };
 
 /** 제모 페이지와 같은 틀의 시술 상세 페이지 (리프팅 등) */
-export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
+export const ProcedureDetailPage = ({
+  cat,
+  proc,
+  detail: d,
+  extraFaq,
+}: Props) => {
+  // 승인된 FAQ를 먼저, 그 뒤에 시술별 Q&A (같은 질문은 한 번만)
+  const qna = [
+    ...(extraFaq ?? []),
+    ...d.qna.filter((q) => !extraFaq?.some((f) => f.q === q.q)),
+  ];
   const headers = proc.eventHeaders ?? [];
   const rows = proc.events ?? [];
 
   useEffect(() => {
-    document.title = `${proc.name} | 이현한방병원`;
+    setSeo(proc.name, proc.summary);
     window.scrollTo(0, 0);
-  }, [proc.name]);
+  }, [proc.name, proc.summary]);
 
   const others = cat.procedures.filter(
     (p) => !p.linkTo && p.slug !== proc.slug,
@@ -328,8 +343,9 @@ export const ProcedureDetailPage = ({ cat, proc, detail: d }: Props) => {
             <span className={styles.tag}>Q&amp;A</span>
             <h2>자주 묻는 질문</h2>
           </div>
+          <FaqSchema items={qna} />
           <div className={styles.qna}>
-            {d.qna.map((q) => (
+            {qna.map((q) => (
               <div key={q.q}>
                 <h3>
                   <span>Q.</span> {q.q}
