@@ -1,3 +1,4 @@
+import { ChatBtn } from "../chatBtn/ChatBtn";
 import { EtcInfoBox } from "../etcInfoBox/EtcInfoBox";
 import { GoKakaoBtn } from "../goKakaoBtn/GoKakaoBtn";
 import { GoTopScreenBtn } from "../goTopScreenBtn/GoTopScreenBtn";
@@ -10,6 +11,7 @@ type Props = {
 export const ToolBar = ({ onClick }: Props) => {
   return (
     <div className={styles.container}>
+      <ChatBtn />
       <div className={styles.desktopOnly}>
         <GoKakaoBtn
           onClick={
