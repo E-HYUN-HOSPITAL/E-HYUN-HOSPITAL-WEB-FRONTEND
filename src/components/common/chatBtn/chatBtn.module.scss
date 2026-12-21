@@ -1,0 +1,24 @@
+.container {
+  width: 4rem;
+  height: 4rem;
+  border: none;
+  border-radius: 50%;
+  background-color: #b8435a;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.1);
+
+  &:active {
+    background-color: #9e3a4e;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
