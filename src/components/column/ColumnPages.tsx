@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import { Header } from "../common/headers/Header";
 import { ToolBar } from "../common/toolBar/ToolBar";
 import { Footer } from "../footer/Footer";
@@ -95,7 +95,7 @@ const ArticleSchema = ({ post }: { post: ColumnPost }) => (
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: "ko",
-        mainEntityOfPage: SITE + post.path,
+        mainEntityOfPage: SITE + post.path + "/",
         author: { "@type": "Organization", name: "이현한방병원", url: SITE },
         publisher: {
           "@type": "Organization",

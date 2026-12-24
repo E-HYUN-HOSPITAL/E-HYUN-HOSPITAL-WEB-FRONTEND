@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import { CONTACT } from "../../data/contact";
 import { setSeo } from "../../lib/seo";
 import { FaqSchema } from "../common/faq/Faq";

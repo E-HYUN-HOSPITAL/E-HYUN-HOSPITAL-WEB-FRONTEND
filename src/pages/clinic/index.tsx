@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from "react-router-dom";
+import { withSlash } from "../../lib/path";
 import { ClinicPageView } from "../../components/clinic/ClinicPageView";
 import {
   CLINIC_PAGES,
@@ -101,7 +102,7 @@ const ClinicRoute = () => {
     return post ? (
       <ColumnArticlePage key={post.slug} post={post} />
     ) : (
-      <Navigate to="/column" replace />
+      <Navigate to="/column/" replace />
     );
   }
 
@@ -143,11 +144,11 @@ const ClinicRoute = () => {
     if (proc?.linkTo)
       return (
         <Navigate
-          to={
+          to={withSlash(
             proc.linkTo.startsWith("/")
               ? proc.linkTo
-              : `/skin/${cm[1]}/${proc.linkTo}`
-          }
+              : `/skin/${cm[1]}/${proc.linkTo}`,
+          )}
           replace
         />
       );
@@ -170,7 +171,7 @@ const ClinicRoute = () => {
   const legacy =
     LEGACY_REDIRECTS.find((r) => r.from === path) ??
     LEGACY_REDIRECTS.find((r) => path.startsWith(r.from + "/"));
-  if (legacy) return <Navigate to={legacy.to} replace />;
+  if (legacy) return <Navigate to={withSlash(legacy.to)} replace />;
 
   return <Navigate to="/" replace />;
 };

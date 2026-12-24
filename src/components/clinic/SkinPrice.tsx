@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import styles from "./skinPrice.module.scss";
 import {
   SKIN_CATEGORIES,

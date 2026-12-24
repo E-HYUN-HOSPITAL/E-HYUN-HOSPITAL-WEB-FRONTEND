@@ -54,7 +54,7 @@ const urls = [...pages]
   .sort()
   .map((p) => {
     const priority = p === "/" ? "1.0" : p.split("/").length <= 2 ? "0.8" : "0.6";
-    return `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
+    return `  <url><loc>${SITE}${p === "/" ? "/" : `${p}/`}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
   })
   .join("\n");
 writeFileSync(

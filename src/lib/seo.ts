@@ -20,7 +20,7 @@ export const setSeo = (title?: string, desc?: string) => {
   const t = title ? `${title} | ${SITE_NAME}` : HOME_TITLE;
   const d = desc || HOME_DESC;
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  const url = SITE + (path === "/" ? "/" : path);
+  const url = SITE + (path === "/" ? "/" : path + "/");
   document.title = t;
   meta('meta[name="description"]', "name", "description", d);
   meta('meta[property="og:title"]', "property", "og:title", t);

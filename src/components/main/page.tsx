@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import { ToolBar } from "../common/toolBar/ToolBar";
 import styles from "./mainPage.module.scss";
 

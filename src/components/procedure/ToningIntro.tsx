@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import styles from "./categoryCards.module.scss";
 
 /** 미백·기미·홍조·잡티: 미라쥬3D 정밀분석 + 시그니처 토닝 스펙트럼 */

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./header.module.scss";
+import { withSlash } from "../../../lib/path";
 import { HEADER_MENU, MOBILE_MENU, type SubMenuItem } from "../../../data/menu";
 
 type Props = {
@@ -60,7 +61,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
       setMobileOpen(false);
     } else if (item.type === "link") {
       e.preventDefault();
-      navigate(item.key);
+      navigate(withSlash(item.key));
       setIsHovered(false);
       setMobileOpen(false);
     }
@@ -91,7 +92,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
               }`}
               onClick={() => {
                 if (mainItem.href) {
-                  navigate(mainItem.href);
+                  navigate(withSlash(mainItem.href));
                   setIsHovered(false);
                 } else if (mainItem.key === "intro_main") {
                   goHome();
@@ -104,7 +105,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
                   {mainItem.children.map((subItem) => (
                     <li key={subItem.label}>
                       <a
-                        href={subItem.type === "link" ? subItem.key : "#"}
+                        href={subItem.type === "link" ? withSlash(subItem.key) : "#"}
                         className={`${styles.subLink} ${
                           location.pathname === "/" &&
                           subItem.type === "scroll" &&
@@ -152,7 +153,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
               {section.items.map((subItem) => (
                 <li key={subItem.label}>
                   <a
-                    href={subItem.type === "link" ? subItem.key : "/"}
+                    href={subItem.type === "link" ? withSlash(subItem.key) : "/"}
                     className={`${styles.mobileLink} ${
                       subItem.type === "link" &&
                       location.pathname.replace(/\/$/, "") ===

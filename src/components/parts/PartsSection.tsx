@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../../lib/Link";
 import styles from "./parts.module.scss";
 
 const PARTS = [

@@ -36,13 +36,16 @@ if (!puppeteer || !chromePath) {
   process.exit(0);
 }
 
+// 사이트맵 주소(끝에 / 있음) → 페이지 경로(끝에 / 없음)
+const toRoute = (loc) => loc.replace(SITE, "").replace(/\/+$/, "") || "/";
+
 // 원본 틀(빈 index.html)과 페이지 목록
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const pages = [
   ...readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(
     /<loc>([^<]+)<\/loc>/g,
   ),
-].map((m) => m[1].replace(SITE, "") || "/");
+].map((m) => toRoute(m[1]));
 
 // dist 를 임시로 띄우는 작은 서버 (없는 주소는 빈 틀을 준다)
 const MIME = {
@@ -121,7 +124,7 @@ try {
           .map((l) => l.getAttribute("href"))
           .filter((h) => h && h.startsWith("/")),
       }));
-      const url = SITE + (route === "/" ? "/" : route);
+      const url = SITE + (route === "/" ? "/" : `${route}/`);
       let out = template
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(data.title)}</title>`)
         .replace(
@@ -177,7 +180,7 @@ if (redirected.length) {
     .split("\n")
     .filter((line) => {
       const m = line.match(/<loc>([^<]+)<\/loc>/);
-      return !m || !redirected.includes(m[1].replace(SITE, "") || "/");
+      return !m || !redirected.includes(toRoute(m[1]));
     });
   writeFileSync(sm, kept.join("\n"));
   console.log(`sitemap.xml: 연결용 주소 ${redirected.length}개 제외`);
