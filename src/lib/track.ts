@@ -5,10 +5,19 @@ declare global {
   interface Window {
     gtag?: AnyFn;
     fbq?: AnyFn;
-    wcs?: { cnv: (type: string, value: string) => unknown; inflow?: AnyFn };
+    wcs?: { trans?: (conv: { type: string }) => void; inflow?: AnyFn };
     wcs_do?: (nasa: Record<string, unknown>) => void;
   }
 }
+
+/**
+ * Naver ad conversion (wcs.trans script).
+ * Types come from Naver's guide: call, inquiry, schedule, location.
+ * https://naver.github.io/conversion-tracking/pages/01_script_guide_wcstrans/
+ */
+const naverConversion = (type: string) => {
+  window.wcs?.trans?.({ type });
+};
 
 const safe = (fn: () => void) => {
   try {
@@ -30,31 +39,25 @@ export const trackPageView = () => {
 export const trackPhoneClick = () => {
   safe(() => window.gtag?.("event", "phone_call_click"));
   safe(() => window.fbq?.("track", "Contact", { method: "phone" }));
-  safe(() => {
-    if (window.wcs && window.wcs_do) {
-      window.wcs_do({ cnv: window.wcs.cnv("4", "1") });
-    }
-  });
+  safe(() => naverConversion("call"));
 };
 
 /** kakao click */
 export const trackKakaoClick = () => {
   safe(() => window.gtag?.("event", "kakao_click"));
   safe(() => window.fbq?.("track", "Contact", { method: "kakao" }));
-  safe(() => {
-    if (window.wcs && window.wcs_do) {
-      window.wcs_do({ cnv: window.wcs.cnv("5", "1") });
-    }
-  });
+  safe(() => naverConversion("inquiry"));
 };
 
 /** naver booking click */
 export const trackNaverBookingClick = () => {
   safe(() => window.gtag?.("event", "naver_booking_click"));
   safe(() => window.fbq?.("track", "Contact", { method: "naver_booking" }));
+  safe(() => naverConversion("schedule"));
 };
 
 /** directions click */
 export const trackDirectionsClick = () => {
   safe(() => window.gtag?.("event", "directions_click"));
+  safe(() => naverConversion("location"));
 };
