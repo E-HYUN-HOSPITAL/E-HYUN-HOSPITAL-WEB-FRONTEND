@@ -14,6 +14,7 @@ import {
   type ColumnPost,
 } from "../../data/columns";
 import styles from "./column.module.scss";
+import { trackKakaoClick, trackNaverBookingClick } from "../../lib/track";
 
 const SITE = "https://www.e-hyun-gumi.kr";
 const AUTHOR = "이현한방병원 진료팀";
@@ -255,10 +256,20 @@ export const ColumnArticlePage = ({ post }: { post: ColumnPost }) => {
             {CONTACT.phone}
           </p>
           <div>
-            <a href={CONTACT.naverBooking} target="_blank" rel="noreferrer">
+            <a
+              href={CONTACT.naverBooking}
+              target="_blank"
+              rel="noreferrer"
+              onClick={trackNaverBookingClick}
+            >
               네이버 예약
             </a>
-            <a href={CONTACT.kakao} target="_blank" rel="noreferrer">
+            <a
+              href={CONTACT.kakao}
+              target="_blank"
+              rel="noreferrer"
+              onClick={trackKakaoClick}
+            >
               카카오톡 상담
             </a>
           </div>

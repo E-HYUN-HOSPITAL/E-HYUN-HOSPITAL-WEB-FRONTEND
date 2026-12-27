@@ -16,6 +16,7 @@ import { Header } from "../common/headers/Header";
 import { ToolBar } from "../common/toolBar/ToolBar";
 import { Footer } from "../footer/Footer";
 import styles from "../hairRemoval/hairRemoval.module.scss";
+import { trackKakaoClick, trackNaverBookingClick } from "../../lib/track";
 
 const dummyRefs = {
   introduce: { current: null },
@@ -186,7 +187,12 @@ export const ProcedureDetailPage = ({
             <p>
               피부 상태와 시술 범위에 따라 구성이 달라 상담 후 안내해 드립니다.
             </p>
-            <a href={CONTACT.kakao} target="_blank" rel="noreferrer">
+            <a
+              href={CONTACT.kakao}
+              target="_blank"
+              rel="noreferrer"
+              onClick={trackKakaoClick}
+            >
               카톡으로 가격 문의
             </a>
           </div>
@@ -371,10 +377,20 @@ export const ProcedureDetailPage = ({
           ))}
         </ul>
         <div className={styles.cta}>
-          <a href={CONTACT.naverBooking} target="_blank" rel="noreferrer">
+          <a
+            href={CONTACT.naverBooking}
+            target="_blank"
+            rel="noreferrer"
+            onClick={trackNaverBookingClick}
+          >
             네이버 예약
           </a>
-          <a href={CONTACT.kakao} target="_blank" rel="noreferrer">
+          <a
+            href={CONTACT.kakao}
+            target="_blank"
+            rel="noreferrer"
+            onClick={trackKakaoClick}
+          >
             카톡 상담
           </a>
         </div>
