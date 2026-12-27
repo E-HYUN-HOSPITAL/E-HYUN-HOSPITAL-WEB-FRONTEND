@@ -685,3 +685,23 @@ export const COLUMNS: ColumnPost[] = [
     ],
   },
 ];
+
+/**
+ * 칼럼 ↔ 진료 페이지 연결.
+ * 분류(cat)의 첫 단어로 관련 진료 페이지를 정한다. 새 분류를 쓰면 여기에 한 줄 추가한다.
+ * (to 는 사이트맵 수집 정규식에 걸리지 않도록 path 대신 to 로 쓴다)
+ */
+const CLINIC_BY_CAT: { prefix: string; to: string; label: string }[] = [
+  { prefix: "통증", to: "/pain", label: "초음파 통증 진료" },
+  { prefix: "입원재활", to: "/rehab", label: "입원재활" },
+  { prefix: "교통사고", to: "/rehab", label: "입원재활" },
+  { prefix: "암", to: "/cancer", label: "암 면역 클리닉" },
+];
+
+/** 이 글과 관련된 진료 페이지 (없으면 undefined) */
+export const clinicOf = (post: ColumnPost) =>
+  CLINIC_BY_CAT.find((c) => post.cat.startsWith(c.prefix));
+
+/** 진료 페이지에 보여 줄 칼럼 (최신순) */
+export const columnsFor = (clinicPath: string) =>
+  COLUMNS.filter((p) => clinicOf(p)?.to === clinicPath);

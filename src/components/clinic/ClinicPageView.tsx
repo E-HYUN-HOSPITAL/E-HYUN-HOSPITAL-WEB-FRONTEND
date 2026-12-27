@@ -14,6 +14,7 @@ import { CONTACT } from "../../data/contact";
 import { setSeo } from "../../lib/seo";
 import { FAQ } from "../../data/faq";
 import { Faq } from "../common/faq/Faq";
+import { ClinicColumns } from "../column/ColumnPages";
 import {
   trackKakaoClick,
   trackNaverBookingClick,
@@ -404,6 +405,7 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
             <BlockView key={i} block={b} />
           ))}
         <Faq items={FAQ[page.path]} />
+        <ClinicColumns path={page.path} />
 
         <section className={styles.cta}>
           <h2>상담 · 예약</h2>

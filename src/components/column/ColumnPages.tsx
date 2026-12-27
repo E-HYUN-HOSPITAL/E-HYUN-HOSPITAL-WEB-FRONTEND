@@ -6,7 +6,13 @@ import { Footer } from "../footer/Footer";
 import { FaqSchema } from "../common/faq/Faq";
 import { setSeo } from "../../lib/seo";
 import { CONTACT } from "../../data/contact";
-import { COLUMNS, COLUMN_NOTICE, type ColumnPost } from "../../data/columns";
+import {
+  COLUMNS,
+  COLUMN_NOTICE,
+  clinicOf,
+  columnsFor,
+  type ColumnPost,
+} from "../../data/columns";
 import styles from "./column.module.scss";
 
 const SITE = "https://www.e-hyun-gumi.kr";
@@ -82,6 +88,25 @@ export const RecentColumns = () => (
   </section>
 );
 
+/** 진료 페이지 아래쪽: 그 진료와 관련된 칼럼 (없으면 칸 자체를 그리지 않는다) */
+export const ClinicColumns = ({ path }: { path: string }) => {
+  const posts = columnsFor(path).slice(0, 4);
+  if (!posts.length) return null;
+  return (
+    <section className={styles.clinicColumns}>
+      <div className={styles.recentHead}>
+        <h2>관련 칼럼</h2>
+        <Link to="/column">전체 보기</Link>
+      </div>
+      <div className={styles.list}>
+        {posts.map((p) => (
+          <ColumnRow key={p.slug} post={p} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
 const ArticleSchema = ({ post }: { post: ColumnPost }) => (
   <script
     type="application/ld+json"
@@ -118,6 +143,7 @@ export const ColumnArticlePage = ({ post }: { post: ColumnPost }) => {
   const newer = COLUMNS[i - 1];
   const older = COLUMNS[i + 1];
   const related = COLUMNS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const clinic = clinicOf(post);
 
   return (
     <Shell>
@@ -208,6 +234,14 @@ export const ColumnArticlePage = ({ post }: { post: ColumnPost }) => {
             </div>
           ))}
         </section>
+
+        {clinic && (
+          <Link to={clinic.to} className={styles.clinicLink}>
+            <small>관련 진료 안내</small>
+            {clinic.label}
+            <i aria-hidden>→</i>
+          </Link>
+        )}
 
         <p className={styles.notice}>※ {COLUMN_NOTICE}</p>
 
