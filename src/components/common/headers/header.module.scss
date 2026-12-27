@@ -379,6 +379,9 @@
   a {
     color: #777;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
   }
   a:hover,
   .langOn {

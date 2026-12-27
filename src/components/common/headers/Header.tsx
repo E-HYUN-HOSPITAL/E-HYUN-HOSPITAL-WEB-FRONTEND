@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./header.module.scss";
 import { withSlash } from "../../../lib/path";
 import { LANG, LANGS, LANG_PREFIX, pathInLang } from "../../../i18n";
+import { Flag } from "../../../i18n/Flag";
 import { HEADER_MENU, MOBILE_MENU, type SubMenuItem } from "../../../data/menu";
 
 type Props = {
@@ -137,6 +138,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
               lang={l.htmlLang}
               className={l.code === LANG ? styles.langOn : ""}
             >
+              <Flag code={l.code} />
               {l.name}
             </a>
           ))}
@@ -168,6 +170,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
               lang={l.htmlLang}
               className={l.code === LANG ? styles.langOn : ""}
             >
+              <Flag code={l.code} />
               {l.name}
             </a>
           ))}
