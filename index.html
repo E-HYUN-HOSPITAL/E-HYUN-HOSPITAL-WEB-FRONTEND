@@ -123,6 +123,8 @@
       <!-- Meta Pixel Code -->
     <script>
       !(function (f, b, e, v, n, t, s) {
+        // Live site only: Netlify previews and localhost send nothing to Meta
+        if (!/(^|\.)e-hyun-gumi\.kr$/.test(f.location.hostname)) return;
         if (f.fbq) return;
         n = f.fbq = function () {
           n.callMethod
@@ -145,8 +147,10 @@
         "script",
         "https://connect.facebook.net/en_US/fbevents.js"
       );
-      fbq("init", "1145732721642723");
-      fbq("track", "PageView");
+      if (window.fbq) {
+        fbq("init", "1145732721642723");
+        fbq("track", "PageView");
+      }
     </script>
     <noscript
       ><img
