@@ -147,8 +147,10 @@ export const initI18n = async () => {
   });
 };
 
-/** 같은 페이지의 다른 언어 주소 */
+/** 같은 페이지의 다른 언어 주소. 끝에 "/" 를 붙인다
+ *  (/en/pain 은 /en/pain/ 으로 넘어가므로, 구글이 "리디렉션이 포함된 페이지"로 본다) */
 export const pathInLang = (prefix: string) => {
   const rest = window.location.pathname.slice(LANG_PREFIX.length) || "/";
-  return (prefix + rest).replace(/\/{2,}/g, "/");
+  const path = (prefix + rest).replace(/\/{2,}/g, "/");
+  return path.endsWith("/") ? path : `${path}/`;
 };
