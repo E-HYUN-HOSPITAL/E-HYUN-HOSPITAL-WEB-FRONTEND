@@ -22,6 +22,8 @@ import { TONING_CONCERNS, TONING_DETAIL } from "../../data/toning-detail";
 import { ToningIntro } from "../../components/procedure/ToningIntro";
 import { FAQ } from "../../data/faq";
 import { COLUMNS } from "../../data/columns";
+import { INTL_PAGES } from "../../data/intl";
+import { IntlPageView } from "../../components/intl/IntlPage";
 import {
   ColumnArticlePage,
   ColumnListPage,
@@ -94,6 +96,10 @@ const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const ClinicRoute = () => {
   const { pathname } = useLocation();
   const path = normalize(pathname);
+
+  // 외국어 안내 페이지 (/en /zh /vi)
+  const intl = INTL_PAGES.find((p) => p.path === path);
+  if (intl) return <IntlPageView key={intl.lang} page={intl} />;
 
   // 칼럼
   if (path === "/column") return <ColumnListPage />;
