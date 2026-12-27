@@ -1,7 +1,6 @@
 import { ImageBtn } from "../common/imageBtn/ImageBtn";
 import styles from "./footer.module.scss";
 import { trackPhoneClick } from "../../lib/track";
-import { LangSwitch } from "../intl/IntlPage";
 
 export const Footer = () => {
   return (
@@ -16,7 +15,9 @@ export const Footer = () => {
           <div className={styles.icons}>
             <ImageBtn
               url="/blog_icon.svg"
-              onClick={() => alert("블로그는 준비 중이에요!")}
+              onClick={() =>
+                window.open("https://blog.naver.com/ehyunhospital", "_blank")
+              }
             />
             <ImageBtn
               url="/map_icon.svg"
@@ -44,9 +45,6 @@ export const Footer = () => {
           >
             T. 054-471-2000
           </a>
-        </div>
-        <div className={styles.otherInfo} style={{ marginTop: "0.8rem" }}>
-          <LangSwitch />
         </div>
       </div>
     </div>
