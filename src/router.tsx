@@ -6,6 +6,7 @@ import {
 
 import { lazy, Suspense } from "react";
 import { getInitialHtml } from "./lib/prerendered";
+import { LANG_PREFIX } from "./i18n";
 
 // 배포 후 예전 화면이 캐시된 폰에서 사라진 파일을 부르면 한 번 새로고침
 const retry = <T,>(load: () => Promise<T>) =>
@@ -53,4 +54,6 @@ export const router = createBrowserRouter(
       />
     </>,
   ),
+  // 외국어판은 /en /zh /vi 아래에서 같은 주소 체계를 쓴다
+  LANG_PREFIX ? { basename: LANG_PREFIX } : undefined,
 );
