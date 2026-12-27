@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./header.module.scss";
 import { withSlash } from "../../../lib/path";
+import { LangSwitch } from "../../intl/IntlPage";
 import { HEADER_MENU, MOBILE_MENU, type SubMenuItem } from "../../../data/menu";
 
 type Props = {
@@ -146,6 +147,9 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
         className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ""}`}
         aria-hidden={!mobileOpen}
       >
+        <div style={{ padding: "0 0 1rem" }}>
+          <LangSwitch />
+        </div>
         {MOBILE_MENU.map((section) => (
           <section key={section.title} className={styles.mobileSection}>
             <h3 className={styles.mobileSectionTitle}>{section.title}</h3>
