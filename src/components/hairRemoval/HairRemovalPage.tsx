@@ -37,6 +37,7 @@ const dummyRefs = {
   route: { current: null },
 };
 import styles from "./hairRemoval.module.scss";
+import { trackKakaoClick, trackNaverBookingClick } from "../../lib/track";
 
 type Gender = "women" | "men";
 const REGIONS: Region[] = ["face", "upper", "lower"];
@@ -111,7 +112,11 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
       <section className={styles.heroPhoto}>
         <div className={styles.heroPhotoInner}>
           <div className={styles.heroImg}>
-            <img src="/equipments/clean/hair-hero.webp" alt="클라리티2 레이저 제모" className={styles.heroCover} />
+            <img
+              src="/equipments/clean/hair-hero.webp"
+              alt="클라리티2 레이저 제모"
+              className={styles.heroCover}
+            />
           </div>
           <div className={styles.heroText}>
             <span className={styles.eyebrow}>LASER HAIR REMOVAL</span>
@@ -470,10 +475,20 @@ export const HairRemovalPage = ({ initial }: { initial?: Gender }) => {
           ))}
         </ul>
         <div className={styles.cta}>
-          <a href={CONTACT.naverBooking} target="_blank" rel="noreferrer">
+          <a
+            href={CONTACT.naverBooking}
+            target="_blank"
+            rel="noreferrer"
+            onClick={trackNaverBookingClick}
+          >
             네이버 예약
           </a>
-          <a href={CONTACT.kakao} target="_blank" rel="noreferrer">
+          <a
+            href={CONTACT.kakao}
+            target="_blank"
+            rel="noreferrer"
+            onClick={trackKakaoClick}
+          >
             카톡 상담
           </a>
         </div>
