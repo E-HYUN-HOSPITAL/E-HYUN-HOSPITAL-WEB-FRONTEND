@@ -47,3 +47,9 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* 중국어판: 한국어용 keep-all 줄바꿈을 풀어 긴 문장이 칸 밖으로 나가지 않게 한다 */
+html[lang^="zh"] * {
+  word-break: normal !important;
+  overflow-wrap: anywhere;
+}
