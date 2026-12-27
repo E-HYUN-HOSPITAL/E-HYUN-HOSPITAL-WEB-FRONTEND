@@ -6,7 +6,9 @@ export const EtcInfoBox = () => {
     <div className={styles.container}>
       <ImageBtn
         url="/blog_icon.svg"
-        onClick={() => alert("블로그는 준비 중이에요!")}
+        onClick={() =>
+          window.open("https://blog.naver.com/ehyunhospital", "_blank")
+        }
       />
       <ImageBtn
         url="/map_icon.svg"
