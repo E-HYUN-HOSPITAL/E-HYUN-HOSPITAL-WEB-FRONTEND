@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./header.module.scss";
 import { withSlash } from "../../../lib/path";
+import { LANG, LANGS, LANG_PREFIX, pathInLang } from "../../../i18n";
 import { HEADER_MENU, MOBILE_MENU, type SubMenuItem } from "../../../data/menu";
 
 type Props = {
@@ -33,7 +34,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
   const location = useLocation();
 
   const goHome = () => {
-    window.location.href = "/";
+    window.location.href = LANG_PREFIX + "/";
   };
 
   const handleMenuClick = (e: React.MouseEvent, item: SubMenuItem) => {
@@ -105,7 +106,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
                   {mainItem.children.map((subItem) => (
                     <li key={subItem.label}>
                       <a
-                        href={subItem.type === "link" ? withSlash(subItem.key) : "#"}
+                        href={subItem.type === "link" ? LANG_PREFIX + withSlash(subItem.key) : "#"}
                         className={`${styles.subLink} ${
                           location.pathname === "/" &&
                           subItem.type === "scroll" &&
@@ -128,6 +129,19 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
           ))}
         </ul>
 
+        <nav className={styles.langs} aria-label="Language">
+          {LANGS.map((l) => (
+            <a
+              key={l.code}
+              href={pathInLang(l.prefix)}
+              lang={l.htmlLang}
+              className={l.code === LANG ? styles.langOn : ""}
+            >
+              {l.name}
+            </a>
+          ))}
+        </nav>
+
         <button
           type="button"
           className={`${styles.hamburger} ${mobileOpen ? styles.open : ""}`}
@@ -146,6 +160,18 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
         className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ""}`}
         aria-hidden={!mobileOpen}
       >
+        <nav className={styles.langsMobile} aria-label="Language">
+          {LANGS.map((l) => (
+            <a
+              key={l.code}
+              href={pathInLang(l.prefix)}
+              lang={l.htmlLang}
+              className={l.code === LANG ? styles.langOn : ""}
+            >
+              {l.name}
+            </a>
+          ))}
+        </nav>
         {MOBILE_MENU.map((section) => (
           <section key={section.title} className={styles.mobileSection}>
             <h3 className={styles.mobileSectionTitle}>{section.title}</h3>
@@ -153,7 +179,7 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
               {section.items.map((subItem) => (
                 <li key={subItem.label}>
                   <a
-                    href={subItem.type === "link" ? withSlash(subItem.key) : "/"}
+                    href={subItem.type === "link" ? LANG_PREFIX + withSlash(subItem.key) : LANG_PREFIX + "/"}
                     className={`${styles.mobileLink} ${
                       subItem.type === "link" &&
                       location.pathname.replace(/\/$/, "") ===

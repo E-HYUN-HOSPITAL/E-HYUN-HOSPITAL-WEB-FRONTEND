@@ -110,6 +110,15 @@ try {
         },
         { timeout: 30000 },
       );
+      // 외국어판은 번역이 끝난 화면을 저장한다
+      const langM = route.match(/^\/(en|zh|vi)(?=\/|$)/);
+      if (langM) {
+        await page.waitForFunction(
+          () => document.documentElement.dataset.i18n === "done",
+          { timeout: 30000 },
+        );
+        await new Promise((r) => setTimeout(r, 150));
+      }
       // 다른 주소로 넘어가는 페이지(연결용 주소)는 틀만 둔다
       const landed = await page.evaluate(() => location.pathname.replace(/\/+$/, "") || "/");
       if (landed !== route) {
@@ -118,6 +127,10 @@ try {
       }
       const data = await page.evaluate(() => ({
         html: document.getElementById("root").innerHTML,
+        lang: document.documentElement.lang,
+        alternates: [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
+          .map((l) => l.outerHTML)
+          .join("\n    "),
         title: document.title,
         desc: document.querySelector('meta[name="description"]')?.content ?? "",
         css: [...document.querySelectorAll('link[rel="stylesheet"]')]
@@ -150,8 +163,10 @@ try {
         .join("\n");
       out = out.replace(
         "</head>",
-        `    <link rel="canonical" href="${url}" />\n${extraCss}\n  </head>`,
+        `    <link rel="canonical" href="${url}" />\n    ${data.alternates}\n${extraCss}\n  </head>`,
       );
+      if (data.lang && data.lang !== "ko")
+        out = out.replace('<html lang="ko">', `<html lang="${data.lang}">`);
       if (!out.includes('<div id="root"></div>'))
         throw new Error("index.html 에서 <div id=\"root\"></div> 를 찾지 못함");
       out = out.replace(

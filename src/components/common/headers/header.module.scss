@@ -368,3 +368,54 @@
     display: block;
   }
 }
+
+/* 언어 선택 (PC: 머리말 오른쪽 / 모바일: 전체 메뉴 맨 위) */
+.langs,
+.langsMobile {
+  display: flex;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  a {
+    color: #777;
+    text-decoration: none;
+  }
+  a:hover,
+  .langOn {
+    color: #b8435a;
+    font-weight: 700;
+  }
+}
+.langs {
+  position: absolute;
+  top: 0.2rem;
+  right: 1.2rem;
+  font-size: 0.72rem;
+  gap: 0.8rem;
+}
+.langsMobile {
+  display: none;
+  padding: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+@media (max-width: 768px) {
+  .langs {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .langsMobile {
+    display: flex;
+  }
+}
+/* 외국어판은 메뉴 글자가 길어 조금 작게 */
+:global(html:not([lang="ko"])) .mainNav {
+  padding-right: 1rem;
+  .navItem {
+    font-size: 0.84rem;
+    padding: 0 0.25rem;
+  }
+}
+:global(html:not([lang="ko"])) .logo {
+  margin: 0 1.5rem;
+}

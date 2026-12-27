@@ -39,6 +39,14 @@ for (const r of [...routes]) {
   if (top) routes.add(`/${top}`);
 }
 
+// 외국어판: 같은 주소를 /en /zh /vi 아래에도 만든다
+const LANG_PREFIXES = ["/en", "/zh", "/vi"];
+for (const r of [...routes])
+  for (const l of LANG_PREFIXES) routes.add(l + (r === "/" ? "" : r));
+routes.delete("/");
+for (const p of [...pages])
+  for (const l of LANG_PREFIXES) pages.add(l + (p === "/" ? "" : p));
+
 let count = 0;
 for (const route of routes) {
   const dir = join(dist, ...route.split("/").filter(Boolean));
@@ -53,7 +61,15 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [...pages]
   .sort()
   .map((p) => {
-    const priority = p === "/" ? "1.0" : p.split("/").length <= 2 ? "0.8" : "0.6";
+    const bare = p.replace(/^\/(en|zh|vi)(?=\/|$)/, "") || "/";
+    const foreign = bare !== p;
+    const priority = foreign
+      ? "0.5"
+      : bare === "/"
+        ? "1.0"
+        : bare.split("/").length <= 2
+          ? "0.8"
+          : "0.6";
     return `  <url><loc>${SITE}${p === "/" ? "/" : `${p}/`}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
   })
   .join("\n");
