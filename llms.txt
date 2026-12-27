@@ -1,0 +1,37 @@
+# 이현한방병원 (구미 산동)
+
+> 경상북도 구미시 산동읍에 있는 한방병원입니다. 초음파 통증 진료, 교통사고·수술 후 입원 재활, 피부·미용 클리닉을 운영합니다. 365일 진료하며 점심시간 없이 진료합니다.
+
+## 기본 정보
+- 주소: 경상북도 구미시 산동읍 신당1로3길 3, 6층·7층
+- 전화: 054-471-2000
+- 진료시간: 평일 09:00~20:00, 주말·공휴일 09:00~15:00, 점심시간 없음
+- 주차: 가람주차장, 우항공원 주차장, 건물 지하주차장
+- 예약: 네이버 예약, 카카오톡 채널 상담, 전화
+- 홈페이지: https://www.e-hyun-gumi.kr/
+
+## 통증·입원재활·기타 진료
+- [초음파 통증 진료](https://www.e-hyun-gumi.kr/pain/)
+- [C-arm 신경차단술](https://www.e-hyun-gumi.kr/pain/c-arm/)
+- [마운자로](https://www.e-hyun-gumi.kr/mounjaro/)
+- [입원재활](https://www.e-hyun-gumi.kr/rehab/)
+- [암 면역 클리닉](https://www.e-hyun-gumi.kr/cancer/)
+
+## 피부·미용 (시술 가격을 홈페이지에 공개)
+- [제모](https://www.e-hyun-gumi.kr/skin/hair-removal/)
+- [리프팅](https://www.e-hyun-gumi.kr/skin/lifting/)
+- [미백·기미·홍조·잡티](https://www.e-hyun-gumi.kr/skin/toning/)
+- [여드름·모공·흉터](https://www.e-hyun-gumi.kr/skin/acne/)
+- [스킨부스터](https://www.e-hyun-gumi.kr/skin/booster/)
+- [보톡스](https://www.e-hyun-gumi.kr/skin/botox/)
+- [문신제거](https://www.e-hyun-gumi.kr/skin/tattoo/)
+- [피부관리](https://www.e-hyun-gumi.kr/skin/care/)
+
+## 칼럼
+- [칼럼 전체 목록](https://www.e-hyun-gumi.kr/column/)
+- [엑스레이는 정상이라는데 왜 계속 아플까요?](https://www.e-hyun-gumi.kr/column/xray-normal/) (통증 · 초음파, 2026-12-21)
+- [담 걸려서 고개가 안 돌아가는데 며칠이면 낫나요?](https://www.e-hyun-gumi.kr/column/neck-stiff/) (통증 · 목, 2026-12-21)
+- [디스크라 수술하라는데, 먼저 해 볼 치료는 없을까요?](https://www.e-hyun-gumi.kr/column/disc-surgery/) (통증 · 허리, 2026-12-21)
+- [무릎에 찬 물은 자꾸 빼면 안 좋다던데요?](https://www.e-hyun-gumi.kr/column/knee-effusion/) (통증 · 무릎, 2026-12-16)
+- [어깨 힘줄이 찢어졌다는데 꼭 수술해야 하나요?](https://www.e-hyun-gumi.kr/column/rotator-cuff-tear/) (통증 · 어깨, 2026-12-16)
+- [디스크는 아니라는데 허리는 왜 아플까요?](https://www.e-hyun-gumi.kr/column/back-pain-not-disc/) (통증 · 허리, 2026-12-15)
