@@ -10,7 +10,7 @@ $pink: #b8435a;
 .hours {
   display: grid;
   grid-template-columns: 1fr 1fr 1.6fr 1.4fr;
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
 
   div {

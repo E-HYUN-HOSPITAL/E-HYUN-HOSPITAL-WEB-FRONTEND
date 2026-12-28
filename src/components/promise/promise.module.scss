@@ -1,6 +1,6 @@
 .container {
   width: 100%;
-  background: #111;
+  background: var(--block-bg);
   color: #fff;
   word-break: keep-all;
 }
@@ -15,7 +15,7 @@
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #e08ca0;
+  color: var(--block-accent);
 }
 
 .title {
@@ -54,7 +54,7 @@
 .no {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #e08ca0;
+  color: var(--block-accent);
 }
 
 @media (max-width: 1024px) {

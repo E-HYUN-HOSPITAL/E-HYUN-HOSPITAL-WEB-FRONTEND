@@ -106,7 +106,7 @@
 
 .desktopHero {
   width: 100%;
-  background: #111;
+  background: var(--block-bg);
   margin-top: var(--header-height); // 고정 헤더에 가려지지 않게
   padding: 2.5rem 2rem 3rem;
   box-sizing: border-box;
@@ -124,7 +124,7 @@
     display: block;
     border-radius: 14px;
     overflow: hidden;
-    background: #000;
+    background: #33241b;
     text-decoration: none;
     transition: transform 0.2s ease;
 

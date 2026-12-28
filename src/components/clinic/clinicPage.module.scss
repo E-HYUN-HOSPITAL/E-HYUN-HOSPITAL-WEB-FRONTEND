@@ -361,13 +361,16 @@ $max: 1080px;
 
 /* 원장 소개 (통증) */
 .profile {
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   border-radius: 18px;
   padding: 2.5rem 2rem;
 
   .featureTitle {
     color: #fff;
+  }
+  .eyebrow {
+    color: var(--block-accent);
   }
 }
 
@@ -583,7 +586,7 @@ $max: 1080px;
   display: block;
   padding: 1.25rem 3rem 1.25rem 1.25rem;
   border-radius: 14px;
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   text-decoration: none;
 
@@ -612,7 +615,7 @@ $max: 1080px;
   margin-top: 4rem;
   padding: 2.5rem 1.5rem;
   border-radius: 18px;
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   text-align: center;
 
