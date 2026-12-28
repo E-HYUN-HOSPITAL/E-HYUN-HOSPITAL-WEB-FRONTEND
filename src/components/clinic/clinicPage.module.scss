@@ -34,6 +34,15 @@ $max: 1080px;
   }
 }
 
+/* 사진 없이 갈색 바탕만 쓰는 머리 구역 (통증) */
+.heroPlain {
+  background: var(--block-bg);
+
+  &::before {
+    display: none;
+  }
+}
+
 .heroInner {
   position: relative;
   width: 100%;
