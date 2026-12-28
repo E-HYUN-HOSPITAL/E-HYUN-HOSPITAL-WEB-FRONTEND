@@ -2,7 +2,6 @@ import { forwardRef, useRef } from "react";
 import styles from "./hospitalPicture.module.scss";
 
 const Images: { src: string; alt: string }[] = [
-  { src: "/hospital-interior/Lobby-(2).webp", alt: "로비" },
   { src: "/hospital-interior/Two-Person-Room-2-3-2.webp", alt: "2인 병실" },
   { src: "/hospital-interior/7th-Floor-(2).webp", alt: "7층 병동" },
   { src: "/hospital-interior/7th-Floor-(3).webp", alt: "7층 병동" },
@@ -26,6 +25,7 @@ const Images: { src: string; alt: string }[] = [
   { src: "/hospital-interior/Lobby-(4).webp", alt: "로비" },
   { src: "/hospital-interior/Hallway.webp", alt: "복도" },
   { src: "/hospital-interior/Service-Table.webp", alt: "서비스 테이블" },
+  { src: "/hospital-interior/Lobby-(2).webp", alt: "로비" },
 ];
 
 export const HospitalPicturePage = forwardRef<HTMLDivElement, object>(
