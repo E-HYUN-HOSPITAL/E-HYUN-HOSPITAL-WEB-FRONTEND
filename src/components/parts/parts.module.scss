@@ -10,13 +10,13 @@ $pink: #b8435a;
 .hours {
   display: grid;
   grid-template-columns: 1fr 1fr 1.6fr 1.4fr;
-  background: var(--block-bg);
+  background: $ink;
   color: #fff;
 
   div {
     padding: 1.1rem 0.5rem;
     text-align: center;
-    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
 
     &:last-child {
       border-right: none;
@@ -25,7 +25,7 @@ $pink: #b8435a;
   span {
     display: block;
     font-size: 0.8rem;
-    opacity: 0.85;
+    opacity: 0.65;
     margin-bottom: 0.2rem;
   }
   strong {

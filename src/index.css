@@ -2,10 +2,6 @@
 :root {
   /* 상단 헤더 높이 (기존 8rem / 모바일 5rem → 절반 수준으로 축소) */
   --header-height: 4.5rem;
-  /* 짙은 구역(진료시간·약속·원장 소개·상담 예약) 바탕색 — 검정 대신 청보라빛 파랑 */
-  --block-bg: linear-gradient(180deg, #4c6db3 0%, #6384c8 100%);
-  --block-solid: #4c6db3;
-  --block-accent: #dce7ff;
 }
 @media (max-width: 768px) {
   :root {

@@ -15,7 +15,7 @@ export const MobileBottomBar = () => {
       <div className={styles.spacer} aria-hidden />
       <nav className={styles.bar} aria-label="빠른 연락">
         <a
-          className={`${styles.item} ${styles.phone}`}
+          className={styles.item}
           href={`tel:${CONTACT.phone}`}
           onClick={trackPhoneClick}
         >
