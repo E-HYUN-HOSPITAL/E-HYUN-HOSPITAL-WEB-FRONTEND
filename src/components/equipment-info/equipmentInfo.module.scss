@@ -46,6 +46,10 @@
     background: var(--block-solid);
     color: #fff;
   }
+  /* 피부·미용 탭은 붉은색, 통증·재활 탭은 파랑 */
+  .onSkin {
+    background: #b8435a;
+  }
 }
 
 .grid {

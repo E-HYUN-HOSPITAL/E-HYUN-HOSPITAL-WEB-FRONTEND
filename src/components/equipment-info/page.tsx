@@ -125,7 +125,7 @@ export const EquipmentInfo = forwardRef<HTMLDivElement, object>((_, ref) => {
             type="button"
             role="tab"
             aria-selected={tab === "skin"}
-            className={tab === "skin" ? styles.on : ""}
+            className={tab === "skin" ? `${styles.on} ${styles.onSkin}` : ""}
             onClick={() => setTab("skin")}
           >
             피부·미용

@@ -52,6 +52,16 @@ $bar-height: 64px;
     }
   }
 
+  // 전화: 진료시간 구역과 같은 파랑
+  .phone {
+    background: var(--block-solid);
+    color: #ffffff;
+
+    &:active {
+      background: #3f5c9c;
+    }
+  }
+
   // 길찾기: 병원 이벤트 이미지 로즈 핑크
   .pink {
     background: #b8435a;
