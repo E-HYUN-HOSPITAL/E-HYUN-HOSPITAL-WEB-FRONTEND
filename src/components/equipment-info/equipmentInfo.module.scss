@@ -43,7 +43,7 @@
     cursor: pointer;
   }
   .on {
-    background: #111;
+    background: var(--block-solid);
     color: #fff;
   }
 }
