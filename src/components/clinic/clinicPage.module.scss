@@ -2,7 +2,8 @@
 $ink: #111111;
 $sub: #6b6b6b;
 $line: #e9e9e9;
-$soft: #f6f6f6;
+$soft: #f6efe6; // 옅은 베이지 (갈색 구역과 이어지게)
+$softLine: #eadfd0;
 $pink: #b8435a;
 $max: 1080px;
 
@@ -31,6 +32,15 @@ $max: 1080px;
       rgba(0, 0, 0, 0.25) 0%,
       rgba(0, 0, 0, 0.7) 100%
     );
+  }
+}
+
+/* 사진 없이 갈색 바탕만 쓰는 머리 구역 (통증) */
+.heroPlain {
+  background: var(--block-bg);
+
+  &::before {
+    display: none;
   }
 }
 
@@ -118,7 +128,8 @@ $max: 1080px;
 }
 
 .card {
-  border: 1px solid $line;
+  border: 1px solid $softLine;
+  background: $soft;
   border-radius: 14px;
   padding: 1.25rem 1.25rem 1.1rem;
 
@@ -361,13 +372,16 @@ $max: 1080px;
 
 /* 원장 소개 (통증) */
 .profile {
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   border-radius: 18px;
   padding: 2.5rem 2rem;
 
   .featureTitle {
     color: #fff;
+  }
+  .eyebrow {
+    color: var(--block-accent);
   }
 }
 
@@ -583,7 +597,7 @@ $max: 1080px;
   display: block;
   padding: 1.25rem 3rem 1.25rem 1.25rem;
   border-radius: 14px;
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   text-decoration: none;
 
@@ -612,7 +626,7 @@ $max: 1080px;
   margin-top: 4rem;
   padding: 2.5rem 1.5rem;
   border-radius: 18px;
-  background: $ink;
+  background: var(--block-bg);
   color: #fff;
   text-align: center;
 

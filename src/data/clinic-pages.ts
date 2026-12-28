@@ -591,7 +591,6 @@ const pain: ClinicPage = {
   title: "초음파 통증 진료",
   eng: "Ultrasound Pain Clinic",
   lead: "X-ray와 초음파로 아픈 곳을 직접 확인하고, 부위에 맞춰 치료합니다. 어디가 어떻게 문제인지 화면으로 함께 봅니다.",
-  heroImage: "/clinic/lobby.webp",
   blocks: [
     {
       type: "profile",
@@ -714,7 +713,6 @@ const carm: ClinicPage = {
   eng: "C-arm Guided Nerve Block",
   lead: "C-arm 투시 영상으로 바늘 위치를 실시간 확인하며, 통증과 관련된 신경 주변에 약물을 주입하는 시술입니다.",
   mdNote: MD_NOTE,
-  heroImage: "/clinic/lobby.webp",
   blocks: [
     {
       type: "cards",

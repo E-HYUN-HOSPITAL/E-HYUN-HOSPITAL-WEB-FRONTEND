@@ -382,7 +382,7 @@ export const ClinicPageView = ({ page }: { page: ClinicPage }) => {
       />
 
       <header
-        className={styles.hero}
+        className={`${styles.hero} ${page.heroImage ? "" : styles.heroPlain}`}
         style={
           page.heroImage
             ? { backgroundImage: `url(${page.heroImage})` }

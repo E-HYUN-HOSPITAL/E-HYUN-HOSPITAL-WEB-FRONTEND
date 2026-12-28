@@ -1,6 +1,6 @@
 .container {
   width: 100%;
-  background: #111;
+  background: #b8435a; // 브랜드 붉은색 바탕, 글자는 흰색
   color: #fff;
   word-break: keep-all;
 }
@@ -15,7 +15,7 @@
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #e08ca0;
+  color: #fff;
 }
 
 .title {
@@ -35,7 +35,7 @@
 
   li {
     padding: 1.5rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 16px;
   }
   h3 {
@@ -47,14 +47,14 @@
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.7;
-    opacity: 0.75;
+    opacity: 0.9;
   }
 }
 
 .no {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #e08ca0;
+  color: #fff;
 }
 
 @media (max-width: 1024px) {
