@@ -144,6 +144,22 @@ export const Header = ({ sectionRefs, activeSection, handleScroll }: Props) => {
           ))}
         </nav>
 
+        {/* 모바일: 메뉴를 열지 않아도 보이는 언어 선택 (국기만) */}
+        <nav className={styles.langsQuick} aria-label="Language">
+          {LANGS.map((l) => (
+            <a
+              key={l.code}
+              href={pathInLang(l.prefix)}
+              lang={l.htmlLang}
+              aria-label={l.name}
+              title={l.name}
+              className={l.code === LANG ? styles.langOn : ""}
+            >
+              <Flag code={l.code} />
+            </a>
+          ))}
+        </nav>
+
         <button
           type="button"
           className={`${styles.hamburger} ${mobileOpen ? styles.open : ""}`}

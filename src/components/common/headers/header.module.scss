@@ -411,6 +411,37 @@
     display: flex;
   }
 }
+/* 모바일 머리말 왼쪽: 국기만 나란히 (메뉴를 열지 않아도 언어를 바꿀 수 있게) */
+.langsQuick {
+  display: none;
+}
+@media (max-width: 768px) {
+  .langsQuick {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 0.35rem;
+    top: 0;
+    height: 100%;
+    z-index: 1003;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.22rem;
+      opacity: 0.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .langOn {
+      opacity: 1;
+    }
+    svg {
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+  }
+}
 /* 외국어판은 메뉴 글자가 길어 조금 작게 */
 :global(html:not([lang="ko"])) .mainNav {
   padding-right: 1rem;
