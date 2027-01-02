@@ -29,6 +29,13 @@
 
 ## 칼럼
 - [칼럼 전체 목록](https://www.e-hyun-gumi.kr/column/)
+- [치료받고 나서 오히려 더 아픈데 잘못된 건가요?](https://www.e-hyun-gumi.kr/column/after-treatment-more-pain/) (통증 · 치료, 2027-01-02)
+- [눈길 운전을 하고 나면 목과 어깨가 굳는데 그냥 두어도 될까요?](https://www.e-hyun-gumi.kr/column/snow-driving-neck-stiffness/) (통증 · 겨울, 2027-01-02)
+- [눈을 치우다 허리를 삐끗했는데 며칠 쉬면 나을까요?](https://www.e-hyun-gumi.kr/column/snow-shoveling-back-pain/) (통증 · 겨울, 2027-01-02)
+- [허리가 아픈데 MRI는 꼭 찍어야 하나요?](https://www.e-hyun-gumi.kr/column/when-mri-needed/) (통증 · 검사, 2027-01-02)
+- [다쳤을 때 냉찜질이 맞나요, 온찜질이 맞나요?](https://www.e-hyun-gumi.kr/column/cold-or-hot-pack/) (통증 · 생활, 2027-01-02)
+- [약침은 일반 침과 무엇이 다른가요?](https://www.e-hyun-gumi.kr/column/what-is-pharmacopuncture/) (통증 · 치료, 2027-01-02)
+- [교통사고 당일에는 괜찮았는데 왜 자고 일어나니 아플까요?](https://www.e-hyun-gumi.kr/column/car-accident-delayed-pain/) (교통사고, 2027-01-02)
 - [구안와사 치료는 매일 가야 하나요?](https://www.e-hyun-gumi.kr/column/facial-palsy-visit-frequency/) (신경 · 얼굴, 2027-01-01)
 - [어머니가 넘어지신 뒤 허리가 아프다고 하시는데 지켜봐도 될까요?](https://www.e-hyun-gumi.kr/column/elderly-fall-back-pain/) (통증 · 겨울, 2027-01-01)
 - [침만 맞는 것과 초음파를 보면서 하는 치료는 무엇이 다른가요?](https://www.e-hyun-gumi.kr/column/ultrasound-guided-treatment/) (통증 · 치료, 2027-01-01)
